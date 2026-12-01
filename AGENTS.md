@@ -37,4 +37,11 @@ This repository is an educational prototype of a private-company assistant. Foll
 7. Report changed files, evidence, assumptions, and unresolved risks.
 8. Wait for the human team to accept the phase evidence before starting the next phase.
 
+## Backlog and Decision Log Workflow
+
+- **Backlog:** At the start of each session, read [backlog.md](backlog.md). Take the first item that is not `Done` and whose dependencies are `Done`. Present a plan for that item only and wait for approval.
+- **Status:** Set the item to `In Progress` when work starts. Set it to `Done` only when every AC box is ticked and Tim Pfeiffer (AI PM) has accepted the evidence. Do not start the next epic until its predecessor's Epic AC is ticked and accepted.
+- **No unplanned work:** If new work appears, propose a new backlog item instead of doing it silently.
+- **Decision log:** After every decision the human makes, append a dated one-line entry to [decision_log.md](decision_log.md) (ID, date, epic, decision, rationale/alternatives, decided by). Major product or architecture decisions also get a full entry in `deliverables/DECISIONS.md`.
+
 The human team owns product scope, access policy, acceptance criteria, and release decisions.
