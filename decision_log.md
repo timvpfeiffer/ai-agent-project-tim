@@ -3,7 +3,7 @@
 Short, dated record of decisions made while working with the coding agent. One line per decision; newest at the bottom.
 Major product and architecture decisions are also written in full in `deliverables/DECISIONS.md`.
 
-| ID | Date | Epic | Decision | Rationale / alternatives | Decided by |
+| ID | Date | Phase / Epic | Decision | Rationale / alternatives | Decided by |
 | --- | --- | --- | --- | --- | --- |
 | D-001 | 2026-12-01 | Setup | Exclude `sentence-transformers` and `langchain-huggingface` on Intel Macs via platform markers in `pyproject.toml`. | PyTorch has no Intel Mac builds for Python 3.13, so `uv sync` failed. Other platforms keep both packages. | Tim Pfeiffer |
 | D-002 | 2026-12-01 | Setup | Run embeddings locally on Intel Mac with `fastembed` (ONNX Runtime, capped `<1.24`, Python 3.13 only). | Tim wants local embeddings. Rejected: online embedding API (Mistral), remote dev environment. Same HF model as other platforms. | Tim Pfeiffer |
@@ -23,3 +23,4 @@ Major product and architecture decisions are also written in full in `deliverabl
 | D-016 | 2026-12-01 | All | Only `Must` items are planned; 9 optional items parked. Time budget: max 6 h of Tim's time over 3 sessions (Tue 1 h, Wed 2.5 h, Thu 2.5 h). | Tim wants to finish by Thursday afternoon with limited effort. Rejected: including optional items (live GitHub, Docker, peer check, separate baseline). | Tim Pfeiffer |
 | D-017 | 2026-12-01 | All | Approval per session checkpoint instead of per backlog item; `AGENTS.md` rule updated. | Per-item approval would not fit 6 h. Human decisions (scope, access, thresholds, release) still always go to Tim. | Tim Pfeiffer |
 | D-018 | 2026-12-01 | All | Teacher requirements stored in `docs/teacher-requirements.md` (personal names removed for the public repo); `Handoff` block added at the top of `backlog.md`. | Keep scope source and session state outside the chat so a new session can resume. Rejected: separate plan file (would duplicate backlog.md). | Tim Pfeiffer |
+| D-019 | 2026-12-01 | All | Backlog restructured by course Phases 1–10 (Phase AC per phase; parked items kept in their phase); item IDs unchanged. | Teacher and course talk in phases. Rejected: epics by course file, renumbering IDs (would break references). | Tim Pfeiffer |

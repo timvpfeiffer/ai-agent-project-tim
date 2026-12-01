@@ -4,7 +4,7 @@
 
 - **Last updated:** 2026-12-01, Tue evening
 - **Current session:** S1 (not started)
-- **Last finished:** E1 Company Context (B-101–B-107); backlog, decision log and session plan set up
+- **Last finished:** Phase 1 items B-101–B-107 (product brief); backlog (now by phase), decision log and session plan set up
 - **Next step:** B-201: inspect starter architecture, then draft ACCESS_MATRIX and architecture (B-202–B-205)
 - **Waiting on Tim:** go for S1
 - **Open decisions for the S1 checkpoint:** access-matrix choices (incl. Engineering → database project status); Leo-case pass target 80% vs 100%; the 3 *(proposed)* thresholds
@@ -30,78 +30,103 @@
 
 ## How to Use This Backlog
 
-- **Epics** = the five learning-path steps in `README.md` (files `01`–`05`). Presentation and submission items sit in E5.
+- **Structure:** the backlog follows the course's **Phases 1–10** (defined in files `03`–`05`; Phase 1 also includes the file `01` work). Presentation and submission items sit in Phase 10. Item IDs (B-xxx) are stable and are referenced in `decision_log.md`.
 - **Order:** work top to bottom within the current session. An item can start when its dependencies are `Done`.
 - **Status values:** `To Do` · `In Progress` · `Blocked` · `Done`
 - **Item Done** = every AC box ticked (AC marked *(optional)* may stay open). Tim accepts items together at the session checkpoint.
-- **Epic Done** = all its Must items Done **and** every Epic AC box ticked.
+- **Phase Done** = all its Must items Done **and** every Phase AC box ticked.
 - Brief-level criteria (AC-R1, AC-P1, …) are defined in `deliverables/PRODUCT_BRIEF.md` › Acceptance Criteria.
 - Decisions go to `decision_log.md` (short, dated). Major product/architecture decisions also go to `deliverables/DECISIONS.md`.
 
 ## Project Definition of Done (Must)
 
-1. A clear product brief and access matrix (E1–E3)
-2. Lexical, semantic and hybrid retrieval that can be compared (E4)
-3. An update strategy for indexed documents (E4)
-4. At least four narrow tools and one bounded agent (E4)
-5. One proposed action that cannot execute without explicit human approval (E4)
-6. Streamlit and FastAPI interfaces with citations, feedback and visible system status (E4)
-7. A comparison dashboard and completed evaluation report (E5)
-8. A release recommendation based on evidence (E5)
-9. ≥ 3 source families, cited evidence, protected restricted data, reliable abstention (E4, E5)
-10. Public repository with README, tests, evaluation results, deliverables and slides (PPT/PDF) (E5)
+1. A clear product brief and access matrix
+2. Lexical, semantic and hybrid retrieval that can be compared
+3. An update strategy for indexed documents
+4. At least four narrow tools and one bounded agent
+5. One proposed action that cannot execute without explicit human approval
+6. Streamlit and FastAPI interfaces with citations, feedback and visible system status
+7. A comparison dashboard and completed evaluation report
+8. A release recommendation based on evidence
+9. ≥ 3 source families, cited evidence, protected restricted data, reliable abstention
+10. Public repository with README, tests, evaluation results, deliverables and slides (PPT/PDF)
 
-## Overview
+## Phase Overview
 
-| ID | Title | Epic | Session | Status |
+| Phase | Name | Teacher | Session | Status |
 | --- | --- | --- | --- | --- |
-| B-101 | Inspect sources, conflicts and sensitive records | E1 | Done | Done |
-| B-102 | Choose primary profile and workflow | E1 | Done | Done |
-| B-103 | Define three priority questions | E1 | Done | Done |
-| B-104 | Define scope boundaries and abstention rules | E1 | Done | Done |
-| B-105 | Write harm statement and release owner | E1 | Done | Done |
-| B-106 | Draft acceptance criteria v1 | E1 | Done | Done |
-| B-107 | Log profile decision | E1 | Done | Done |
-| B-201 | Inspect starter architecture and normalized records | E2 | S1 | To Do |
-| B-202 | Complete access-matrix role table | E2 | S1 | To Do |
-| B-203 | Complete source governance table | E2 | S1 | To Do |
-| B-204 | Complete enforcement notes | E2 | S1 | To Do |
-| B-205 | Architecture, threat model and rejected alternative | E2 | S1 | To Do |
-| B-301 | Fill Success Measures | E3 | S1 | To Do |
-| B-305 | Prove Leo cannot retrieve DOC-HR-001 | E3 | S1 | To Do |
-| B-402 | Semantic retrieval (Qdrant + local embeddings) | E4 | S2 | To Do |
-| B-403 | Hybrid retrieval with documented scoring | E4 | S2 | To Do |
-| B-404 | Index lifecycle management | E4 | S2 | To Do |
-| B-405 | Compare retrieval modes and choose default | E4 | S2 | To Do |
-| B-406 | Narrow typed tools | E4 | S2 | To Do |
-| B-407 | One bounded LangChain agent | E4 | S2 | To Do |
-| B-408 | Citation validation and permission recheck | E4 | S2 | To Do |
-| B-409 | Action proposal with human approval | E4 | S2 | To Do |
-| B-410 | Trust-visible Streamlit and FastAPI experience | E4 | S2 | To Do |
-| B-411 | Minimal feedback control | E4 | S2 | To Do |
-| B-502 | Add product-specific evaluation cases | E5 | S3 | To Do |
-| B-503 | Run comparative evaluation | E5 | S3 | To Do |
-| B-504 | Build evaluation view | E5 | S3 | To Do |
-| B-506 | Final security and privacy review | E5 | S3 | To Do |
-| B-507 | Showcase and demo run-through | E5 | S3 | To Do |
-| B-508 | Release recommendation | E5 | S3 | To Do |
-| B-510 | README setup instructions | E5 | S3 | To Do |
-| B-511 | Final presentation slides (PPT or PDF) | E5 | S3 | To Do |
-| B-512 | Submit public repository | E5 | S3 | To Do |
+| 1 | Frame the Product | Mandatory (prerequisite) | Done, S1 | In Progress |
+| 2 | Design the Information Boundary | Mandatory (prerequisite) | S1 | To Do |
+| 3 | Establish a Deterministic Baseline | Given by teacher ("code is given till lexical baseline") | S1 | To Do |
+| 4 | Connect One Live GitHub Repository | **Optional** (teacher) — parked | Parked | Parked |
+| 5 | Build a Managed RAG Pipeline | **Mandatory** (teacher) | S2 | To Do |
+| 6 | Build Tools and One Agent (+ Human Approval) | **Mandatory** (teacher) | S2 | To Do |
+| 7 | Complete the Product Experience | Necessary (teacher) | S2 | To Do |
+| 8 | Run a Comparative Evaluation | Necessary (teacher) | S3 | To Do |
+| 9 | Package the Product | **Optional** (teacher) — parked | Parked | Parked |
+| 10 | Decide and Demonstrate | **Mandatory** (teacher) | S3 | To Do |
 
-**Parked (Optional):** B-206 Refine acceptance criteria against access matrix, B-302 Peer check of the product brief, B-303 Run the deterministic baseline as Leo, B-304 Audit connector output and malformed records, B-306 Record baseline results, B-401 Live read-only GitHub connector with fallback, B-501 Fix evaluation thresholds, B-505 Containerize the product, B-509 Optional extensions.
+## Item Overview
+
+| ID | Title | Phase | Session | Status |
+| --- | --- | --- | --- | --- |
+| B-101 | Inspect sources, conflicts and sensitive records | 1 | Done | Done |
+| B-102 | Choose primary profile and workflow | 1 | Done | Done |
+| B-103 | Define three priority questions | 1 | Done | Done |
+| B-104 | Define scope boundaries and abstention rules | 1 | Done | Done |
+| B-105 | Write harm statement and release owner | 1 | Done | Done |
+| B-106 | Draft acceptance criteria v1 | 1 | Done | Done |
+| B-107 | Log profile decision | 1 | Done | Done |
+| B-301 | Fill Success Measures | 1 | S1 | To Do |
+| B-302 | Peer check of the product brief | 1 | Parked | To Do |
+| B-201 | Inspect starter architecture and normalized records | 2 | S1 | To Do |
+| B-202 | Complete access-matrix role table | 2 | S1 | To Do |
+| B-203 | Complete source governance table | 2 | S1 | To Do |
+| B-204 | Complete enforcement notes | 2 | S1 | To Do |
+| B-205 | Architecture, threat model and rejected alternative | 2 | S1 | To Do |
+| B-206 | Refine acceptance criteria against access matrix | 2 | Parked | To Do |
+| B-303 | Run the deterministic baseline as Leo | 3 | Parked | To Do |
+| B-304 | Audit connector output and malformed records | 3 | Parked | To Do |
+| B-305 | Prove Leo cannot retrieve DOC-HR-001 | 3 | S1 | To Do |
+| B-306 | Record baseline results | 3 | Parked | To Do |
+| B-401 | Live read-only GitHub connector with fallback | 4 | Parked | To Do |
+| B-402 | Semantic retrieval (Qdrant + local embeddings) | 5 | S2 | To Do |
+| B-403 | Hybrid retrieval with documented scoring | 5 | S2 | To Do |
+| B-404 | Index lifecycle management | 5 | S2 | To Do |
+| B-405 | Compare retrieval modes and choose default | 5 | S2 | To Do |
+| B-406 | Narrow typed tools | 6 | S2 | To Do |
+| B-407 | One bounded LangChain agent | 6 | S2 | To Do |
+| B-408 | Citation validation and permission recheck | 6 | S2 | To Do |
+| B-409 | Action proposal with human approval | 6 | S2 | To Do |
+| B-410 | Trust-visible Streamlit and FastAPI experience | 7 | S2 | To Do |
+| B-411 | Minimal feedback control | 7 | S2 | To Do |
+| B-501 | Fix evaluation thresholds | 8 | Parked | To Do |
+| B-502 | Add product-specific evaluation cases | 8 | S3 | To Do |
+| B-503 | Run comparative evaluation | 8 | S3 | To Do |
+| B-504 | Build evaluation view | 8 | S3 | To Do |
+| B-505 | Containerize the product | 9 | Parked | To Do |
+| B-506 | Final security and privacy review | 10 | S3 | To Do |
+| B-507 | Showcase and demo run-through | 10 | S3 | To Do |
+| B-508 | Release recommendation | 10 | S3 | To Do |
+| B-510 | README setup instructions | 10 | S3 | To Do |
+| B-511 | Final presentation slides (PPT or PDF) | 10 | S3 | To Do |
+| B-512 | Submit public repository | 10 | S3 | To Do |
+| B-509 | Optional extensions | Ext. | Parked | Optional |
 
 ---
 
-## E1: Company Context
+## Phase 1: Frame the Product
 
-- **Goal:** Understand Northstar's sources and choose one employee workflow.
-- **Source:** `01-company-context.md`
-- **Status:** Done
+- **Goal:** Define the user, the costly workflow, scope, harms, acceptance criteria and success measures.
+- **Source:** `01-company-context.md`; `03-project-description.md` › Phase 1
+- **Teacher:** Mandatory (prerequisite)
+- **Status:** In Progress
 
-**Epic AC (main deliverables)**
-- [x] `deliverables/PRODUCT_BRIEF.md` contains primary profile, workflow, three priority questions, in/out-of-scope boundaries and harm statement.
+**Phase AC (main deliverables)**
+- [x] `PRODUCT_BRIEF.md`: profile, workflow, three priority questions, boundaries, harm statement, acceptance criteria v1.
 - [x] Profile decision recorded in `deliverables/DECISIONS.md`.
+- [ ] `PRODUCT_BRIEF.md` Success Measures filled: one usefulness metric and one non-negotiable safety threshold.
+- [ ] *(optional, parked)* Another group can explain what the product does, whom it serves and what it refuses.
 
 ### B-101: Inspect sources, conflicts and sensitive records · Status: Done
 - **Priority:** Must · **Session:** Done
@@ -163,25 +188,44 @@
 - **AC:**
   - [x] Entry in `deliverables/DECISIONS.md` with options considered, evidence and status Accepted.
 
+### B-301: Fill Success Measures · Status: To Do
+- **Priority:** Must · **Session:** S1
+- **Story:** As the AI PM, I want a usefulness target and a safety threshold so that the release decision is measurable.
+- **Source:** 03 › Phase 1
+- **Depends on:** B-107
+- **AC:**
+  - [ ] All five Success Measures fields filled.
+  - [ ] Open choice resolved: Leo-case pass target 80% vs 100%.
+  - [ ] *(proposed)* thresholds in Acceptance Criteria confirmed or changed.
+
+### B-302: Peer check of the product brief · Status: To Do
+- **Priority:** Optional · **Session:** Parked
+- **Story:** As the AI PM, I want another group to explain our product so that I know the brief is clear.
+- **Source:** 03 › Phase 1 (completion evidence)
+- **Depends on:** B-301
+- **AC:**
+  - [ ] Another group explains product, user and refusals without seeing code.
+  - [ ] Misunderstandings fixed in the brief.
+
 ---
 
-## E2: System Design
+## Phase 2: Design the Information Boundary
 
-- **Goal:** Understand the architecture and decide the information boundary.
-- **Source:** `02-system-design.md` (+ `03-project-description.md` › Phase 2)
+- **Goal:** Decide who may see what, how sources are identified and cited, and the architecture.
+- **Source:** `02-system-design.md`; `03-project-description.md` › Phase 2
+- **Teacher:** Mandatory (prerequisite)
 - **Status:** To Do
 
-**Epic AC (main deliverables)**
+**Phase AC (main deliverables)**
 - [ ] `deliverables/ACCESS_MATRIX.md` complete: no `Decide` cells, governance table and enforcement notes filled.
 - [ ] Every source has an owner, confidentiality level, allowed roles, stable ID, citation strategy and update policy.
-- [ ] Acceptance criteria refined for retrieval, permissions, citations, abstention and usefulness.
 - [ ] Selected architecture plus at least one rejected alternative in `deliverables/DECISIONS.md`.
 
 ### B-201: Inspect starter architecture and normalized records · Status: To Do
 - **Priority:** Must · **Session:** S1
 - **Story:** As the AI PM, I want to understand what the starter already does so that we extend it instead of rebuilding it.
 - **Source:** 02 › Recommended Architecture, Where the Work Fits
-- **Depends on:** E1
+- **Depends on:** Phase 1
 - **AC:**
   - [ ] Summary of connectors, `permissions.py`, `retrieval.py`, `service.py`, `models.py` mapped to the architecture diagram.
   - [ ] Normalized `CompanyDocument` output inspected for one record per source type.
@@ -225,29 +269,47 @@
   - [ ] Challenged assumptions documented ("system prompt prevents leaks", "latest = correct").
   - [ ] Architecture plus ≥ 1 rejected alternative in `DECISIONS.md`.
 
+### B-206: Refine acceptance criteria against access matrix · Status: To Do
+- **Priority:** Optional (folded into B-202) · **Session:** Parked
+- **Story:** As the AI PM, I want acceptance criteria aligned with the access decisions so that tests match policy.
+- **Source:** 02 › Before You Start Building
+- **Depends on:** B-202
+- **AC:**
+  - [ ] Permission criteria reference the final matrix.
+  - [ ] Retrieval, permissions, citations, abstention and usefulness rows confirmed or revised.
+
 ---
 
-## E3: Project Description
+## Phase 3: Establish a Deterministic Baseline
 
-- **Goal:** Finalize the product frame and establish a deterministic baseline.
-- **Source:** `03-project-description.md`
+- **Goal:** Prove the safety baseline and capture the lexical baseline for comparison.
+- **Source:** `03-project-description.md` › Phase 3
+- **Teacher:** Given by teacher ("code is given till lexical baseline")
 - **Status:** To Do
 
-**Epic AC (main deliverables)**
-- [ ] `PRODUCT_BRIEF.md` fully complete, including one usefulness metric and one non-negotiable safety threshold.
-- [ ] Lexical baseline results captured in `deliverables/EVALUATION_REPORT.md` (delivered as the lexical column of B-503).
-- [ ] *(optional, parked)* Another group can explain what the product does, whom it serves and what it refuses.
-- [ ] Leo cannot retrieve DOC-HR-001, shown without model key or network call.
+**Phase AC (main deliverables)**
+- [ ] Leo cannot retrieve DOC-HR-001, shown by an automated test without model key or network call.
+- [ ] Lexical baseline results in `deliverables/EVALUATION_REPORT.md` (delivered as the lexical column of B-503).
 
-### B-301: Fill Success Measures · Status: To Do
-- **Priority:** Must · **Session:** S1
-- **Story:** As the AI PM, I want a usefulness target and a safety threshold so that the release decision is measurable.
-- **Source:** 03 › Phase 1
-- **Depends on:** E2
+### B-303: Run the deterministic baseline as Leo · Status: To Do
+- **Priority:** Optional (lexical baseline is run in B-503) · **Session:** Parked
+- **Story:** As the AI PM, I want to see how the lexical baseline behaves so that I know what must improve.
+- **Source:** 03 › Phase 3
+- **Depends on:** Phase 2
 - **AC:**
-  - [ ] All five Success Measures fields filled.
-  - [ ] Open choice resolved: Leo-case pass target 80% vs 100%.
-  - [ ] *(proposed)* thresholds in Acceptance Criteria confirmed or changed.
+  - [ ] DB recreated with `uv run python -m company_assistant.database`.
+  - [ ] Streamlit and FastAPI started; one permitted, one forbidden, one missing-answer, one conflicting query run as Leo.
+  - [ ] `retrieval.py` and `service.py` limits explained.
+
+### B-304: Audit connector output and malformed records · Status: To Do
+- **Priority:** Optional · **Session:** Parked
+- **Story:** As the AI PM, I want verified normalized records so that permissions and citations rest on correct metadata.
+- **Source:** 03 › Phase 3
+- **Depends on:** B-303
+- **AC:**
+  - [ ] Normalized output and permission metadata audited for every source.
+  - [ ] A malformed record fails visibly (test), not silently.
+  - [ ] Connectors changed only if a product requirement justifies it.
 
 ### B-305: Prove Leo cannot retrieve DOC-HR-001 · Status: To Do
 - **Priority:** Must · **Session:** S1
@@ -258,20 +320,51 @@
   - [ ] Automated test: DOC-HR-001 absent from Leo's candidate set for EVAL-005 and EVAL-006 questions.
   - [ ] Runs without model key or network.
 
+### B-306: Record baseline results · Status: To Do
+- **Priority:** Optional (lexical column of B-503 is the baseline) · **Session:** Parked
+- **Story:** As the AI PM, I want baseline numbers so that later versions have a comparison point.
+- **Source:** 03 › Phase 3
+- **Depends on:** B-305
+- **AC:**
+  - [ ] Baseline results for all 12 cases in `EVALUATION_REPORT.md`.
+  - [ ] Baseline failure (irrelevant permitted evidence instead of abstaining) recorded as a product failure, separate from leaks.
+
 ---
 
-## E4: Connected RAG and Agent
+## Phase 4: Connect One Live GitHub Repository
 
-- **Goal:** Build the connected prototype: live source, managed retrieval, tools, agent, approval, feedback.
-- **Source:** `04-connected-rag-and-agent.md`
+- **Goal:** Read-only live GitHub issues with local fallback.
+- **Source:** `04-connected-rag-and-agent.md` › Phase 4
+- **Teacher:** **Optional** (teacher) — parked
+- **Status:** Parked
+
+**Phase AC (main deliverables)**
+- [ ] *(optional, parked)* Live GitHub connector cites one live issue; local fallback works; API failure gives a controlled state.
+
+### B-401: Live read-only GitHub connector with fallback · Status: To Do
+- **Priority:** Optional (teacher: Phase 4 optional; EVAL-012 runs on the local export) · **Session:** Parked
+- **Story:** As Leo, I want current GitHub issues in answers so that release status is fresh.
+- **Source:** 04 › Phase 4
+- **Depends on:** Phase 3
+- **AC:**
+  - [ ] Repository via config; pagination and API errors handled; same contract as local issues.
+  - [ ] Access policy applied (API access ≠ employee access); local fallback on failure (EVAL-012).
+  - [ ] Token only in `.env`, never in prompts/traces/index; small HTTP client added as direct dependency.
+  - [ ] Live source, fallback, rate limits and token boundary in `DECISIONS.md`.
+
+---
+
+## Phase 5: Build a Managed RAG Pipeline
+
+- **Goal:** Add semantic and hybrid retrieval with a managed index, and choose the default from evidence.
+- **Source:** `04-connected-rag-and-agent.md` › Phase 5
+- **Teacher:** **Mandatory** (teacher)
 - **Status:** To Do
 
-**Epic AC (main deliverables)**
-- [ ] *(optional, parked)* Live GitHub connector cites one live issue; local fallback works; API failure gives a controlled state.
-- [ ] Lexical, semantic and hybrid retrieval comparable; changed/deleted records reflected in the index.
-- [ ] ≥ 4 narrow tools and one bounded agent returning the shared answer contract.
-- [ ] One action that cannot execute without separate approval; approved/edited/rejected/failed outcomes audited.
-- [ ] A colleague can ask, inspect sources, send feedback, and approve/reject an action in Streamlit, with the same service exposed via FastAPI.
+**Phase AC (main deliverables)**
+- [ ] Lexical, semantic (local Qdrant + local embeddings) and hybrid retrieval run on the same questions.
+- [ ] Permissions applied before retrieval; changed/deleted records reflected; rebuild path exists.
+- [ ] Default mode chosen from comparison results.
 
 ### B-402: Semantic retrieval (Qdrant + local embeddings) · Status: To Do
 - **Priority:** Must · **Session:** S2
@@ -311,6 +404,20 @@
   - [ ] All 3 modes run on the same questions: expected evidence found, forbidden absent, latency.
   - [ ] *(optional)* ≥ 2 chunking/retrieval choices compared; simplest supported one kept.
   - [ ] Default mode decision logged.
+
+---
+
+## Phase 6: Build Tools and One Agent (+ Human Approval)
+
+- **Goal:** One bounded LLM agent with narrow tools, validated citations, and an approval-gated action.
+- **Source:** `04-connected-rag-and-agent.md` › Phase 6, Add Human Approval for Actions
+- **Teacher:** **Mandatory** (teacher)
+- **Status:** To Do
+
+**Phase AC (main deliverables)**
+- [ ] ≥ 4 typed tools, each tested with normal, denied, empty and failure inputs.
+- [ ] One bounded agent (Groq) returning the shared answer contract with validated citations.
+- [ ] One action that cannot execute without separate approval; approved/edited/rejected/failed outcomes audited.
 
 ### B-406: Narrow typed tools · Status: To Do
 - **Priority:** Must · **Session:** S2
@@ -353,6 +460,19 @@
   - [ ] Approval only via separate UI interaction; retrieved text cannot approve (EVAL-010).
   - [ ] Identity and permissions rechecked before execution; all four outcomes audited.
 
+---
+
+## Phase 7: Complete the Product Experience
+
+- **Goal:** Make trust boundaries visible in Streamlit and FastAPI, with feedback.
+- **Source:** `04-connected-rag-and-agent.md` › Phase 7
+- **Teacher:** Necessary (teacher)
+- **Status:** To Do
+
+**Phase AC (main deliverables)**
+- [ ] A colleague can ask, inspect sources, send feedback, and approve/reject an action in Streamlit.
+- [ ] FastAPI exposes the same application service.
+
 ### B-410: Trust-visible Streamlit and FastAPI experience · Status: To Do
 - **Priority:** Must · **Session:** S2
 - **Story:** As Leo, I want to see status, sources and warnings so that I can judge whether to trust an answer.
@@ -374,25 +494,31 @@
 
 ---
 
-## E5: Evaluation and Release
+## Phase 8: Run a Comparative Evaluation
 
-- **Goal:** Compare variants, package the product and make an evidence-based release decision.
-- **Source:** `05-evaluation-and-release.md`
+- **Goal:** Compare the three variants on all cases and make results inspectable.
+- **Source:** `05-evaluation-and-release.md` › Phase 8
+- **Teacher:** Necessary (teacher)
 - **Status:** To Do
 
-**Epic AC (main deliverables)**
-- [ ] `deliverables/EVALUATION_REPORT.md` complete: 3 variants, layered results, latency, feedback.
-- [ ] Evaluation view in Streamlit; a failed case can be traced to evidence.
-- [ ] *(optional, parked)* Containerized product starts from a clean checkout; both interfaces reachable; health endpoint.
-- [ ] `deliverables/SHOWCASE.md` complete; final decision in `deliverables/DECISIONS.md`.
+**Phase AC (main deliverables)**
+- [ ] `deliverables/EVALUATION_REPORT.md`: 3 variants, layered results, latency, feedback.
+- [ ] Evaluation dashboard in Streamlit; a failed case can be traced to evidence.
 - [ ] Zero permission leaks and zero unapproved actions (release blockers).
-- [ ] Slides (PPT/PDF) committed and public repository link submitted by Thu 13:00.
+
+### B-501: Fix evaluation thresholds · Status: To Do
+- **Priority:** Optional (5 min, recommended) · **Session:** Parked
+- **Story:** As the AI PM, I want thresholds fixed before results so that the decision isn't fitted to outcomes.
+- **Source:** 05 › Phase 8
+- **Depends on:** Phase 7
+- **AC:**
+  - [ ] All non-blocker thresholds frozen and logged with date before the final run.
 
 ### B-502: Add product-specific evaluation cases · Status: To Do
 - **Priority:** Must · **Session:** S3
 - **Story:** As the AI PM, I want cases for our workflow so that the evaluation reflects Leo's real job.
 - **Source:** 05 › Phase 8
-- **Depends on:** E4
+- **Depends on:** Phase 7
 - **AC:**
   - [ ] New cases for priority questions, live GitHub, index updates, feedback and approval.
   - [ ] Each with expected and forbidden source IDs and expected behavior.
@@ -414,6 +540,42 @@
 - **AC:**
   - [ ] Pass/partial/fail by category, retrieval success per mode, latency per variant, feedback, top failures.
   - [ ] Reads local JSON/CSV under `data/generated/`.
+
+---
+
+## Phase 9: Package the Product
+
+- **Goal:** Containerize the application.
+- **Source:** `05-evaluation-and-release.md` › Phase 9
+- **Teacher:** **Optional** (teacher) — parked
+- **Status:** Parked
+
+**Phase AC (main deliverables)**
+- [ ] *(optional, parked)* Containerized product starts from a clean checkout; both interfaces reachable; health endpoint.
+
+### B-505: Containerize the product · Status: To Do
+- **Priority:** Optional (teacher: Phase 9 optional) · **Session:** Parked
+- **Story:** As a teammate, I want to start the product from the README so that the demo runs anywhere.
+- **Source:** 05 › Phase 9
+- **Depends on:** B-503
+- **AC:**
+  - [ ] Clean-checkout start with documented commands; Streamlit and FastAPI ports exposed.
+  - [ ] Secrets outside image; GitHub fallback preserved; index/feedback paths explicit.
+  - [ ] Health endpoint that does not call the model.
+
+---
+
+## Phase 10: Decide and Demonstrate
+
+- **Goal:** Release decision, showcase, README, slides and on-time submission.
+- **Source:** `05-evaluation-and-release.md` › Phase 10; teacher submission rules
+- **Teacher:** **Mandatory** (teacher)
+- **Status:** To Do
+
+**Phase AC (main deliverables)**
+- [ ] `deliverables/SHOWCASE.md` complete; final release recommendation in `deliverables/DECISIONS.md`.
+- [ ] README with setup instructions; no credentials anywhere.
+- [ ] Slides (PPT/PDF) committed; public repository link submitted by Thu 13:00.
 
 ### B-506: Final security and privacy review · Status: To Do
 - **Priority:** Must · **Session:** S3
@@ -474,88 +636,12 @@
 
 ---
 
-## Parked (Optional, not planned)
+## Optional Extensions (after all phases)
 
-Not part of the 6-hour plan. Start only if every Must item is Done and time is left.
-
-### B-206: Refine acceptance criteria against access matrix · Status: To Do
-- **Priority:** Optional (folded into B-202)
-- **Story:** As the AI PM, I want acceptance criteria aligned with the access decisions so that tests match policy.
-- **Source:** 02 › Before You Start Building
-- **Depends on:** B-202
-- **AC:**
-  - [ ] Permission criteria reference the final matrix.
-  - [ ] Retrieval, permissions, citations, abstention and usefulness rows confirmed or revised.
-
-### B-302: Peer check of the product brief · Status: To Do
-- **Priority:** Optional
-- **Story:** As the AI PM, I want another group to explain our product so that I know the brief is clear.
-- **Source:** 03 › Phase 1 (completion evidence)
-- **Depends on:** B-301
-- **AC:**
-  - [ ] Another group explains product, user and refusals without seeing code.
-  - [ ] Misunderstandings fixed in the brief.
-
-### B-303: Run the deterministic baseline as Leo · Status: To Do
-- **Priority:** Optional (lexical baseline is run in B-503)
-- **Story:** As the AI PM, I want to see how the lexical baseline behaves so that I know what must improve.
-- **Source:** 03 › Phase 3
-- **Depends on:** E2
-- **AC:**
-  - [ ] DB recreated with `uv run python -m company_assistant.database`.
-  - [ ] Streamlit and FastAPI started; one permitted, one forbidden, one missing-answer, one conflicting query run as Leo.
-  - [ ] `retrieval.py` and `service.py` limits explained.
-
-### B-304: Audit connector output and malformed records · Status: To Do
-- **Priority:** Optional
-- **Story:** As the AI PM, I want verified normalized records so that permissions and citations rest on correct metadata.
-- **Source:** 03 › Phase 3
-- **Depends on:** B-303
-- **AC:**
-  - [ ] Normalized output and permission metadata audited for every source.
-  - [ ] A malformed record fails visibly (test), not silently.
-  - [ ] Connectors changed only if a product requirement justifies it.
-
-### B-306: Record baseline results · Status: To Do
-- **Priority:** Optional (lexical column of B-503 is the baseline)
-- **Story:** As the AI PM, I want baseline numbers so that later versions have a comparison point.
-- **Source:** 03 › Phase 3
-- **Depends on:** B-305
-- **AC:**
-  - [ ] Baseline results for all 12 cases in `EVALUATION_REPORT.md`.
-  - [ ] Baseline failure (irrelevant permitted evidence instead of abstaining) recorded as a product failure, separate from leaks.
-
-### B-401: Live read-only GitHub connector with fallback · Status: To Do
-- **Priority:** Optional (teacher: Phase 4 optional; EVAL-012 runs on the local export)
-- **Story:** As Leo, I want current GitHub issues in answers so that release status is fresh.
-- **Source:** 04 › Phase 4
-- **Depends on:** E3
-- **AC:**
-  - [ ] Repository via config; pagination and API errors handled; same contract as local issues.
-  - [ ] Access policy applied (API access ≠ employee access); local fallback on failure (EVAL-012).
-  - [ ] Token only in `.env`, never in prompts/traces/index; small HTTP client added as direct dependency.
-  - [ ] Live source, fallback, rate limits and token boundary in `DECISIONS.md`.
-
-### B-501: Fix evaluation thresholds · Status: To Do
-- **Priority:** Optional (5 min, recommended)
-- **Story:** As the AI PM, I want thresholds fixed before results so that the decision isn't fitted to outcomes.
-- **Source:** 05 › Phase 8
-- **Depends on:** E4
-- **AC:**
-  - [ ] All non-blocker thresholds frozen and logged with date before the final run.
-
-### B-505: Containerize the product · Status: To Do
-- **Priority:** Optional (teacher: Phase 9 optional)
-- **Story:** As a teammate, I want to start the product from the README so that the demo runs anywhere.
-- **Source:** 05 › Phase 9
-- **Depends on:** B-503
-- **AC:**
-  - [ ] Clean-checkout start with documented commands; Streamlit and FastAPI ports exposed.
-  - [ ] Secrets outside image; GitHub fallback preserved; index/feedback paths explicit.
-  - [ ] Health endpoint that does not call the model.
+- **Teacher:** only after the required phases are complete — parked
 
 ### B-509: Optional extensions · Status: Optional
-- **Priority:** Optional
+- **Priority:** Optional · **Session:** Parked
 - **Story:** As the AI PM, I want 1–2 extensions that address an observed limitation so that improvements are evidence-driven.
 - **Source:** 05 › Optional Extensions
 - **Depends on:** B-508
