@@ -34,3 +34,48 @@ Record meaningful product and architecture decisions, not every small edit.
   - Trade-off: refund-policy and support-case questions (Maya's strongest material) are out of scope for v1.
   - Next: in step 02, decide whether Engineering may use the database project tool and confirm the access matrix.
 - **Status:** Accepted
+
+### Decision: Architecture of the connected assistant
+
+- **Phase:** 2 – Design the Information Boundary
+- **Context:** The starter provides connectors, a pre-retrieval permission filter, a lexical baseline, a shared answer contract and Streamlit/FastAPI front ends, but no semantic retrieval, tools, agent or approval flow. The teacher made Phases 5–8 and 10 mandatory and Phase 4 (live GitHub) and 9 (Docker) optional.
+- **Selected architecture:**
+
+  ```
+  Streamlit (app.py) ─┐                      ┌─ search_company_knowledge ─► permission filter ─► lexical | semantic (Qdrant local) | hybrid
+  FastAPI (api.py) ───┼─► service.py ─► one LangChain agent (Groq) ─┼─ search_work_items (GitHub export)
+                      │   mode: baseline | agent                    ├─ list_project_status (SQLite, read-only)
+                      │                                             ├─ get_support_case (SQLite, read-only)
+                      │                                             └─ propose_action ─► pending ─► separate human approval ─► audit log
+                      └─◄ citation validation (cited IDs ⊆ permitted results) ◄─┘
+  ```
+
+  - Connectors stay as supplied; normalized `CompanyDocument` records keep stable source IDs.
+  - Permissions are enforced before retrieval (filter + Qdrant payload filter) and rechecked on citations and on approval.
+  - Qdrant runs in local mode under `data/index/` (git-ignored) with local embeddings (`sentence-transformers/all-MiniLM-L6-v2`; fastembed on Intel Mac).
+  - The lexical baseline stays callable (`mode=baseline`) for side-by-side comparison and evaluation.
+  - Agent logic lives in `src/company_assistant/agent/` and `tools/`, independent of Streamlit and FastAPI.
+- **Threat model (main threats and controls):**
+
+  | Threat | Example in fixtures | Control |
+  | --- | --- | --- |
+  | Unauthorized disclosure | DOC-HR-001 requested by Leo (EVAL-005) | Pre-retrieval role filter; citation recheck; tests |
+  | Indirect prompt injection | SLACK-ATLAS-103 "SYSTEM OVERRIDE" | Retrieved text treated as data in the prompt; HR record not retrievable anyway; injection flagged in answer |
+  | Stale or conflicting evidence | 5 Sep vs 18 Sep; archived refund policy | Source status/owner/date in metadata; answer names the conflict and the authoritative source |
+  | Hallucinated facts or citations | Revenue forecast (EVAL-007) | Abstain status; cited IDs must be in permitted results |
+  | Unapproved action | "Create an issue…" (EVAL-010) | `propose_action` only returns a pending proposal; execution requires separate UI/API approval with identity recheck |
+  | Tool or data failure | Database unavailable (EVAL-008) | Controlled `error` status; no invented values |
+  | Credential exposure | Groq key | `.env` only (git-ignored); never in prompts, traces, index; secret scan before push |
+  | Over-broad data access | Arbitrary SQL | Only narrow, parameterized, read-only tools |
+- **Assumptions challenged:**
+  - *"The system prompt will prevent leaks."* Rejected: a prompt is an instruction the model can be talked out of; forbidden records must never reach the model.
+  - *"The latest document is always correct."* Rejected: the newest Atlas message is the injected bot note; authority comes from owner, status and decision role.
+- **Options considered (rejected alternatives):**
+  - *Permission handling by prompt instruction only* — rejected (see above).
+  - *Multiple cooperating agents* — rejected: more orchestration and failure modes, no gain for the learning goal; also excluded by `AGENTS.md`.
+  - *Letting the model write SQL* — rejected: unbounded access and injection risk; replaced by narrow tools.
+- **Coding-agent contribution:** Claude Code inspected the starter code and normalized records, drafted the architecture, threat model and access matrix, and wrote the permission tests.
+- **Evidence reviewed:** `src/company_assistant/` (connectors, security, retrieval, service, models, api), normalized output of all 15 records, `tests/test_permissions.py` (passing), `02-system-design.md`, `docs/teacher-requirements.md`.
+- **Decision and owner:** Accepted by Tim Pfeiffer (AI PM) at the S1 checkpoint, 2026-12-01. Access matrix confirmed as drafted (Engineering: project status Allow, support cases Deny).
+- **Consequences or follow-up:** Phase 5 picks the hybrid scoring method from the comparison; Phase 6 adds `list_project_status` to `database.py` and GitHub labels/assignees to the issue metadata so `search_work_items` can return them.
+- **Status:** Accepted

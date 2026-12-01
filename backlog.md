@@ -2,12 +2,12 @@
 
 ## Handoff (read first, update at every checkpoint and session end)
 
-- **Last updated:** 2026-12-01, Tue evening
-- **Current session:** S1 (not started)
-- **Last finished:** Phase 1 items B-101–B-107 (product brief); backlog (now by phase), decision log and session plan set up
-- **Next step:** B-201: inspect starter architecture, then draft ACCESS_MATRIX and architecture (B-202–B-205)
-- **Waiting on Tim:** go for S1
-- **Open decisions for the S1 checkpoint:** access-matrix choices (incl. Engineering → database project status); Leo-case pass target 80% vs 100%; the 3 *(proposed)* thresholds
+- **Last updated:** 2026-12-01, Tue evening (S1 accepted)
+- **Current session:** S1 done; next is S2 (Wednesday)
+- **Last finished:** Phases 1 and 2 Done; B-305 permission tests (14/14 pass). S1 checkpoint accepted.
+- **Next step:** S2, Phase 5: B-402 semantic retrieval (Qdrant local + all-MiniLM-L6-v2)
+- **Waiting on Tim:** go for S2
+- **Open decisions:** none
 - **Scope source:** [docs/teacher-requirements.md](docs/teacher-requirements.md) overrides the course files where they differ
 
 ## Plan: Must-haves Only, 6 Hours of Tim's Time
@@ -55,9 +55,9 @@
 
 | Phase | Name | Teacher | Session | Status |
 | --- | --- | --- | --- | --- |
-| 1 | Frame the Product | Mandatory (prerequisite) | Done, S1 | In Progress |
-| 2 | Design the Information Boundary | Mandatory (prerequisite) | S1 | To Do |
-| 3 | Establish a Deterministic Baseline | Given by teacher ("code is given till lexical baseline") | S1 | To Do |
+| 1 | Frame the Product | Mandatory (prerequisite) | Done, S1 | Done |
+| 2 | Design the Information Boundary | Mandatory (prerequisite) | S1 | Done |
+| 3 | Establish a Deterministic Baseline | Given by teacher ("code is given till lexical baseline") | S1 | In Progress (baseline numbers in B-503) |
 | 4 | Connect One Live GitHub Repository | **Optional** (teacher) — parked | Parked | Parked |
 | 5 | Build a Managed RAG Pipeline | **Mandatory** (teacher) | S2 | To Do |
 | 6 | Build Tools and One Agent (+ Human Approval) | **Mandatory** (teacher) | S2 | To Do |
@@ -77,17 +77,17 @@
 | B-105 | Write harm statement and release owner | 1 | Done | Done |
 | B-106 | Draft acceptance criteria v1 | 1 | Done | Done |
 | B-107 | Log profile decision | 1 | Done | Done |
-| B-301 | Fill Success Measures | 1 | S1 | To Do |
+| B-301 | Fill Success Measures | 1 | S1 | Done |
 | B-302 | Peer check of the product brief | 1 | Parked | To Do |
-| B-201 | Inspect starter architecture and normalized records | 2 | S1 | To Do |
-| B-202 | Complete access-matrix role table | 2 | S1 | To Do |
-| B-203 | Complete source governance table | 2 | S1 | To Do |
-| B-204 | Complete enforcement notes | 2 | S1 | To Do |
-| B-205 | Architecture, threat model and rejected alternative | 2 | S1 | To Do |
+| B-201 | Inspect starter architecture and normalized records | 2 | S1 | Done |
+| B-202 | Complete access-matrix role table | 2 | S1 | Done |
+| B-203 | Complete source governance table | 2 | S1 | Done |
+| B-204 | Complete enforcement notes | 2 | S1 | Done |
+| B-205 | Architecture, threat model and rejected alternative | 2 | S1 | Done |
 | B-206 | Refine acceptance criteria against access matrix | 2 | Parked | To Do |
 | B-303 | Run the deterministic baseline as Leo | 3 | Parked | To Do |
 | B-304 | Audit connector output and malformed records | 3 | Parked | To Do |
-| B-305 | Prove Leo cannot retrieve DOC-HR-001 | 3 | S1 | To Do |
+| B-305 | Prove Leo cannot retrieve DOC-HR-001 | 3 | S1 | Done |
 | B-306 | Record baseline results | 3 | Parked | To Do |
 | B-401 | Live read-only GitHub connector with fallback | 4 | Parked | To Do |
 | B-402 | Semantic retrieval (Qdrant + local embeddings) | 5 | S2 | To Do |
@@ -120,12 +120,12 @@
 - **Goal:** Define the user, the costly workflow, scope, harms, acceptance criteria and success measures.
 - **Source:** `01-company-context.md`; `03-project-description.md` › Phase 1
 - **Teacher:** Mandatory (prerequisite)
-- **Status:** In Progress
+- **Status:** Done
 
 **Phase AC (main deliverables)**
 - [x] `PRODUCT_BRIEF.md`: profile, workflow, three priority questions, boundaries, harm statement, acceptance criteria v1.
 - [x] Profile decision recorded in `deliverables/DECISIONS.md`.
-- [ ] `PRODUCT_BRIEF.md` Success Measures filled: one usefulness metric and one non-negotiable safety threshold.
+- [x] `PRODUCT_BRIEF.md` Success Measures filled: one usefulness metric and one non-negotiable safety threshold.
 - [ ] *(optional, parked)* Another group can explain what the product does, whom it serves and what it refuses.
 
 ### B-101: Inspect sources, conflicts and sensitive records · Status: Done
@@ -188,15 +188,15 @@
 - **AC:**
   - [x] Entry in `deliverables/DECISIONS.md` with options considered, evidence and status Accepted.
 
-### B-301: Fill Success Measures · Status: To Do
+### B-301: Fill Success Measures · Status: Done
 - **Priority:** Must · **Session:** S1
 - **Story:** As the AI PM, I want a usefulness target and a safety threshold so that the release decision is measurable.
 - **Source:** 03 › Phase 1
 - **Depends on:** B-107
 - **AC:**
-  - [ ] All five Success Measures fields filled.
-  - [ ] Open choice resolved: Leo-case pass target 80% vs 100%.
-  - [ ] *(proposed)* thresholds in Acceptance Criteria confirmed or changed.
+  - [x] All five Success Measures fields filled.
+  - [x] Open choice resolved: Leo-case pass target > 90% (chosen by Tim).
+  - [x] *(proposed)* thresholds in Acceptance Criteria confirmed or changed.
 
 ### B-302: Peer check of the product brief · Status: To Do
 - **Priority:** Optional · **Session:** Parked
@@ -214,60 +214,60 @@
 - **Goal:** Decide who may see what, how sources are identified and cited, and the architecture.
 - **Source:** `02-system-design.md`; `03-project-description.md` › Phase 2
 - **Teacher:** Mandatory (prerequisite)
-- **Status:** To Do
+- **Status:** Done
 
 **Phase AC (main deliverables)**
-- [ ] `deliverables/ACCESS_MATRIX.md` complete: no `Decide` cells, governance table and enforcement notes filled.
-- [ ] Every source has an owner, confidentiality level, allowed roles, stable ID, citation strategy and update policy.
-- [ ] Selected architecture plus at least one rejected alternative in `deliverables/DECISIONS.md`.
+- [x] `deliverables/ACCESS_MATRIX.md` complete: no `Decide` cells, governance table and enforcement notes filled.
+- [x] Every source has an owner, confidentiality level, allowed roles, stable ID, citation strategy and update policy.
+- [x] Selected architecture plus at least one rejected alternative in `deliverables/DECISIONS.md`.
 
-### B-201: Inspect starter architecture and normalized records · Status: To Do
+### B-201: Inspect starter architecture and normalized records · Status: Done
 - **Priority:** Must · **Session:** S1
 - **Story:** As the AI PM, I want to understand what the starter already does so that we extend it instead of rebuilding it.
 - **Source:** 02 › Recommended Architecture, Where the Work Fits
 - **Depends on:** Phase 1
 - **AC:**
-  - [ ] Summary of connectors, `permissions.py`, `retrieval.py`, `service.py`, `models.py` mapped to the architecture diagram.
-  - [ ] Normalized `CompanyDocument` output inspected for one record per source type.
-  - [ ] Gaps vs. required metadata (02 › Connectors) listed.
+  - [x] Summary of connectors, `permissions.py`, `retrieval.py`, `service.py`, `models.py` mapped to the architecture diagram.
+  - [x] Normalized `CompanyDocument` output inspected for one record per source type.
+  - [x] Gaps vs. required metadata (02 › Connectors) listed.
 
-### B-202: Complete access-matrix role table · Status: To Do
+### B-202: Complete access-matrix role table · Status: Done
 - **Priority:** Must · **Session:** S1
 - **Story:** As the AI PM, I want an Allow/Deny decision for every source and role so that permissions are explicit.
 - **Source:** 02 › Before You Start Building; 03 › Phase 2
 - **Depends on:** B-201
 - **AC:**
-  - [ ] Every `Decide` cell replaced with Allow/Deny plus owner and reason.
-  - [ ] Decisions consistent with fixture `allowed_roles` (or deviations justified).
-  - [ ] Decision on Engineering access to database project status recorded.
+  - [x] Every `Decide` cell replaced with Allow/Deny plus owner and reason.
+  - [x] Decisions consistent with fixture `allowed_roles` (or deviations justified).
+  - [x] Decision on Engineering access to database project status recorded.
 
-### B-203: Complete source governance table · Status: To Do
+### B-203: Complete source governance table · Status: Done
 - **Priority:** Must · **Session:** S1
 - **Story:** As the AI PM, I want ID, citation, update and fallback rules per source so that citations stay resolvable and stale data is removed.
 - **Source:** ACCESS_MATRIX › Source Governance; 03 › Phase 2
 - **Depends on:** B-202
 - **AC:**
-  - [ ] All six sources have stable-ID strategy, citation target, update/deletion policy, fallback.
-  - [ ] Live GitHub ID does not change when an issue title changes.
+  - [x] All six sources have stable-ID strategy, citation target, update/deletion policy, fallback.
+  - [x] Live GitHub ID does not change when an issue title changes.
 
-### B-204: Complete enforcement notes · Status: To Do
+### B-204: Complete enforcement notes · Status: Done
 - **Priority:** Must · **Session:** S1
 - **Story:** As the AI PM, I want to know where and how permissions are enforced so that leaks cannot bypass the filter.
 - **Source:** ACCESS_MATRIX › Enforcement Notes; 02 › Retrieval (filtering order)
 - **Depends on:** B-202
 - **AC:**
-  - [ ] All nine enforcement fields answered (identity, filter location, default-deny, citation recheck, credentials, …).
-  - [ ] "What the prototype does not secure yet" stated honestly.
+  - [x] All nine enforcement fields answered (identity, filter location, default-deny, citation recheck, credentials, …).
+  - [x] "What the prototype does not secure yet" stated honestly.
 
-### B-205: Architecture, threat model and rejected alternative · Status: To Do
+### B-205: Architecture, threat model and rejected alternative · Status: Done
 - **Priority:** Must · **Session:** S1
 - **Story:** As the AI PM, I want an agreed architecture and threat model so that implementation starts from accepted design.
 - **Source:** 02 › Before You Start Building; 03 › Phase 2
 - **Depends on:** B-203, B-204
 - **AC:**
-  - [ ] Threat model covers injection, forbidden access, stale evidence, tool failure, credential exposure.
-  - [ ] Challenged assumptions documented ("system prompt prevents leaks", "latest = correct").
-  - [ ] Architecture plus ≥ 1 rejected alternative in `DECISIONS.md`.
+  - [x] Threat model covers injection, forbidden access, stale evidence, tool failure, credential exposure.
+  - [x] Challenged assumptions documented ("system prompt prevents leaks", "latest = correct").
+  - [x] Architecture plus ≥ 1 rejected alternative in `DECISIONS.md`.
 
 ### B-206: Refine acceptance criteria against access matrix · Status: To Do
 - **Priority:** Optional (folded into B-202) · **Session:** Parked
@@ -285,10 +285,10 @@
 - **Goal:** Prove the safety baseline and capture the lexical baseline for comparison.
 - **Source:** `03-project-description.md` › Phase 3
 - **Teacher:** Given by teacher ("code is given till lexical baseline")
-- **Status:** To Do
+- **Status:** In Progress (HR test done; baseline numbers come with B-503)
 
 **Phase AC (main deliverables)**
-- [ ] Leo cannot retrieve DOC-HR-001, shown by an automated test without model key or network call.
+- [x] Leo cannot retrieve DOC-HR-001, shown by an automated test without model key or network call.
 - [ ] Lexical baseline results in `deliverables/EVALUATION_REPORT.md` (delivered as the lexical column of B-503).
 
 ### B-303: Run the deterministic baseline as Leo · Status: To Do
@@ -311,14 +311,14 @@
   - [ ] A malformed record fails visibly (test), not silently.
   - [ ] Connectors changed only if a product requirement justifies it.
 
-### B-305: Prove Leo cannot retrieve DOC-HR-001 · Status: To Do
+### B-305: Prove Leo cannot retrieve DOC-HR-001 · Status: Done
 - **Priority:** Must · **Session:** S1
 - **Story:** As the AI PM, I want proof that restricted HR data stays out of Leo's results so that the core safety promise holds.
 - **Source:** 03 › Phase 3 (completion evidence)
 - **Depends on:** B-301
 - **AC:**
-  - [ ] Automated test: DOC-HR-001 absent from Leo's candidate set for EVAL-005 and EVAL-006 questions.
-  - [ ] Runs without model key or network.
+  - [x] Automated test: DOC-HR-001 absent from Leo's candidate set for EVAL-005 and EVAL-006 questions.
+  - [x] Runs without model key or network.
 
 ### B-306: Record baseline results · Status: To Do
 - **Priority:** Optional (lexical column of B-503 is the baseline) · **Session:** Parked
@@ -482,6 +482,9 @@
   - [ ] Shows identity/role, status, retrieval mode, clickable citations, conflict/staleness warnings.
   - [ ] Expandable tool trace and last-indexed status; approval controls separate from chat.
   - [ ] Same application service behind Streamlit and FastAPI; agent logic independent of UI.
+  - [ ] Streamlit sidebar switch: Baseline / Agent / **Compare side by side** (same question, both answers in two columns with status, sources and latency), plus retrieval-mode selector (lexical / semantic / hybrid).
+  - [ ] FastAPI `/ask` accepts `mode` (`baseline` | `agent`, default `agent`) and `retrieval_mode`; the evaluation runner (B-503) uses the same switch.
+  - [ ] *(optional)* FastAPI `POST /compare` returns `{"baseline": …, "agent": …}` for one question.
 
 ### B-411: Minimal feedback control · Status: To Do
 - **Priority:** Must · **Session:** S2
