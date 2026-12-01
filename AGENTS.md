@@ -39,8 +39,11 @@ This repository is an educational prototype of a private-company assistant. Foll
 
 ## Backlog and Decision Log Workflow
 
-- **Backlog:** At the start of each session, read [backlog.md](backlog.md). Take the first item that is not `Done` and whose dependencies are `Done`. Present a plan for that item only and wait for approval.
-- **Status:** Set the item to `In Progress` when work starts. Set it to `Done` only when every AC box is ticked and Tim Pfeiffer (AI PM) has accepted the evidence. Do not start the next epic until its predecessor's Epic AC is ticked and accepted.
+- **Backlog:** At the start of each session, read [backlog.md](backlog.md) and its session plan (S1–S3). Work only on `Must` items of the current session, top to bottom. Parked optional items are not started unless Tim asks.
+- **Time-boxed approvals:** Present one short plan per session, then work through its items without asking per item. Stop for Tim only at the checkpoints listed in the session table, or for a decision only the human can make (scope, access policy, thresholds, release).
+- **Status:** Set the item to `In Progress` when work starts and to `Done` when every AC box is ticked. Tim accepts the evidence at the session checkpoint; do not start the next session's items before that acceptance.
+- **Handoff:** Update the `Handoff` block at the top of `backlog.md` at every checkpoint and at the end of every session (current session, last finished, next step, waiting on Tim, open decisions).
+- **Teacher requirements:** [docs/teacher-requirements.md](docs/teacher-requirements.md) overrides the numbered course files where they differ (e.g. live GitHub and Docker are optional).
 - **No unplanned work:** If new work appears, propose a new backlog item instead of doing it silently.
 - **Decision log:** After every decision the human makes, append a dated one-line entry to [decision_log.md](decision_log.md) (ID, date, epic, decision, rationale/alternatives, decided by). Major product or architecture decisions also get a full entry in `deliverables/DECISIONS.md`.
 
