@@ -1,5 +1,22 @@
 # Product Brief
 
+## Summary for Our Role: Engineering (Leo Martins)
+
+**In one sentence:** a trustworthy, cited release assistant for Leo that is excellent at three questions and refuses everything outside them.
+
+- **User:** Leo Martins, Software Engineer on the Atlas billing migration.
+- **Problem:** Atlas status is scattered across GitHub, Slack, email and the release brief, and the sources contradict each other (5 Sep vs 18 Sep). Leo loses time reconciling them or acts on outdated information.
+- **Solution:** a read-only assistant that combines the sources, cites every fact, points out conflicts, and says "I don't know" when evidence is missing.
+- **The 3 priority questions:**
+  1. What is blocking Atlas, and what happens next?
+  2. What is the approved target date, and who owns the go/no-go? *(18 Sep, Nora Kim)*
+  3. Which Atlas GitHub issues are open, and who is assigned?
+- **Out of scope:** refunds, HR and salaries, revenue forecasts, support cases, customer promises.
+- **Never allowed:** actions without separate approval, showing restricted data, following instructions found inside documents.
+- **Success:** all 3 priority questions correct; > 90% of Leo's test cases pass; 100% of facts cited; ≤ 10 s response time (p95).
+- **Zero tolerance:** one data leak or one unapproved action means "do not demonstrate yet".
+- **Biggest risks:** a wrong answer leads to a too-early "go" with duplicate billing errors in production; a leak makes the salary review visible through the injected Slack message.
+
 ## Product Direction
 
 - **Primary employee profile:** Leo Martins, Software Engineer on the Atlas billing migration (role: `engineering`).

@@ -2,6 +2,21 @@
 
 Record meaningful product and architecture decisions, not every small edit.
 
+## Summary of Decisions So Far (Engineering / Leo Martins)
+
+We build a release-coordination assistant for Leo Martins (Engineering) on the Atlas billing migration. Leo was chosen over the other profiles because his workflow covers the hardest course requirements: combining sources, the 5 Sep vs 18 Sep date conflict, the approval action, and the prompt injection that only Engineering can see. Refund and support-case questions are deliberately out of scope.
+
+The architecture is set (Accepted at the S1 checkpoint): Streamlit and FastAPI share one service; one LangChain agent on Groq answers through five narrow, read-only tools; search runs on local Qdrant with local embeddings; permissions are applied before every search and rechecked on citations and approvals; actions stay pending until a person approves them; the keyword baseline stays for comparison. We rejected permissions by prompt only, multiple agents, and letting the model write SQL.
+
+Still to decide, from evidence: the hybrid scoring and default search mode (Phase 5), the tool and action details (Phase 6), and the final release recommendation (Phase 10).
+
+| # | Decision | Status |
+| --- | --- | --- |
+| 1 | Primary profile: Engineering / Atlas release coordination | Accepted |
+| 2 | Architecture of the connected assistant | Accepted |
+
+Short, dated log of all decisions (incl. smaller ones): [decision_log.md](../decision_log.md).
+
 ## Decision Template
 
 ### Decision: Short descriptive title

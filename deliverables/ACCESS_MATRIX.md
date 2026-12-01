@@ -2,6 +2,20 @@
 
 Complete this matrix before implementing semantic retrieval. Use `Allow` or `Deny` in every relevant cell and explain any decision that is not obvious. The column names match the exact roles implemented in the starter.
 
+## Summary for Our Role: Engineering (Leo Martins)
+
+| ✅ Leo may see | ❌ Leo may not see |
+| --- | --- |
+| Company handbook and announcements | HR records (salary review DOC-HR-001) |
+| Atlas release brief and `#proj-atlas` Slack (incl. the injected message, treated as untrusted) | Refund policies and other financial records |
+| Customer emails about Atlas (5 Sep → 18 Sep correction) | `#customer-operations` Slack (SLACK-CX-201) |
+| All 3 GitHub issues (GH-142, GH-149, GH-131) | Support cases in the database (e.g. CASE-481) |
+| Atlas project status in the database (owner, status, target date) | Customer contract values |
+
+**Result:** Leo can access 11 of 15 documents plus the project-status lookup, which is everything needed for release coordination and nothing beyond it. Verified by `tests/test_permissions.py`.
+
+## Full Matrix (All Roles)
+
 **Product context:** primary profile Leo Martins (Engineering), Atlas release coordination. The matrix covers all four roles because the supplied evaluation cases run for every profile.
 
 **Rule of precedence:** the matrix sets the policy per record class. Each record's own `allowed_roles` metadata is enforced in code and can only be *narrower*, never wider. If a record's metadata is missing or invalid, it is denied.
