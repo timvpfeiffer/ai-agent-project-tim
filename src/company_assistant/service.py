@@ -1,11 +1,23 @@
 """Interface-independent baseline assistant service."""
 
+import time
+from collections.abc import Sequence
 from pathlib import Path
 from textwrap import shorten
 
+from company_assistant.agent import run_agent
 from company_assistant.connectors import load_all_documents
-from company_assistant.models import Answer, Citation, EmployeeContext
-from company_assistant.retrieval import lexical_search
+from company_assistant.database import DATABASE_PATH
+from company_assistant.indexing import SemanticIndex
+from company_assistant.models import (
+    Answer,
+    AnswerMode,
+    Citation,
+    EmployeeContext,
+    RetrievalMode,
+)
+from company_assistant.retrieval import DEFAULT_MODE, lexical_search
+from company_assistant.tools import ToolContext
 
 
 def _excerpt(content: str, width: int = 240) -> str:
@@ -60,3 +72,43 @@ def answer_with_baseline(
             "No language model or agent was used",
         ],
     )
+
+
+# --- Connected assistant (agent) --------------------------------------------
+
+
+def get_index(documents: list | None = None) -> SemanticIndex:
+    """Return the local semantic index, synchronized with the current exports."""
+
+    index = SemanticIndex()
+    index.sync(documents if documents is not None else load_all_documents())
+    return index
+
+
+def answer_question(
+    question: str,
+    employee: EmployeeContext,
+    mode: AnswerMode = "agent",
+    retrieval_mode: RetrievalMode = DEFAULT_MODE,
+    history: Sequence[dict] = (),
+    data_root: Path = Path("data/raw"),
+    db_path: Path = DATABASE_PATH,
+) -> Answer:
+    """Single entry point for Streamlit, FastAPI and the evaluation runner."""
+
+    start = time.perf_counter()
+    if mode == "baseline":
+        answer = answer_with_baseline(question, employee, data_root)
+    else:
+        documents = load_all_documents(data_root)
+        index = get_index(documents) if retrieval_mode != "lexical" else None
+        context = ToolContext(
+            employee=employee,
+            documents=documents,
+            index=index,
+            retrieval_mode=retrieval_mode,
+            db_path=db_path,
+        )
+        answer = run_agent(question, context, history=history)
+    answer.latency_ms = round((time.perf_counter() - start) * 1000, 1)
+    return answer

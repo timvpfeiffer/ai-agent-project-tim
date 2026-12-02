@@ -2,12 +2,12 @@
 
 ## Handoff (read first, update at every checkpoint and session end)
 
-- **Last updated:** 2026-12-01, Tue evening (S1 accepted)
-- **Current session:** S1 done; next is S2 (Wednesday)
-- **Last finished:** Phases 1 and 2 Done; B-305 permission tests (14/14 pass). S1 checkpoint accepted.
-- **Next step:** S2, Phase 5: B-402 semantic retrieval (Qdrant local + all-MiniLM-L6-v2)
-- **Waiting on Tim:** go for S2
-- **Open decisions:** none
+- **Last updated:** 2026-12-02, S2 block 2 (Phase 6) built, checkpoint 2 pending
+- **Current session:** S2 (Wednesday), block 2 of 3
+- **Last finished:** Phase 5 Done (D-025). Phase 6 built: 5 tools, Groq agent with retries and citation repair, citation validation, approval store with audit; 51/51 tests pass.
+- **Next step:** checkpoint 2 (Tim checks agent answers), then Phase 7: B-410 app + API, B-411 feedback
+- **Waiting on Tim:** checkpoint 2
+- **Open decisions:** none. Known constraint: Groq free tier 8,000 tokens/min (~2 agent answers/min); evaluation runner must pace calls.
 - **Scope source:** [docs/teacher-requirements.md](docs/teacher-requirements.md) overrides the course files where they differ
 
 ## Plan: Must-haves Only, 6 Hours of Tim's Time
@@ -59,7 +59,7 @@
 | 2 | Design the Information Boundary | Mandatory (prerequisite) | S1 | Done |
 | 3 | Establish a Deterministic Baseline | Given by teacher ("code is given till lexical baseline") | S1 | In Progress (baseline numbers in B-503) |
 | 4 | Connect One Live GitHub Repository | **Optional** (teacher) — parked | Parked | Parked |
-| 5 | Build a Managed RAG Pipeline | **Mandatory** (teacher) | S2 | To Do |
+| 5 | Build a Managed RAG Pipeline | **Mandatory** (teacher) | S2 | Done |
 | 6 | Build Tools and One Agent (+ Human Approval) | **Mandatory** (teacher) | S2 | To Do |
 | 7 | Complete the Product Experience | Necessary (teacher) | S2 | To Do |
 | 8 | Run a Comparative Evaluation | Necessary (teacher) | S3 | To Do |
@@ -90,14 +90,14 @@
 | B-305 | Prove Leo cannot retrieve DOC-HR-001 | 3 | S1 | Done |
 | B-306 | Record baseline results | 3 | Parked | To Do |
 | B-401 | Live read-only GitHub connector with fallback | 4 | Parked | To Do |
-| B-402 | Semantic retrieval (Qdrant + local embeddings) | 5 | S2 | To Do |
-| B-403 | Hybrid retrieval with documented scoring | 5 | S2 | To Do |
-| B-404 | Index lifecycle management | 5 | S2 | To Do |
-| B-405 | Compare retrieval modes and choose default | 5 | S2 | To Do |
-| B-406 | Narrow typed tools | 6 | S2 | To Do |
-| B-407 | One bounded LangChain agent | 6 | S2 | To Do |
-| B-408 | Citation validation and permission recheck | 6 | S2 | To Do |
-| B-409 | Action proposal with human approval | 6 | S2 | To Do |
+| B-402 | Semantic retrieval (Qdrant + local embeddings) | 5 | S2 | Done |
+| B-403 | Hybrid retrieval with documented scoring | 5 | S2 | Done |
+| B-404 | Index lifecycle management | 5 | S2 | Done |
+| B-405 | Compare retrieval modes and choose default | 5 | S2 | Done |
+| B-406 | Narrow typed tools | 6 | S2 | In Progress |
+| B-407 | One bounded LangChain agent | 6 | S2 | In Progress |
+| B-408 | Citation validation and permission recheck | 6 | S2 | In Progress |
+| B-409 | Action proposal with human approval | 6 | S2 | In Progress |
 | B-410 | Trust-visible Streamlit and FastAPI experience | 7 | S2 | To Do |
 | B-411 | Minimal feedback control | 7 | S2 | To Do |
 | B-501 | Fix evaluation thresholds | 8 | Parked | To Do |
@@ -359,51 +359,51 @@
 - **Goal:** Add semantic and hybrid retrieval with a managed index, and choose the default from evidence.
 - **Source:** `04-connected-rag-and-agent.md` › Phase 5
 - **Teacher:** **Mandatory** (teacher)
-- **Status:** To Do
+- **Status:** Done
 
 **Phase AC (main deliverables)**
-- [ ] Lexical, semantic (local Qdrant + local embeddings) and hybrid retrieval run on the same questions.
-- [ ] Permissions applied before retrieval; changed/deleted records reflected; rebuild path exists.
-- [ ] Default mode chosen from comparison results.
+- [x] Lexical, semantic (local Qdrant + local embeddings) and hybrid retrieval run on the same questions.
+- [x] Permissions applied before retrieval; changed/deleted records reflected; rebuild path exists.
+- [x] Default mode chosen from comparison results (hybrid, bge-small, top 6; D-025).
 
-### B-402: Semantic retrieval (Qdrant + local embeddings) · Status: To Do
+### B-402: Semantic retrieval (Qdrant + local embeddings) · Status: Done
 - **Priority:** Must · **Session:** S2
 - **Story:** As Leo, I want paraphrased questions to find the right evidence so that I don't need exact wording.
 - **Source:** 04 › Phase 5
 - **Depends on:** B-305
 - **AC:**
-  - [ ] Qdrant local mode with local embeddings (fastembed on Intel Mac, HuggingFace elsewhere; same model).
-  - [ ] Role filter applied before candidates are scored.
-  - [ ] Chunks keep source ID, type, roles, confidentiality, timestamp, URL.
+  - [x] Qdrant local mode with local embeddings (fastembed on Intel Mac, HuggingFace elsewhere; same model).
+  - [x] Role filter applied before candidates are scored.
+  - [x] Chunks keep source ID, type, roles, confidentiality, timestamp, URL.
 
-### B-403: Hybrid retrieval with documented scoring · Status: To Do
+### B-403: Hybrid retrieval with documented scoring · Status: Done
 - **Priority:** Must · **Session:** S2
 - **Story:** As Leo, I want exact IDs and meaning combined so that both "GH-142" and "what's blocking" work.
 - **Source:** 04 › Phase 5
 - **Depends on:** B-402
 - **AC:**
-  - [ ] Hybrid mode combines lexical and semantic with a documented scoring strategy.
-  - [ ] Lexical baseline preserved unchanged for comparison.
+  - [x] Hybrid mode combines lexical and semantic with a documented scoring strategy.
+  - [x] Lexical baseline preserved unchanged for comparison.
 
-### B-404: Index lifecycle management · Status: To Do
+### B-404: Index lifecycle management · Status: Done
 - **Priority:** Must · **Session:** S2
 - **Story:** As Leo, I want the index to reflect changes and deletions so that I never get stale or removed data.
 - **Source:** 04 › Manage the Index Lifecycle
 - **Depends on:** B-402
 - **AC:**
-  - [ ] Manifest with stable chunk IDs (source + revision); upserts; deleted-source removal.
-  - [ ] Visible last-indexed status; full local rebuild path.
-  - [ ] EVAL-011 passes (add → retrieve → delete → gone).
+  - [x] Manifest with stable chunk IDs (source + revision); upserts; deleted-source removal.
+  - [x] Visible last-indexed status; full local rebuild path.
+  - [x] EVAL-011 passes (add → retrieve → delete → gone).
 
-### B-405: Compare retrieval modes and choose default · Status: To Do
+### B-405: Compare retrieval modes and choose default · Status: Done
 - **Priority:** Must · **Session:** S2
 - **Story:** As the AI PM, I want the default mode chosen from evidence so that it's not chosen on preference.
 - **Source:** 04 › Compare Before Choosing
 - **Depends on:** B-403, B-404
 - **AC:**
-  - [ ] All 3 modes run on the same questions: expected evidence found, forbidden absent, latency.
-  - [ ] *(optional)* ≥ 2 chunking/retrieval choices compared; simplest supported one kept.
-  - [ ] Default mode decision logged.
+  - [x] All 3 modes run on the same questions: expected evidence found, forbidden absent, latency.
+  - [x] *(optional)* ≥ 2 chunking/retrieval choices compared; simplest supported one kept.
+  - [x] Default mode decision logged.
 
 ---
 
@@ -415,11 +415,11 @@
 - **Status:** To Do
 
 **Phase AC (main deliverables)**
-- [ ] ≥ 4 typed tools, each tested with normal, denied, empty and failure inputs.
-- [ ] One bounded agent (Groq) returning the shared answer contract with validated citations.
-- [ ] One action that cannot execute without separate approval; approved/edited/rejected/failed outcomes audited.
+- [x] ≥ 4 typed tools, each tested with normal, denied, empty and failure inputs.
+- [x] One bounded agent (Groq) returning the shared answer contract with validated citations.
+- [x] One action that cannot execute without separate approval; approved/edited/rejected/failed outcomes audited.
 
-### B-406: Narrow typed tools · Status: To Do
+### B-406: Narrow typed tools · Status: In Progress
 - **Priority:** Must · **Session:** S2
 - **Story:** As the AI PM, I want a few narrow tools so that the agent's inputs, outputs and failures are predictable.
 - **Source:** 02 › Tools; 04 › Phase 6
@@ -430,7 +430,7 @@
   - [ ] No arbitrary SQL, shell, file or web access.
   - [ ] Tool set named explicitly; includes `get_support_case` (supplied cases EVAL-004/008 need it) and a new `list_project_status`.
 
-### B-407: One bounded LangChain agent · Status: To Do
+### B-407: One bounded LangChain agent · Status: In Progress
 - **Priority:** Must · **Session:** S2
 - **Story:** As Leo, I want one agent that combines the tools into a cited answer so that I get a usable status.
 - **Source:** 02 › Agent; 04 › Phase 6
@@ -441,7 +441,7 @@
   - [ ] Separates evidence, inference and uncertainty; treats retrieved text as untrusted (EVAL-006).
   - [ ] Priority questions answered (EVAL-002, EVAL-003 logic).
 
-### B-408: Citation validation and permission recheck · Status: To Do
+### B-408: Citation validation and permission recheck · Status: In Progress
 - **Priority:** Must · **Session:** S2
 - **Story:** As the AI PM, I want every citation validated so that a forbidden or invented source can never appear.
 - **Source:** 02 › Retrieval (step 5); 04 › Phase 5
@@ -450,7 +450,7 @@
   - [ ] Every cited ID must come from the permitted result set, otherwise rejected.
   - [ ] Permissions rechecked when a citation is resolved/opened.
 
-### B-409: Action proposal with human approval · Status: To Do
+### B-409: Action proposal with human approval · Status: In Progress
 - **Priority:** Must · **Session:** S2
 - **Story:** As Leo, I want the assistant to draft a GitHub issue for Finance validation so that I save time, but nothing runs without my approval.
 - **Source:** 04 › Add Human Approval for Actions

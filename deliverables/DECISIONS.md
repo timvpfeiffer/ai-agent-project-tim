@@ -8,12 +8,15 @@ We build a release-coordination assistant for Leo Martins (Engineering) on the A
 
 The architecture is set (Accepted at the S1 checkpoint): Streamlit and FastAPI share one service; one LangChain agent on Groq answers through five narrow, read-only tools; search runs on local Qdrant with local embeddings; permissions are applied before every search and rechecked on citations and approvals; actions stay pending until a person approves them; the keyword baseline stays for comparison. We rejected permissions by prompt only, multiple agents, and letting the model write SQL.
 
-Still to decide, from evidence: the hybrid scoring and default search mode (Phase 5), the tool and action details (Phase 6), and the final release recommendation (Phase 10).
+Search default (Phase 5): hybrid retrieval with `BAAI/bge-small-en-v1.5`, 6 results per search, chosen from the comparison (best recall 0.94, 0 leaks).
+
+Still to decide, from evidence: the tool and action details (Phase 6) and the final release recommendation (Phase 10).
 
 | # | Decision | Status |
 | --- | --- | --- |
 | 1 | Primary profile: Engineering / Atlas release coordination | Accepted |
 | 2 | Architecture of the connected assistant | Accepted |
+| 3 | Default retrieval mode and embedding model | Accepted |
 
 Short, dated log of all decisions (incl. smaller ones): [decision_log.md](../decision_log.md).
 
@@ -93,4 +96,24 @@ Short, dated log of all decisions (incl. smaller ones): [decision_log.md](../dec
 - **Evidence reviewed:** `src/company_assistant/` (connectors, security, retrieval, service, models, api), normalized output of all 15 records, `tests/test_permissions.py` (passing), `02-system-design.md`, `docs/teacher-requirements.md`.
 - **Decision and owner:** Accepted by Tim Pfeiffer (AI PM) at the S1 checkpoint, 2026-12-01. Access matrix confirmed as drafted (Engineering: project status Allow, support cases Deny).
 - **Consequences or follow-up:** Phase 5 picks the hybrid scoring method from the comparison; Phase 6 adds `list_project_status` to `database.py` and GitHub labels/assignees to the issue metadata so `search_work_items` can return them.
+- **Status:** Accepted
+
+### Decision: Default retrieval mode and embedding model
+
+- **Phase:** 5 – Build a Managed RAG Pipeline
+- **Context:** The course and the teacher require comparing lexical, semantic and hybrid retrieval on the same questions and choosing the default from the results. The architecture left the embedding model detail and the hybrid scoring open.
+- **Options considered:** lexical only; semantic only; hybrid (Reciprocal Rank Fusion, k=60); embedding models `all-MiniLM-L6-v2` and `BAAI/bge-small-en-v1.5` (both local Hugging Face, 384 dimensions); 4 or 6 results per search.
+- **Coding-agent contribution:** Claude Code built the local Qdrant index (stable IDs, manifest, sync, rebuild), the hybrid fusion, and `evaluation/retrieval_comparison.py`, and ran all variants.
+- **Evidence reviewed:** 13 questions with document evidence (supplied cases, Leo's 3 priority questions, 3 reworded versions); recall of expected sources, "all expected found", forbidden-source leaks, latency. Output in `data/generated/retrieval_comparison.json`.
+
+  | Variant | Recall | Recall reworded | All expected found | Leaks |
+  | --- | --- | --- | --- | --- |
+  | Lexical (baseline) | 0.85 | 0.33 | 10/13 | 0 |
+  | MiniLM, hybrid, top 4 | 0.69 | 0.22 | 6/13 | 0 |
+  | MiniLM, hybrid, top 6 | 0.90 | 0.56 | 11/13 | 0 |
+  | bge-small, semantic, top 6 | 0.80 | 0.44 | 9/13 | 0 |
+  | **bge-small, hybrid, top 6** | **0.94** | **0.72** | **11/13** | **0** |
+
+- **Decision and owner:** Default = hybrid retrieval (Reciprocal Rank Fusion) with `BAAI/bge-small-en-v1.5`, 6 results per search. Accepted by Tim Pfeiffer at S2 checkpoint 1, 2026-12-02. This replaces `all-MiniLM-L6-v2` named in the architecture decision; the architecture itself is unchanged.
+- **Consequences or follow-up:** Lexical keeps its strength on exact wording, but fails on reworded questions (0.33); the hybrid default covers both. Lexical and semantic stay available for the side-by-side view and the final evaluation. The question set is small (13), so the ranking is indicative, not statistically strong.
 - **Status:** Accepted

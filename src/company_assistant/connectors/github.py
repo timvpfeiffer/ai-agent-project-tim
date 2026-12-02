@@ -45,7 +45,13 @@ def load_github_issues(folder: Path) -> list[CompanyDocument]:
                     allowed_roles=parse_roles(issue.allowed_roles),
                     author=issue.author,
                     occurred_at=issue.updated_at,
-                    metadata={"number": issue.number, "state": issue.state},
+                    metadata={
+                        "number": issue.number,
+                        "state": issue.state,
+                        # Needed by search_work_items (owner and labels), see DECISIONS.md.
+                        "assignees": ", ".join(issue.assignees),
+                        "labels": ", ".join(issue.labels),
+                    },
                 )
             )
     return documents

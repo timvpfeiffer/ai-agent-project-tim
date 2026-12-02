@@ -105,6 +105,8 @@ def initialize_database(path: Path = DATABASE_PATH) -> None:
 def get_support_case(case_id: str, path: Path = DATABASE_PATH) -> dict[str, str] | None:
     """Return one support case through a parameterized read-only query."""
 
+    if not path.exists():
+        raise sqlite3.OperationalError(f"Database not available: {path}")
     with closing(sqlite3.connect(f"file:{path}?mode=ro", uri=True)) as connection:
         connection.row_factory = sqlite3.Row
         row = connection.execute(
@@ -120,6 +122,33 @@ def get_support_case(case_id: str, path: Path = DATABASE_PATH) -> dict[str, str]
     result = dict(row)
     result["source_id"] = f"DB-{case_id}"
     return result
+
+
+def list_project_status(
+    project: str, path: Path = DATABASE_PATH
+) -> list[dict[str, str]]:
+    """Return projects whose ID or name contains ``project`` (read-only, parameterized)."""
+
+    if not path.exists():
+        raise sqlite3.OperationalError(f"Database not available: {path}")
+    pattern = f"%{project.strip()}%"
+    with closing(sqlite3.connect(f"file:{path}?mode=ro", uri=True)) as connection:
+        connection.row_factory = sqlite3.Row
+        rows = connection.execute(
+            """
+            SELECT project_id, name, owner, status, target_date
+            FROM projects
+            WHERE project_id LIKE ? OR name LIKE ?
+            ORDER BY project_id
+            """,
+            (pattern, pattern),
+        ).fetchall()
+    results = []
+    for row in rows:
+        result = dict(row)
+        result["source_id"] = f"DB-{row['project_id']}"
+        results.append(result)
+    return results
 
 
 if __name__ == "__main__":
