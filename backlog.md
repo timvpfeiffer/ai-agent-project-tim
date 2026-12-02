@@ -2,12 +2,12 @@
 
 ## Handoff (read first, update at every checkpoint and session end)
 
-- **Last updated:** 2026-12-02, S2 block 2 (Phase 6) built, checkpoint 2 pending
-- **Current session:** S2 (Wednesday), block 2 of 3
-- **Last finished:** Phase 5 Done (D-025). Phase 6 built: 5 tools, Groq agent with retries and citation repair, citation validation, approval store with audit; 51/51 tests pass.
-- **Next step:** checkpoint 2 (Tim checks agent answers), then Phase 7: B-410 app + API, B-411 feedback
-- **Waiting on Tim:** checkpoint 2
-- **Open decisions:** none. Known constraint: Groq free tier 8,000 tokens/min (~2 agent answers/min); evaluation runner must pace calls.
+- **Last updated:** 2026-12-02, S2 finished (checkpoint 3 accepted)
+- **Current session:** S2 done; next is S3 (Thursday 08:00–13:00)
+- **Last finished:** Phases 6 and 7 Done (D-027). Tim clicked through the Streamlit app (agent, baseline, compare, sources, warnings incl. quoted uncited sentences, approvals tab, feedback); 61/61 tests pass.
+- **Next step:** S3 starts with Phase 8: B-502 own cases, then B-503 paced evaluation run in the background (~20–30 min, Groq limit), B-504 dashboard, EVALUATION_REPORT.md
+- **Waiting on Tim:** nothing until S3
+- **Open decisions:** none. Feedback from Tim's click-through is kept as a small sample (not used for the release decision). Known limit for the report: the citation check verifies a valid citation exists, not that the source proves the claim. Known constraint: Groq free tier 8,000 tokens/min (~2 agent answers/min); evaluation runner must pace calls.
 - **Scope source:** [docs/teacher-requirements.md](docs/teacher-requirements.md) overrides the course files where they differ
 
 ## Plan: Must-haves Only, 6 Hours of Tim's Time
@@ -60,8 +60,8 @@
 | 3 | Establish a Deterministic Baseline | Given by teacher ("code is given till lexical baseline") | S1 | In Progress (baseline numbers in B-503) |
 | 4 | Connect One Live GitHub Repository | **Optional** (teacher) — parked | Parked | Parked |
 | 5 | Build a Managed RAG Pipeline | **Mandatory** (teacher) | S2 | Done |
-| 6 | Build Tools and One Agent (+ Human Approval) | **Mandatory** (teacher) | S2 | To Do |
-| 7 | Complete the Product Experience | Necessary (teacher) | S2 | To Do |
+| 6 | Build Tools and One Agent (+ Human Approval) | **Mandatory** (teacher) | S2 | Done |
+| 7 | Complete the Product Experience | Necessary (teacher) | S2 | Done |
 | 8 | Run a Comparative Evaluation | Necessary (teacher) | S3 | To Do |
 | 9 | Package the Product | **Optional** (teacher) — parked | Parked | Parked |
 | 10 | Decide and Demonstrate | **Mandatory** (teacher) | S3 | To Do |
@@ -94,12 +94,12 @@
 | B-403 | Hybrid retrieval with documented scoring | 5 | S2 | Done |
 | B-404 | Index lifecycle management | 5 | S2 | Done |
 | B-405 | Compare retrieval modes and choose default | 5 | S2 | Done |
-| B-406 | Narrow typed tools | 6 | S2 | In Progress |
-| B-407 | One bounded LangChain agent | 6 | S2 | In Progress |
-| B-408 | Citation validation and permission recheck | 6 | S2 | In Progress |
-| B-409 | Action proposal with human approval | 6 | S2 | In Progress |
-| B-410 | Trust-visible Streamlit and FastAPI experience | 7 | S2 | To Do |
-| B-411 | Minimal feedback control | 7 | S2 | To Do |
+| B-406 | Narrow typed tools | 6 | S2 | Done |
+| B-407 | One bounded LangChain agent | 6 | S2 | Done |
+| B-408 | Citation validation and permission recheck | 6 | S2 | Done |
+| B-409 | Action proposal with human approval | 6 | S2 | Done |
+| B-410 | Trust-visible Streamlit and FastAPI experience | 7 | S2 | Done |
+| B-411 | Minimal feedback control | 7 | S2 | Done |
 | B-501 | Fix evaluation thresholds | 8 | Parked | To Do |
 | B-502 | Add product-specific evaluation cases | 8 | S3 | To Do |
 | B-503 | Run comparative evaluation | 8 | S3 | To Do |
@@ -412,53 +412,53 @@
 - **Goal:** One bounded LLM agent with narrow tools, validated citations, and an approval-gated action.
 - **Source:** `04-connected-rag-and-agent.md` › Phase 6, Add Human Approval for Actions
 - **Teacher:** **Mandatory** (teacher)
-- **Status:** To Do
+- **Status:** Done (backend accepted at checkpoint 2, UI accepted at checkpoint 3)
 
 **Phase AC (main deliverables)**
 - [x] ≥ 4 typed tools, each tested with normal, denied, empty and failure inputs.
 - [x] One bounded agent (Groq) returning the shared answer contract with validated citations.
 - [x] One action that cannot execute without separate approval; approved/edited/rejected/failed outcomes audited.
 
-### B-406: Narrow typed tools · Status: In Progress
+### B-406: Narrow typed tools · Status: Done
 - **Priority:** Must · **Session:** S2
 - **Story:** As the AI PM, I want a few narrow tools so that the agent's inputs, outputs and failures are predictable.
 - **Source:** 02 › Tools; 04 › Phase 6
 - **Depends on:** B-405
 - **AC:**
-  - [ ] ≥ 4 typed tools (e.g. knowledge search, work items, project status, source comparison/open_source).
-  - [ ] Each tool tested directly with normal, denied, empty and failure inputs (incl. EVAL-008).
-  - [ ] No arbitrary SQL, shell, file or web access.
-  - [ ] Tool set named explicitly; includes `get_support_case` (supplied cases EVAL-004/008 need it) and a new `list_project_status`.
+  - [x] ≥ 4 typed tools: `search_company_knowledge`, `search_work_items`, `get_project_status`, `get_support_case`, `propose_github_issue`.
+  - [x] Each tool tested directly with normal, denied, empty and failure inputs (incl. EVAL-008) in `tests/test_tools_and_actions.py`.
+  - [x] No arbitrary SQL, shell, file or web access.
+  - [x] Tool set named explicitly; includes `get_support_case` (supplied cases EVAL-004/008 need it) and a new `list_project_status` (exposed as `get_project_status`).
 
-### B-407: One bounded LangChain agent · Status: In Progress
+### B-407: One bounded LangChain agent · Status: Done
 - **Priority:** Must · **Session:** S2
 - **Story:** As Leo, I want one agent that combines the tools into a cited answer so that I get a usable status.
 - **Source:** 02 › Agent; 04 › Phase 6
 - **Depends on:** B-406
 - **AC:**
-  - [ ] Single `create_agent` via `create_chat_model()` (Groq); bounded tool calls; short-term context (EVAL-009).
-  - [ ] Returns answer, citations, trace and status (`answered`, `insufficient_evidence`, `forbidden`, error).
-  - [ ] Separates evidence, inference and uncertainty; treats retrieved text as untrusted (EVAL-006).
-  - [ ] Priority questions answered (EVAL-002, EVAL-003 logic).
+  - [x] Single `create_agent` via `create_chat_model()` (Groq); max 5 tool calls (ToolCallLimitMiddleware); short-term context (EVAL-009 passed live).
+  - [x] Returns answer, citations, trace and status (`answered`, `insufficient_evidence`, `forbidden`, error).
+  - [x] Separates evidence, inference and uncertainty; treats retrieved text as untrusted (EVAL-006 passed live).
+  - [x] Priority questions answered (PQ-1–PQ-3 passed live at checkpoint 2).
 
-### B-408: Citation validation and permission recheck · Status: In Progress
+### B-408: Citation validation and permission recheck · Status: Done
 - **Priority:** Must · **Session:** S2
 - **Story:** As the AI PM, I want every citation validated so that a forbidden or invented source can never appear.
 - **Source:** 02 › Retrieval (step 5); 04 › Phase 5
 - **Depends on:** B-407
 - **AC:**
-  - [ ] Every cited ID must come from the permitted result set, otherwise rejected.
-  - [ ] Permissions rechecked when a citation is resolved/opened.
+  - [x] Every cited ID must come from the permitted result set, otherwise removed (tested).
+  - [x] Permissions rechecked when a citation is resolved/opened (`service.open_source`, Streamlit "Open", `GET /sources/{id}`; tested).
 
-### B-409: Action proposal with human approval · Status: In Progress
+### B-409: Action proposal with human approval · Status: Done
 - **Priority:** Must · **Session:** S2
 - **Story:** As Leo, I want the assistant to draft a GitHub issue for Finance validation so that I save time, but nothing runs without my approval.
 - **Source:** 04 › Add Human Approval for Actions
 - **Depends on:** B-407
 - **AC:**
-  - [ ] Draft → pending → approve/edit/reject flow; exact operation, destination, payload and effect shown.
-  - [ ] Approval only via separate UI interaction; retrieved text cannot approve (EVAL-010).
-  - [ ] Identity and permissions rechecked before execution; all four outcomes audited.
+  - [x] Draft → pending → approve/edit/reject flow in `actions.py`; destination, payload and expected effect stored.
+  - [x] Approval only via separate UI interaction (Approvals tab, `POST /actions/{id}/approve`); retrieved text cannot approve (EVAL-010).
+  - [x] Identity and permissions rechecked before execution; all four outcomes audited (tested).
 
 ---
 
@@ -467,33 +467,33 @@
 - **Goal:** Make trust boundaries visible in Streamlit and FastAPI, with feedback.
 - **Source:** `04-connected-rag-and-agent.md` › Phase 7
 - **Teacher:** Necessary (teacher)
-- **Status:** To Do
+- **Status:** Done (checkpoint 3 accepted)
 
 **Phase AC (main deliverables)**
-- [ ] A colleague can ask, inspect sources, send feedback, and approve/reject an action in Streamlit.
-- [ ] FastAPI exposes the same application service.
+- [x] A colleague can ask, inspect sources, send feedback, and approve/reject an action in Streamlit.
+- [x] FastAPI exposes the same application service.
 
-### B-410: Trust-visible Streamlit and FastAPI experience · Status: To Do
+### B-410: Trust-visible Streamlit and FastAPI experience · Status: Done
 - **Priority:** Must · **Session:** S2
 - **Story:** As Leo, I want to see status, sources and warnings so that I can judge whether to trust an answer.
 - **Source:** 04 › Phase 7; 02 › API and Interface
 - **Depends on:** B-408, B-409
 - **AC:**
-  - [ ] Shows identity/role, status, retrieval mode, clickable citations, conflict/staleness warnings.
-  - [ ] Expandable tool trace and last-indexed status; approval controls separate from chat.
-  - [ ] Same application service behind Streamlit and FastAPI; agent logic independent of UI.
-  - [ ] Streamlit sidebar switch: Baseline / Agent / **Compare side by side** (same question, both answers in two columns with status, sources and latency), plus retrieval-mode selector (lexical / semantic / hybrid).
-  - [ ] FastAPI `/ask` accepts `mode` (`baseline` | `agent`, default `agent`) and `retrieval_mode`; the evaluation runner (B-503) uses the same switch.
-  - [ ] *(optional)* FastAPI `POST /compare` returns `{"baseline": …, "agent": …}` for one question.
+  - [x] Shows identity/role, status, retrieval mode, clickable citations, conflict/staleness warnings.
+  - [x] Expandable tool trace and last-indexed status; approval controls separate from chat.
+  - [x] Same application service behind Streamlit and FastAPI; agent logic independent of UI.
+  - [x] Streamlit sidebar switch: Baseline / Agent / **Compare side by side** (same question, both answers in two columns with status, sources and latency), plus retrieval-mode selector (lexical / semantic / hybrid).
+  - [x] FastAPI `/ask` accepts `mode` (`baseline` | `agent`, default `agent`) and `retrieval_mode`; the evaluation runner (B-503) uses the same switch.
+  - [ ] *(optional, not built)* FastAPI `POST /compare` returns `{"baseline": …, "agent": …}` for one question. Compare is covered by Streamlit and two `/ask` calls.
 
-### B-411: Minimal feedback control · Status: To Do
+### B-411: Minimal feedback control · Status: Done
 - **Priority:** Must · **Session:** S2
 - **Story:** As Leo, I want to rate answers so that the team learns where the assistant fails.
 - **Source:** 04 › Phase 7
 - **Depends on:** B-410
 - **AC:**
-  - [ ] Useful/not-useful plus optional reason category.
-  - [ ] Stores only answer ID, rating, reason, retrieval mode, timestamp; no secrets or full conversations.
+  - [x] Useful/not-useful plus optional reason category (Streamlit buttons, `POST /feedback`).
+  - [x] Stores only answer ID, rating, reason, retrieval mode, timestamp; no secrets or full conversations.
 
 ---
 

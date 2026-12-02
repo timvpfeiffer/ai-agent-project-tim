@@ -2,6 +2,7 @@
 
 from datetime import datetime
 from typing import Literal
+from uuid import uuid4
 
 from pydantic import BaseModel, Field
 
@@ -87,6 +88,7 @@ class ActionProposal(BaseModel):
 class Answer(BaseModel):
     """Interface-independent answer contract."""
 
+    answer_id: str = Field(default_factory=lambda: f"ANS-{uuid4().hex[:10]}")
     status: AnswerStatus
     text: str
     retrieval_mode: RetrievalMode = "lexical"

@@ -6,6 +6,7 @@ what the tools may return, which citations are valid and when an action runs.
 
 import re
 from collections.abc import Sequence
+from textwrap import shorten
 
 from langchain.agents import create_agent
 from langchain.agents.middleware import ModelRetryMiddleware, ToolCallLimitMiddleware
@@ -198,7 +199,10 @@ def _finalize(raw_text: str, context: ToolContext, trace: list[str]) -> Answer:
     if context.errors:
         warnings.append("A data source was unavailable: " + "; ".join(context.errors))
     if remaining_uncited and citations:
-        warnings.append(f"{len(remaining_uncited)} statement(s) without a citation; verify before acting.")
+        quoted = "; ".join(f"“{shorten(line, width=160, placeholder='…')}”" for line in remaining_uncited)
+        warnings.append(
+            f"{len(remaining_uncited)} statement(s) without a citation; verify before acting: {quoted}"
+        )
 
     status: AnswerStatus = status_match[-1].lower() if status_match else ("answered" if citations else "insufficient_evidence")
     if context.errors and not citations:

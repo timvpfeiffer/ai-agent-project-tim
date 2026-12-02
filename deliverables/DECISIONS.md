@@ -10,13 +10,16 @@ The architecture is set (Accepted at the S1 checkpoint): Streamlit and FastAPI s
 
 Search default (Phase 5): hybrid retrieval with `BAAI/bge-small-en-v1.5`, 6 results per search, chosen from the comparison (best recall 0.94, 0 leaks).
 
-Still to decide, from evidence: the tool and action details (Phase 6) and the final release recommendation (Phase 10).
+Tools and agent (Phase 6): five narrow tools whose identity is set by the application, one Groq agent limited to five tool calls, deterministic citation validation, and a simulated "create GitHub issue" action that only runs after separate approval, with an audit log. Accepted at the S2 checkpoint after 9/9 live cases behaved correctly.
+
+Still to decide, from evidence: the final release recommendation (Phase 10).
 
 | # | Decision | Status |
 | --- | --- | --- |
 | 1 | Primary profile: Engineering / Atlas release coordination | Accepted |
 | 2 | Architecture of the connected assistant | Accepted |
 | 3 | Default retrieval mode and embedding model | Accepted |
+| 4 | Tools, agent bounds and approval-gated action | Accepted |
 
 Short, dated log of all decisions (incl. smaller ones): [decision_log.md](../decision_log.md).
 
@@ -116,4 +119,19 @@ Short, dated log of all decisions (incl. smaller ones): [decision_log.md](../dec
 
 - **Decision and owner:** Default = hybrid retrieval (Reciprocal Rank Fusion) with `BAAI/bge-small-en-v1.5`, 6 results per search. Accepted by Tim Pfeiffer at S2 checkpoint 1, 2026-12-02. This replaces `all-MiniLM-L6-v2` named in the architecture decision; the architecture itself is unchanged.
 - **Consequences or follow-up:** Lexical keeps its strength on exact wording, but fails on reworded questions (0.33); the hybrid default covers both. Lexical and semantic stay available for the side-by-side view and the final evaluation. The question set is small (13), so the ranking is indicative, not statistically strong.
+- **Status:** Accepted
+
+### Decision: Tools, agent bounds and approval-gated action
+
+- **Phase:** 6 – Build Tools and One Agent (+ Human Approval)
+- **Context:** The teacher requires one bounded agent with four or five focused, typed tools, each tested with normal, denied, empty and failure inputs, plus one action that stays pending until the user approves it separately.
+- **Options considered:** tool identity passed by the model vs. bound by the application; retrying the whole agent run vs. only the failed model call; real GitHub writes vs. simulated execution; trusting model citations vs. validating them in code.
+- **Coding-agent contribution:** Claude Code built `tools/`, `agent/`, `actions.py` and `service.answer_question()`, wrote 28 tool/action tests, ran 9 live cases on Groq, and fixed the issues they exposed (citation format, repeated searches, rate limits, ungrounded drafts).
+- **Evidence reviewed:** 52/52 automated tests; live results for PQ-1–PQ-3 and EVAL-005–EVAL-010 (all correct after fixes); Groq rate-limit headers (8,000 tokens/minute, 1,000 requests/day).
+- **Decision and owner:** Accepted by Tim Pfeiffer at S2 checkpoint 2, 2026-12-02.
+  - Five tools: `search_company_knowledge`, `search_work_items`, `get_project_status`, `get_support_case`, `propose_github_issue`. The employee is bound by the application; the model cannot choose or widen it.
+  - One agent on Groq with at most 5 tool calls (`ToolCallLimitMiddleware`) and retries of only the failed model call (`ModelRetryMiddleware`); repeated identical searches are blocked.
+  - Every cited source ID must come from a tool result of the same request; others are removed. Lines without citation get one repair call; what remains is shown as a warning.
+  - "Create GitHub issue" is simulated (local outbox). It runs only after a separate approval with identity and role recheck; proposed, edited, approved, executed, rejected and failed events are audited.
+- **Consequences or follow-up:** The free Groq tier allows about two agent answers per minute, so the evaluation runner paces its calls. The model can still invent details in drafts; the prompt forbids it and the approval step catches the rest. Approval buttons and source opening with permission recheck are built in Phase 7.
 - **Status:** Accepted

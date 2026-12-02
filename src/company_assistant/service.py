@@ -13,10 +13,12 @@ from company_assistant.models import (
     Answer,
     AnswerMode,
     Citation,
+    CompanyDocument,
     EmployeeContext,
     RetrievalMode,
 )
 from company_assistant.retrieval import DEFAULT_MODE, lexical_search
+from company_assistant.security import filter_permitted
 from company_assistant.tools import ToolContext
 
 
@@ -72,6 +74,25 @@ def answer_with_baseline(
             "No language model or agent was used",
         ],
     )
+
+
+# --- Source resolution (B-408) ----------------------------------------------
+
+
+def open_source(
+    source_id: str, employee: EmployeeContext, data_root: Path = Path("data/raw")
+) -> CompanyDocument | None:
+    """Return a cited document only if the employee may see it right now.
+
+    Permissions are checked again at resolution time, so a citation shown
+    earlier cannot be used to open a record the employee is not allowed to see.
+    Database citations (DB-*) are not documents and return None.
+    """
+
+    for document in filter_permitted(load_all_documents(data_root), employee):
+        if document.source_id == source_id:
+            return document
+    return None
 
 
 # --- Connected assistant (agent) --------------------------------------------
