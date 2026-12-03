@@ -120,7 +120,7 @@ demo selector, not authentication.
 | [tests/](tests/) | Permissions, retrieval and index lifecycle, tools and actions, API, evaluation grading |
 | [data/raw/](data/raw/), [data/evaluation/](data/evaluation/) | Fictional company exports and evaluation cases |
 | [deliverables/](deliverables/) | Product brief, access matrix, decisions, evaluation report and results, showcase |
-| [deliverables/slides/](deliverables/slides/) | Final presentation ([PDF](deliverables/slides/Northstar_Assistant.pdf), [PowerPoint](deliverables/slides/Northstar_Assistant.pptx)) and its build script |
+| [deliverables/slides/](deliverables/slides/README.md) | Final presentation: interactive deck ([index.html](deliverables/slides/index.html)), [PDF](deliverables/slides/Northstar_Assistant.pdf), [PowerPoint](deliverables/slides/Northstar_Assistant.pptx), and how it was made |
 | [assets/demo/](assets/demo/) | Demo screenshots with explanations |
 | [backlog.md](backlog.md), [decision_log.md](decision_log.md) | Phase-based backlog with acceptance criteria, dated decision log |
 | [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md) | Working rules for the coding agent |

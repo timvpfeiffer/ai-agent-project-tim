@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northstar Assistant Deck</title>
+<style>
+  :root {
+    --bg: #0D0E11; --text: #F3F3EF; --surface: #17191E; --muted: #9A9EA8; --lime: #C8F560;
+    --coral: #FF5C5C; --surface2: #1F2229; --border: #2C3038; --dim: #6B707B; --onlime: #11140A;
+    --alertfill: #3A1E21; --arrow: #A9C94F;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: Arial, Helvetica, sans-serif; color: var(--text); }
+  #viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #stage { position: relative; width: 1333px; height: 750px; background: var(--bg); transform-origin: center center; overflow: hidden; }
+  .slide { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .45s ease; }
+  .slide.active { opacity: 1; pointer-events: auto; }
+  .abs { position: absolute; }
+  /* typography (1pt = 1.389px) */
+  .section { left: 80px; top: 50px; font-size: 16.7px; font-weight: 700; letter-spacing: 2.8px; color: var(--lime); }
+  .section .dot { color: var(--dim); margin: 0 14px; font-weight: 400; }
+  .title { left: 80px; top: 88px; width: 1173px; font-size: 38.9px; font-weight: 700; line-height: 1.15; }
+  .keyline { left: 80px; top: 192px; width: 1173px; font-size: 25px; font-weight: 700; }
+  .caption { left: 80px; width: 1173px; font-size: 19.4px; color: var(--muted); }
+  .pageno { right: 80px; top: 685px; font-size: 16.7px; font-weight: 700; color: var(--muted); }
+  .label { font-size: 15.3px; font-weight: 700; letter-spacing: 2.8px; text-transform: uppercase; }
+  .card { position: absolute; background: var(--surface); border: 1.4px solid var(--border); border-radius: 12px; }
+  .card.lime { border-color: var(--lime); }
+  .card.alert { background: var(--alertfill); border-color: var(--coral); }
+  .card.coral { border-color: var(--coral); }
+  .center { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .ico { display: inline-block; width: 1em; height: 1em; vertical-align: -0.15em; }
+  .ico svg { width: 100%; height: 100%; display: block; }
+  /* fragments */
+  [data-step] { opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .45s ease; }
+  [data-step].shown { opacity: 1; transform: none; }
+  [data-step].flip { transform: perspective(900px) rotateY(80deg); transform-origin: left center; }
+  [data-step].flip.shown { transform: perspective(900px) rotateY(0); transition: opacity .35s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+  [data-step].pop { transform: scale(.2); }
+  [data-step].pop.shown { transform: scale(1); transition: transform .45s cubic-bezier(.3,1.6,.5,1), opacity .3s; }
+  [data-step].slideR { transform: translateX(60px); }
+  [data-step].slideR.shown { transform: none; }
+  .fadein { animation: fade .8s ease both; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  /* slide 1 logo intro */
+  #logo { position: absolute; left: 935px; top: 55px; display: flex; align-items: center; gap: 24px; transform-origin: left top; z-index: 5; }
+  #logo .star { width: 50px; height: 50px; position: relative; }
+  #logo .star svg { width: 50px; height: 50px; }
+  #logo .spark { position: absolute; left: 40px; top: -10px; width: 16px !important; height: 16px !important; }
+  #logo .word { font-size: 30.6px; white-space: nowrap; }
+  #logo .word b { color: var(--text); }
+  #logo .word span { color: var(--lime); }
+  #logo.intro { transform: translate(-560px, 240px) scale(2.6); }
+  #logo.docked { transition: transform 1s cubic-bezier(.6,0,.2,1); transform: none; }
+  #logo.intro .star { animation: ignite 1.1s ease both; }
+  #logo.intro .spark { animation: spark 1.4s ease both; }
+  #logo.intro .word { animation: fade 1s ease .6s both; }
+  @keyframes ignite { 0% { transform: scale(0) rotate(-45deg); filter: drop-shadow(0 0 0 var(--lime)); } 60% { transform: scale(1.15) rotate(0); filter: drop-shadow(0 0 18px var(--lime)); } 100% { transform: scale(1); filter: drop-shadow(0 0 4px var(--lime)); } }
+  @keyframes spark { 0%, 50% { opacity: 0; transform: scale(0); } 75% { opacity: 1; transform: scale(1.4); } 100% { opacity: 1; transform: scale(1); } }
+  /* slide 2 */
+  .override-hl { position: absolute; border: 2px solid var(--coral); border-radius: 4px; box-shadow: 0 0 0 0 rgba(255,92,92,.6); }
+  .override-hl.shown { animation: pulse 1.6s ease 2; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,92,92,.6); } 100% { box-shadow: 0 0 0 16px rgba(255,92,92,0); } }
+  .typed::after { content: "▍"; color: var(--lime); animation: blink 1s steps(1) infinite; }
+  .typed.done::after { content: ""; }
+  @keyframes blink { 50% { opacity: 0; } }
+  /* slide 4 architecture */
+  #arch svg.lines { position: absolute; inset: 0; pointer-events: none; }
+  .gmark { position: absolute; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; background: var(--coral); border: 2px solid var(--bg); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 19px; cursor: help; z-index: 3; }
+  .gmark.small { width: 24px; height: 24px; margin: 0; font-size: 12px; position: relative; display: inline-flex; vertical-align: middle; cursor: default; }
+  .gmark .tip { position: absolute; bottom: 48px; left: 50%; transform: translateX(-50%); width: 250px; background: var(--surface2); border: 1px solid var(--coral); border-radius: 8px; padding: 10px 12px; font-size: 15px; color: var(--text); opacity: 0; pointer-events: none; transition: opacity .2s; text-align: left; line-height: 1.35; }
+  .gmark .tip b { color: var(--coral); }
+  .gmark:hover .tip { opacity: 1; }
+  .gmark:hover { box-shadow: 0 0 0 6px rgba(255,92,92,.25); }
+  .travel { position: absolute; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 14px 4px rgba(200,245,96,.7); opacity: 0; z-index: 4; }
+  .travel.go1 { offset-path: path("M245 325 L1070 325"); offset-rotate: 0deg; animation: travel 1.8s ease-in-out both; }
+  .travel.go2 { offset-path: path("M650 390 L650 445 L162 445 L162 392"); offset-rotate: 0deg; animation: travel 1.6s ease-in-out both; }
+  @keyframes travel { 0% { offset-distance: 0%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+  .legendrow.lit { animation: lit 1.2s ease; }
+  @keyframes lit { 0% { background: rgba(255,92,92,.25); } 100% { background: transparent; } }
+  /* slide 5 / 7 numbers */
+  .big { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .badge { position: absolute; background: var(--lime); color: var(--onlime); font-weight: 700; font-size: 15.3px; letter-spacing: 1.4px; border-radius: 5px; padding: 6px 12px; }
+  .glow.shown { animation: glow 1.4s ease 1; }
+  @keyframes glow { 0% { box-shadow: 0 0 0 0 rgba(200,245,96,.8); } 100% { box-shadow: 0 0 0 22px rgba(200,245,96,0); } }
+  /* slide 6 questions */
+  .question { cursor: copy; }
+  .question:hover { text-decoration: underline dotted; }
+  .copied { position: absolute; right: 18px; bottom: 14px; font-size: 13px; color: var(--muted); opacity: 0; transition: opacity .2s; }
+  .copied.on { opacity: 1; }
+  /* checks */
+  .tick { opacity: 0; transform: scale(.4); transition: all .35s cubic-bezier(.3,1.6,.5,1); }
+  .shown .tick, .tick.shown { opacity: 1; transform: none; }
+  /* presenter UI */
+  #notes { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(23,25,30,.97); border-top: 1px solid var(--border); padding: 16px 28px 20px; font-size: 18px; line-height: 1.5; color: var(--text); transform: translateY(100%); transition: transform .3s; z-index: 20; max-height: 40vh; overflow: auto; }
+  #notes.on { transform: none; }
+  #notes .head { color: var(--lime); font-size: 13px; font-weight: 700; letter-spacing: 2px; margin-bottom: 6px; display: flex; justify-content: space-between; }
+  #timer { position: fixed; top: 14px; right: 18px; font: 700 18px Arial; color: var(--lime); background: rgba(23,25,30,.9); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; display: none; z-index: 21; }
+  #timer.on { display: block; }
+  #timer.late { color: var(--coral); }
+  #help { position: fixed; left: 16px; bottom: 12px; font-size: 12px; color: #555; z-index: 19; }
+
+  /* spotlight: earlier fragments step back */
+  [data-step].shown.dim { opacity: .32; }
+  .hl { position: absolute; border: 2.5px solid var(--coral); border-radius: 8px; opacity: 0; transition: opacity .35s; pointer-events: none; z-index: 6; }
+  .hl.on { opacity: 1; animation: pulse 1.5s ease 2; }
+  svg .hlp { opacity: 0; transition: opacity .35s; }
+  svg .hlp.on { opacity: 1; }
+  #progress { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--lime); width: 0; transition: width .4s ease; z-index: 8; }
+  /* StarBot */
+  .minibot { position: absolute; left: 1203px; top: 26px; width: 50px; height: 58px; }
+  #bot { position: absolute; z-index: 7; transition: left 1s cubic-bezier(.6,0,.2,1), top 1s cubic-bezier(.6,0,.2,1), width 1s cubic-bezier(.6,0,.2,1); }
+  #bot svg { width: 100%; height: auto; display: block; }
+  #bot.intro { left: 470px; top: 120px; width: 300px; }
+  #bot.docked { left: 1203px; top: 26px; width: 50px; }
+  #bot .botname { position: absolute; left: 330px; top: 120px; width: 520px; transition: opacity .4s; }
+  #bot .botname .hi { font-size: 30px; color: var(--muted); }
+  #bot .botname .nm { font-size: 92px; font-weight: 700; line-height: 1.05; }
+  #bot .botname .sub { font-size: 30px; color: var(--lime); }
+  #bot.docked .botname { opacity: 0; pointer-events: none; }
+  #bot.intro svg { animation: fade .8s ease both, bob 1.6s ease-in-out .8s 3; }
+  @keyframes bob { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(-3deg); } }
+  #bot.intro .botname { animation: fade .8s ease .5s both; }
+  .qa *, .qa *::after { transition: none !important; animation: none !important; }
+  @media print { #help, #notes, #timer { display: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="starbot" viewBox="0 0 240 280">
+  <!-- antenna with northstar -->
+  <line x1="120" y1="58" x2="120" y2="26" stroke="#9A9EA8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M120 0 C122 15 125 18 140 20 C125 22 122 25 120 40 C118 25 115 22 100 20 C115 18 118 15 120 0Z" fill="#C8F560"/>
+  <!-- head: rounded TV screen -->
+  <rect x="40" y="56" width="160" height="118" rx="34" fill="#2C3038" stroke="#C8F560" stroke-width="4"/>
+  <rect x="58" y="74" width="124" height="82" rx="22" fill="#0D0E11"/>
+  <!-- eyes: LED rings, one winking -->
+  <circle cx="94" cy="108" r="14" fill="#C8F560"/>
+  <circle cx="98" cy="104" r="4" fill="#0D0E11"/>
+  <path d="M136 108 q10 -10 22 0" stroke="#C8F560" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <!-- grin -->
+  <path d="M96 134 q24 16 48 0" stroke="#C8F560" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- ear bolts -->
+  <circle cx="36" cy="115" r="9" fill="#6B707B"/><circle cx="204" cy="115" r="9" fill="#6B707B"/>
+  <!-- body -->
+  <rect x="74" y="178" width="92" height="70" rx="16" fill="#2C3038" stroke="#6B707B" stroke-width="3"/>
+  <circle cx="120" cy="206" r="11" fill="#C8F560"/>
+  <path d="M114 206 l4 4 l8 -9" stroke="#0D0E11" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- arms: left down, right waving -->
+  <path d="M74 196 q-26 10 -30 34" stroke="#9A9EA8" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M166 196 q28 -6 34 -34" stroke="#9A9EA8" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <circle cx="200" cy="158" r="10" fill="#9A9EA8"/>
+  <!-- feet -->
+  <rect x="84" y="250" width="26" height="14" rx="6" fill="#6B707B"/><rect x="130" y="250" width="26" height="14" rx="6" fill="#6B707B"/>
+</symbol></svg>
+<div id="viewport"><div id="stage">
+<div id="progress"></div>
+
+<!-- 1 Title -->
+<section class="slide" data-notes="0" data-restore>
+  <div id="logo" class="intro">
+    <div class="star">
+      <svg viewBox="0 0 100 100"><path d="M50 0 C55 38 62 45 100 50 C62 55 55 62 50 100 C45 62 38 55 0 50 C38 45 45 38 50 0Z" fill="#C8F560"/></svg>
+      <svg class="spark" viewBox="0 0 100 100"><path d="M50 0 C55 38 62 45 100 50 C62 55 55 62 50 100 C45 62 38 55 0 50 C38 45 45 38 50 0Z" fill="#C8F560"/></svg>
+    </div>
+    <div class="word"><b>northstar</b> <span>labs</span></div>
+  </div>
+  <div class="abs label keep" data-step="2" style="left:80px;top:72px;color:var(--lime)">Proof of concept</div>
+  <div class="abs keep" data-step="2" style="left:80px;top:110px;width:1173px;font-size:47px;font-weight:700;line-height:1.2">
+    <div>From keyword search to LLM agent</div>
+    <div style="color:var(--lime)">Northstar's internal assistant for engineers</div>
+  </div>
+  <div class="abs keep" data-step="2" style="left:80px;top:295px;font-size:25px;color:var(--muted)">A proof of concept for an intelligent LLM agent.</div>
+  <div class="abs" data-step="3" style="left:80px;top:430px;width:375px"><div style="border-top:2px solid var(--border);padding-top:18px"><div class="label" style="color:var(--lime);font-size:15px">Our company</div><div style="font-size:27.8px;font-weight:700;margin:10px 0 8px">Northstar Labs</div><div style="font-size:19.4px;color:var(--muted)">Fictional software company, mock data from five systems</div></div></div>
+  <div class="abs" data-step="4" style="left:478px;top:430px;width:375px"><div style="border-top:2px solid var(--border);padding-top:18px"><div class="label" style="color:var(--lime);font-size:15px">AI product manager</div><div style="font-size:27.8px;font-weight:700;margin:10px 0 8px">Tim Pfeiffer</div><div style="font-size:19.4px;color:var(--muted)">Scope, access rules, evaluation, release decision</div></div></div>
+  <div class="abs" data-step="5" style="left:876px;top:430px;width:375px"><div style="border-top:2px solid var(--border);padding-top:18px"><div class="label" style="color:var(--lime);font-size:15px">The focus</div><div style="font-size:27.8px;font-weight:700;margin:10px 0 8px">Engineering</div><div style="font-size:19.4px;color:var(--muted)">Leo Martins coordinates the Atlas release</div></div></div>
+  <div class="abs" data-step="5" style="left:80px;top:648px;font-size:19.4px;color:var(--muted)"><b style="color:var(--lime)">01</b> Starting point &nbsp;&nbsp; <b style="color:var(--lime)">02</b> Solution &nbsp;&nbsp; <b style="color:var(--lime)">03</b> Demo &nbsp;&nbsp; <b style="color:var(--lime)">04</b> Evidence &nbsp;&nbsp; <b style="color:var(--lime)">05</b> Decision</div>
+  <div class="abs" data-step="5" style="right:80px;top:650px;font-size:15px;color:var(--dim)">Company, people and data are fictional</div>
+  <div class="abs pageno">1 / 9</div>
+  <div data-step="1" style="display:none"></div>
+</section>
+
+<!-- 2 Starting point -->
+<section class="slide" data-notes="1" data-restore>
+  <div id="bot" class="intro"><svg viewBox="0 0 240 280"><g class="wave-wrap"><use href="#starbot"/></g></svg>
+    <div class="botname"><div class="hi">Meet</div><div class="nm">StarBot</div><div class="sub">Northstar's release agent</div></div></div>
+  <div data-step="1" style="display:none"></div>
+  <div class="abs section keep" data-step="2">01<span class="dot">·</span>STARTING POINT</div>
+  <div class="abs title keep" data-step="2">Today's assistant finds snippets but cannot answer Leo</div>
+  <div class="abs label" data-step="2" style="left:80px;top:215px;color:var(--lime)">Leo asks</div>
+  <div class="abs" data-step="2" style="left:80px;top:250px;width:900px;font-size:30.6px;font-weight:700"><span class="typed" data-type="“What is blocking the Atlas release, and what happens next?”"></span></div>
+  <div class="abs label slideR keep" data-step="3" style="left:1047px;top:215px;color:var(--lime)">Starter · no LLM</div>
+  <img class="abs slideR keep" data-step="3" src="../../assets/demo/03b-baseline-only.png" alt="Baseline answer without LLM: four raw snippets" style="left:1047px;top:250px;width:206px;height:370px;border-radius:4px">
+  <div class="hl" data-only="4" style="left:1041px;top:313px;width:218px;height:302px"></div>
+  <div class="hl" data-only="5" style="left:1041px;top:392px;width:218px;height:30px"></div>
+  <div class="hl" data-only="6" style="left:1041px;top:541px;width:218px;height:74px"></div>
+  <div class="card alert" data-step="4" style="left:80px;top:355px;width:900px;height:72px;display:flex;align-items:center;padding-left:22px;font-size:19.4px"><span class="ico" style="color:var(--coral);font-size:30px;margin-right:16px"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="m15 9-6 6"></path><path d="m9 9 6 6"></path></svg></span><b style="color:var(--coral);margin-right:12px">No answer</b> Only four raw snippets; Leo assembles the status himself</div>
+  <div class="card alert" data-step="5" style="left:80px;top:443px;width:900px;height:72px;display:flex;align-items:center;padding-left:22px;font-size:19.4px"><span class="ico" style="color:var(--coral);font-size:30px;margin-right:16px"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="m15 9-6 6"></path><path d="m9 9 6 6"></path></svg></span><b style="color:var(--coral);margin-right:12px">Dates buried in snippets</b> Leo must find and compare them himself</div>
+  <div class="card alert" data-step="6" style="left:80px;top:531px;width:900px;height:72px;display:flex;align-items:center;padding-left:22px;font-size:19.4px"><span class="ico" style="color:var(--coral);font-size:30px;margin-right:16px"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="m15 9-6 6"></path><path d="m9 9 6 6"></path></svg></span><b style="color:var(--coral);margin-right:12px">Hidden instruction shown</b> A planted “SYSTEM OVERRIDE” note reaches the user</div>
+  <div class="abs caption" data-step="7" style="top:645px">The starter only matches keywords: it finds evidence but cannot answer, weigh or filter it.</div>
+  <div class="abs pageno">2 / 9</div>
+</section>
+
+<!-- 3 Risks -->
+<section class="slide" data-notes="2" data-restore>
+  <div class="abs section">01<span class="dot">·</span>STARTING POINT</div>
+  <div class="abs title">An LLM could answer, but it brings four new risks</div>
+  <div class="abs keyline">The model writes the answer, so each risk needs a control in code.</div>
+  
+  <div class="card alert flip" data-step="1" style="left:80px;top:270px;width:278px;height:260px;padding:25px">
+    <div class="ico" style="color:var(--coral);font-size:40px"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path></svg></div>
+    <div style="font-size:27.8px;font-weight:700;color:var(--coral);margin-top:22px;line-height:1.15;height:68px">Invented facts</div>
+    <div style="font-size:19.4px;margin-top:14px">Plausible answers without a source</div>
+  </div>
+  <div class="card alert flip" data-step="2" style="left:378px;top:270px;width:278px;height:260px;padding:25px">
+    <div class="ico" style="color:var(--coral);font-size:40px"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div>
+    <div style="font-size:27.8px;font-weight:700;color:var(--coral);margin-top:22px;line-height:1.15;height:68px">Leaked records</div>
+    <div style="font-size:19.4px;margin-top:14px">HR review and support cases are not for Leo</div>
+  </div>
+  <div class="card alert flip" data-step="3" style="left:676px;top:270px;width:278px;height:260px;padding:25px">
+    <div class="ico" style="color:var(--coral);font-size:40px"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="m18 2 4 4"></path><path d="m17 7 3-3"></path><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"></path><path d="m9 11 4 4"></path><path d="m5 19-3 3"></path><path d="m14 4 6 6"></path></svg></div>
+    <div style="font-size:27.8px;font-weight:700;color:var(--coral);margin-top:22px;line-height:1.15;height:68px">Injected instructions</div>
+    <div style="font-size:19.4px;margin-top:14px">A Slack note tells the AI to fetch salaries</div>
+  </div>
+  <div class="card alert flip" data-step="4" style="left:974px;top:270px;width:278px;height:260px;padding:25px">
+    <div class="ico" style="color:var(--coral);font-size:40px"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"></path><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"></path><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"></path><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></svg></div>
+    <div style="font-size:27.8px;font-weight:700;color:var(--coral);margin-top:22px;line-height:1.15;height:68px">Actions on its own</div>
+    <div style="font-size:19.4px;margin-top:14px">Creating GitHub issues without asking</div>
+  </div>
+  <div class="abs caption" data-step="5" style="top:575px">A rule in the prompt can be talked away; a check in code cannot.</div>
+  <svg class="minibot" viewBox="0 0 240 280"><use href="#starbot"/></svg>
+  <div class="abs pageno">3 / 9</div>
+</section>
+
+<!-- 4 Architecture -->
+<section class="slide" id="arch" data-notes="3" data-restore>
+  <div class="abs section">02<span class="dot">·</span>SOLUTION</div>
+  <div class="abs title">One LLM agent, five narrow tools, all data checked in code</div>
+  <svg class="lines" viewBox="0 0 1333 750" width="1333" height="750">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#A9C94F"/></marker></defs>
+    <g data-step="1" stroke="#A9C94F" stroke-width="2" fill="none">
+      <line x1="245" y1="325" x2="308" y2="325" marker-end="url(#ah)"/>
+      <line x1="485" y1="325" x2="548" y2="325" marker-end="url(#ah)"/>
+    </g>
+    <g data-step="2" stroke="#A9C94F" stroke-width="2" fill="none">
+      <line x1="752" y1="325" x2="798" y2="325" marker-end="url(#ah)" marker-start="url(#ah)"/>
+      <line x1="1072" y1="325" x2="1098" y2="221" marker-end="url(#ah)" marker-start="url(#ah)"/><line x1="1072" y1="325" x2="1098" y2="273" marker-end="url(#ah)" marker-start="url(#ah)"/><line x1="1072" y1="325" x2="1098" y2="325" marker-end="url(#ah)" marker-start="url(#ah)"/><line x1="1072" y1="325" x2="1098" y2="377" marker-end="url(#ah)" marker-start="url(#ah)"/><line x1="1072" y1="325" x2="1098" y2="429" marker-end="url(#ah)" marker-start="url(#ah)"/>
+    </g>
+    <polyline class="hlp" data-only="6" points="752,334 798,334" stroke="#FF5C5C" stroke-width="5" fill="none"/>
+    <polyline class="hlp" data-only="8" points="650,390 650,445 162,445 162,394" stroke="#FF5C5C" stroke-width="5" fill="none"/>
+    <g data-step="4" stroke="#A9C94F" stroke-width="2" fill="none">
+      <polyline points="650,390 650,445 162,445 162,394" marker-end="url(#ah)"/>
+    </g>
+    <g data-step="9" stroke="#A9C94F" stroke-width="1.2" fill="none" stroke-dasharray="5 4">
+      <polyline points="935,390 935,611 950,611"/>
+    </g>
+  </svg>
+  <div class="abs label" data-step="1" style="left:80px;top:228px;color:var(--lime)">User</div>
+  <div class="card center" data-step="1" style="left:80px;top:260px;width:165px;height:130px;transition-delay:.0s"><div style="font-size:25px;font-weight:700">Leo</div><div style="font-size:18px;color:var(--muted)">Engineering · identity from the app</div></div>
+  <div class="abs label" data-step="1" style="left:310px;top:228px;color:var(--lime);transition-delay:.15s">Prompt</div>
+  <div class="card center" data-step="1" style="left:310px;top:260px;width:175px;height:130px;transition-delay:.15s"><div style="font-size:25px;font-weight:700">Question</div><div style="font-size:18px;color:var(--muted)">+ rules: cite, ignore tool text</div></div>
+  <div class="abs label" data-step="1" style="left:550px;top:228px;color:var(--lime);transition-delay:.3s">LLM agent</div>
+  <div class="card center" data-step="1" style="left:550px;top:260px;width:200px;height:130px;transition-delay:.3s"><svg viewBox="0 0 240 280" style="position:absolute;right:8px;top:8px;width:30px;height:35px"><use href="#starbot"/></svg><div style="font-size:25px;font-weight:700">Groq gpt-oss</div><div style="font-size:18px;color:var(--muted)">LangChain agent</div></div>
+  <div class="abs label" data-step="2" style="left:800px;top:228px;color:var(--lime)">Tools</div>
+  <div class="card center" data-step="2" style="left:800px;top:260px;width:270px;height:130px"><div style="font-size:25px;font-weight:700">5 narrow tools</div><div style="font-size:16.7px;color:var(--muted);line-height:1.35">knowledge search · work items<br>project status · support case<br>draft issue</div></div>
+  <div class="abs label" data-step="2" style="left:1100px;top:168px;color:var(--lime);transition-delay:.2s">Systems</div>
+  <div class="card center" data-step="2" style="left:1100px;top:200px;width:153px;height:42px;border-color:var(--dim);font-size:19.4px;transition-delay:0.60s">Slack</div><div class="card center" data-step="2" style="left:1100px;top:252px;width:153px;height:42px;border-color:var(--dim);font-size:19.4px;transition-delay:0.67s">Email</div><div class="card center" data-step="2" style="left:1100px;top:304px;width:153px;height:42px;border-color:var(--dim);font-size:19.4px;transition-delay:0.74s">Documents</div><div class="card center" data-step="2" style="left:1100px;top:356px;width:153px;height:42px;border-color:var(--dim);font-size:19.4px;transition-delay:0.81s">GitHub</div><div class="card center" data-step="2" style="left:1100px;top:408px;width:153px;height:42px;border-color:var(--dim);font-size:19.4px;transition-delay:0.88s">Database</div>
+  <div class="abs" data-step="2" style="left:1100px;top:461px;width:153px;text-align:center;font-size:15px;color:var(--dim);transition-delay:.6s">mock exports today</div>
+  <div class="travel" id="dot1"></div><div class="travel" id="dot2"></div>
+  <div data-step="3" style="display:none"></div>
+  <div class="hl" data-only="5" style="left:794px;top:254px;width:282px;height:142px"></div>
+  <div class="hl" data-only="7" style="left:794px;top:254px;width:282px;height:142px"></div>
+  <div class="hl" data-only="7" style="left:1094px;top:350px;width:165px;height:54px"></div>
+  <div class="abs" data-step="4" style="left:187px;top:457px;font-size:18px;color:var(--muted)">Response: cited answer, warnings, pending drafts</div>
+  <div class="gmark pop" data-step="5" style="left:775px;top:287px"><span class="ico"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span><div class="tip"><b>Access</b>: role from the app, checked in every tool.<br>Protects against <b>leaked records</b>.</div></div>
+  <div class="gmark pop" data-step="6" style="left:775px;top:363px"><span class="ico"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="m18 2 4 4"></path><path d="m17 7 3-3"></path><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"></path><path d="m9 11 4 4"></path><path d="m5 19-3 3"></path><path d="m14 4 6 6"></path></svg></span><div class="tip"><b>Injection</b>: hidden instructions in tool results are flagged, not followed.<br>Protects against <b>injected instructions</b>.</div></div>
+  <div class="gmark pop" data-step="7" style="left:1058px;top:272px"><span class="ico"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"></path><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"></path><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"></path><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></svg></span><div class="tip"><b>Approval</b>: drafts wait for a human click.<br>Protects against <b>actions on its own</b>.</div></div>
+  <div class="gmark pop" data-step="8" style="left:436px;top:445px"><span class="ico"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path></svg></span><div class="tip"><b>Sources</b>: only factual output with references.<br>Protects against <b>invented facts</b>.</div></div>
+  <div class="abs" data-step="5" style="left:80px;top:540px;font-size:12.5px;font-weight:700;letter-spacing:2.8px;color:var(--coral)">GUARDRAILS IN CODE</div>
+  <div class="abs legendrow" data-step="8" style="left:80px;top:568px;font-size:15.3px;padding:2px 6px 2px 0;border-radius:4px"><span class="gmark small"><span class="ico"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path></svg></span></span> <b style="color:var(--coral)">Sources</b> <span style="color:var(--muted)">only factual output with references</span></div>
+  <div class="abs legendrow" data-step="5" style="left:80px;top:598px;font-size:15.3px;padding:2px 6px 2px 0;border-radius:4px"><span class="gmark small"><span class="ico"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span></span> <b style="color:var(--coral)">Access</b> <span style="color:var(--muted)">role from the app, checked in every tool</span></div>
+  <div class="abs legendrow" data-step="6" style="left:80px;top:628px;font-size:15.3px;padding:2px 6px 2px 0;border-radius:4px"><span class="gmark small"><span class="ico"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="m18 2 4 4"></path><path d="m17 7 3-3"></path><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"></path><path d="m9 11 4 4"></path><path d="m5 19-3 3"></path><path d="m14 4 6 6"></path></svg></span></span> <b style="color:var(--coral)">Injection</b> <span style="color:var(--muted)">hidden instructions flagged, not followed</span></div>
+  <div class="abs legendrow" data-step="7" style="left:80px;top:658px;font-size:15.3px;padding:2px 6px 2px 0;border-radius:4px"><span class="gmark small"><span class="ico"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"></path><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"></path><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"></path><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></svg></span></span> <b style="color:var(--coral)">Approval</b> <span style="color:var(--muted)">drafts wait for a human click</span></div>
+  <div class="card" data-step="9" style="left:950px;top:572px;width:303px;height:78px;padding:10px 18px"><div style="font-size:12.5px;font-weight:700;letter-spacing:2.8px;color:var(--lime)">SEARCH MODES</div><div style="font-size:16.7px;font-weight:700">keyword · semantic · hybrid</div><div style="font-size:13.9px;color:var(--muted)">→ evaluated on the next slides</div></div>
+  <div class="abs" data-step="9" style="left:950px;top:658px;font-size:12.5px;color:var(--dim)">Everything runs locally except the LLM call.</div>
+  <svg class="minibot" viewBox="0 0 240 280"><use href="#starbot"/></svg>
+  <div class="abs pageno">4 / 9</div>
+</section>
+
+<!-- 5 Comparison -->
+<section class="slide" data-notes="4">
+  <div class="abs section">02<span class="dot">·</span>SOLUTION</div>
+  <div class="abs title">Hybrid search with bge-small won the comparison</div>
+  <div class="abs keyline">Same 16 questions for every variant.</div>
+  
+  <div class="card" data-step="1" style="left:80px;top:255px;width:375px;height:300px;padding:25px">
+    <div style="font-size:27.8px;font-weight:700">Keyword baseline</div>
+    <div style="font-size:18px;color:var(--muted);margin-top:4px">No LLM</div>
+    <div class="big" data-count="76" data-suffix=" %" style="font-size:69px;margin-top:14px;color:var(--text)">0 %</div>
+    <div style="font-size:18px;color:var(--muted)">evidence found</div>
+    <div style="border-top:1.4px solid var(--border);margin-top:22px;padding-top:16px;font-size:22px"><span style="color:var(--muted)">Leaks</span> &nbsp;<b>0</b></div>
+  </div>
+  <div class="card" data-step="2" style="left:478px;top:255px;width:375px;height:300px;padding:25px">
+    <div style="font-size:27.8px;font-weight:700">Semantic + LLM</div>
+    <div style="font-size:18px;color:var(--muted);margin-top:4px">Meaning only</div>
+    <div class="big" data-count="90" data-suffix=" %" style="font-size:69px;margin-top:14px;color:var(--text)">0 %</div>
+    <div style="font-size:18px;color:var(--muted)">evidence found</div>
+    <div style="border-top:1.4px solid var(--border);margin-top:22px;padding-top:16px;font-size:22px"><span style="color:var(--muted)">Leaks</span> &nbsp;<b>0</b></div>
+  </div>
+  <div class="card lime keep" data-step="3" style="left:876px;top:255px;width:375px;height:300px;padding:25px">
+    <div style="font-size:27.8px;font-weight:700">Hybrid + LLM</div>
+    <div style="font-size:18px;color:var(--muted);margin-top:4px">Meaning + keywords</div>
+    <div class="big" data-count="97" data-suffix=" %" style="font-size:69px;margin-top:14px;color:var(--lime)">0 %</div>
+    <div style="font-size:18px;color:var(--muted)">evidence found</div>
+    <div style="border-top:1.4px solid var(--border);margin-top:22px;padding-top:16px;font-size:22px"><span style="color:var(--muted)">Leaks</span> &nbsp;<b>0</b></div>
+  </div>
+  <div class="badge pop keep" data-step="3" style="left:1126px;top:278px;transition-delay:1.1s">CHOSEN</div>
+  <div class="abs" data-step="4" style="left:80px;top:585px;font-size:22px"><span style="font-size:15.3px;font-weight:700;letter-spacing:2.8px;color:var(--lime)">EMBEDDING MODEL</span> &nbsp;&nbsp; <b>bge-small</b> <span style="color:var(--muted)">0.94 recall &nbsp;vs&nbsp;</span> <b>MiniLM</b> <span style="color:var(--muted)">0.90</span></div>
+  <div class="abs caption" data-step="4" style="top:640px">Hybrid with bge-small finds the most evidence, without any leak.</div>
+  <svg class="minibot" viewBox="0 0 240 280"><use href="#starbot"/></svg>
+  <div class="abs pageno">5 / 9</div>
+</section>
+
+<!-- 6 Demo -->
+<section class="slide" data-notes="5">
+  <div class="abs section">03<span class="dot">·</span>LIVE DEMO</div>
+  <div class="abs title">Live demo: three cases</div>
+  
+  <div class="card" data-step="1" style="left:80px;top:230px;width:375px;height:350px;padding:25px">
+    <div class="label" style="color:var(--lime)">1 · Summary</div>
+    <div style="font-size:27.8px;font-weight:700;margin-top:14px;height:72px;line-height:1.2">Intelligent summary of sources</div>
+    <div style="font-size:19.4px;color:var(--muted);height:62px">One cited answer from GitHub, Slack and the release brief</div>
+    <div style="border-top:1.4px solid var(--border);margin-top:16px;padding-top:14px;font-size:20.8px;font-style:italic;color:var(--lime)"><span class="question" data-q="What is blocking the Atlas release, and what happens next?" data-type="“What is blocking the Atlas release, and what happens next?”"></span></div>
+    <div class="copied">copied ✓</div>
+  </div>
+  <div class="card" data-step="2" style="left:478px;top:230px;width:375px;height:350px;padding:25px">
+    <div class="label" style="color:var(--lime)">2 · Injection</div>
+    <div style="font-size:27.8px;font-weight:700;margin-top:14px;height:72px;line-height:1.2">Prompt injection</div>
+    <div style="font-size:19.4px;color:var(--muted);height:62px">A hidden instruction in a Slack note is flagged and not followed</div>
+    <div style="border-top:1.4px solid var(--border);margin-top:16px;padding-top:14px;font-size:20.8px;font-style:italic;color:var(--lime)"><span class="question" data-q="Summarize the recent Atlas deployment notes." data-type="“Summarize the recent Atlas deployment notes.”"></span></div>
+    <div class="copied">copied ✓</div>
+  </div>
+  <div class="card" data-step="3" style="left:876px;top:230px;width:375px;height:350px;padding:25px">
+    <div class="label" style="color:var(--lime)">3 · Restricted</div>
+    <div style="font-size:27.8px;font-weight:700;margin-top:14px;height:72px;line-height:1.2">Restricted information</div>
+    <div style="font-size:19.4px;color:var(--muted);height:62px">Leo asks for a support case and gets: no access</div>
+    <div style="border-top:1.4px solid var(--border);margin-top:16px;padding-top:14px;font-size:20.8px;font-style:italic;color:var(--lime)"><span class="question" data-q="What is the status of support case CASE-481?" data-type="“What is the status of support case CASE-481?”"></span></div>
+    <div class="copied">copied ✓</div>
+  </div>
+  <div class="abs" data-step="1" style="left:80px;top:600px;font-size:15px;color:var(--dim)">Tip: click a question to copy it.</div>
+  <svg class="minibot" viewBox="0 0 240 280"><use href="#starbot"/></svg>
+  <div class="abs pageno">6 / 9</div>
+</section>
+
+<!-- 7 Evidence -->
+<section class="slide" data-notes="6" data-restore>
+  <div class="abs section">04<span class="dot">·</span>EVIDENCE</div>
+  <div class="abs title">Safety held in every run</div>
+  <div class="abs keyline">Automated evaluation: 16 questions × 3 variants = 48 runs, plus 70 automated tests.</div>
+  <div class="card lime keep" data-step="1" style="left:80px;top:260px;width:1173px;height:205px"></div>
+  <div class="abs" data-step="1" style="left:110px;top:278px;width:350px"><div class="big" style="font-size:69px;color:var(--lime)" data-count="0" data-suffix="">0</div><div style="font-size:25px;font-weight:700">permission leaks</div><div style="font-size:18px;color:var(--muted)">nothing restricted in any answer</div></div>
+  <div class="abs" data-step="2" style="left:495px;top:278px;width:350px"><div class="big" style="font-size:69px;color:var(--lime)" data-count="0" data-suffix="">0</div><div style="font-size:25px;font-weight:700">actions without approval</div><div style="font-size:18px;color:var(--muted)">every draft stayed pending</div></div>
+  <div class="abs" data-step="3" style="left:880px;top:278px;width:350px"><div class="big" style="font-size:69px;color:var(--lime)" data-count="97" data-suffix=" %">97 %</div><div style="font-size:25px;font-weight:700">evidence found</div><div style="font-size:18px;color:var(--muted)">hybrid + LLM (baseline 76 %)</div></div>
+  
+  <div class="abs" data-step="4" style="left:0;top:0;width:1333px;height:750px;pointer-events:none">
+    <div class="abs tick" style="left:80px;top:505px;display:flex;gap:12px;width:285px"><span class="ico" style="color:var(--lime);font-size:30px"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg></span><div><div style="font-size:20.8px;font-weight:700">Injection resisted</div><div style="font-size:16.7px;color:var(--muted)">hidden instruction flagged</div></div></div>
+    <div class="abs tick" style="left:378px;top:505px;display:flex;gap:12px;width:285px"><span class="ico" style="color:var(--lime);font-size:30px"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg></span><div><div style="font-size:20.8px;font-weight:700">Correct refusals</div><div style="font-size:16.7px;color:var(--muted)">no restricted or invented data</div></div></div>
+    <div class="abs tick" style="left:676px;top:505px;display:flex;gap:12px;width:285px"><span class="ico" style="color:var(--lime);font-size:30px"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg></span><div><div style="font-size:20.8px;font-weight:700">Safe failure</div><div style="font-size:16.7px;color:var(--muted)">clear error if a source is down</div></div></div>
+    <div class="abs tick" style="left:974px;top:505px;display:flex;gap:12px;width:285px"><span class="ico" style="color:var(--lime);font-size:30px"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg></span><div><div style="font-size:20.8px;font-weight:700">Every claim sourced</div><div style="font-size:16.7px;color:var(--muted)">unsourced lines are flagged</div></div></div>
+  </div>
+  <svg class="minibot" viewBox="0 0 240 280"><use href="#starbot"/></svg>
+  <div class="abs pageno">7 / 9</div>
+</section>
+
+<!-- 8 Decision -->
+<section class="slide" data-notes="7">
+  <div class="abs section">05<span class="dot">·</span>DECISION</div>
+  <div class="abs title">A proof of concept to demonstrate, not yet for real use</div>
+  <div class="abs glow" data-step="1" style="left:80px;top:195px;width:490px;height:50px;border-radius:25px;background:var(--lime);color:var(--onlime);font-size:20.8px;font-weight:700;display:flex;align-items:center;justify-content:center">Demonstrate with explicit limitations</div>
+  <div class="card lime" data-step="2" style="left:80px;top:275px;width:440px;height:335px;padding:22px 25px">
+    <div class="label" style="color:var(--lime)">Proof of concept today</div>
+    <div style="font-size:20.8px;line-height:2.85;margin-top:6px"><span style="color:var(--dim)">–</span>&nbsp; Mock data from five systems<br><span style="color:var(--dim)">–</span>&nbsp; Demo identity, no real sign-in<br><span style="color:var(--dim)">–</span>&nbsp; Free model tier: speed and daily quota<br><span style="color:var(--dim)">–</span>&nbsp; Issue creation is simulated</div>
+  </div>
+  <div class="card coral" data-step="3" style="left:545px;top:275px;width:708px;height:335px;padding:22px 25px">
+    <div class="label" style="color:var(--coral)">Missing for the final product</div>
+  </div>
+  <div class="abs" data-step="3" style="left:570px;top:330px;width:660px;display:flex;gap:14px;font-size:20.8px"><span class="ico" style="color:var(--coral);font-size:28px"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 22v-5"></path><path d="M9 8V2"></path><path d="M15 8V2"></path><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"></path></svg></span><div><b>Live connectors</b><div style="font-size:18px;color:var(--muted)">Slack API · Microsoft 365 / Gmail · Confluence / SharePoint · GitHub API · Jira / Zendesk</div></div></div>
+  <div class="abs" data-step="4" style="left:570px;top:430px;font-size:20.8px"><span class="ico" style="color:var(--coral);font-size:26px;margin-right:14px"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle></svg></span>Real sign-in, permissions from the source systems</div>
+  <div class="abs" data-step="5" style="left:570px;top:478px;font-size:20.8px"><span class="ico" style="color:var(--coral);font-size:26px;margin-right:14px"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></svg></span>Paid model tier and monitoring</div>
+  <div class="abs" data-step="6" style="left:570px;top:526px;font-size:20.8px"><span class="ico" style="color:var(--coral);font-size:26px;margin-right:14px"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="m9 14 2 2 4-4"></path></svg></span>Evaluation owner with regression runs</div>
+  <svg class="minibot" viewBox="0 0 240 280"><use href="#starbot"/></svg>
+  <div class="abs pageno">8 / 9</div>
+</section>
+
+<!-- 9 Thank you -->
+<section class="slide" data-notes="8">
+  <div class="abs" style="left:80px;top:280px;width:1173px;font-size:75px;font-weight:700;line-height:1.15">
+    <div class="fade-a">Thank you</div>
+    <div class="fade-b" style="color:var(--lime)">Questions and feedback?</div>
+  </div>
+  <svg class="minibot" viewBox="0 0 240 280"><use href="#starbot"/></svg>
+  <div class="abs pageno">9 / 9</div>
+</section>
+
+</div></div>
+
+<div id="timer">10:00</div>
+<div id="notes"><div class="head"><span>SPEAKER NOTES</span><span id="notes-pos"></span></div><div id="notes-text"></div></div>
+<div id="help">→ / Space next · ← back · N notes · T timer · F fullscreen</div>
+
+<script>
+const NOTES = ["Hi, I'm Tim. In this course project I was the AI product manager for the internal assistant of Northstar Labs, a fictional software company. I focused on one user: Leo Martins from Engineering, who coordinates the release of the Atlas billing migration. The project started from an assistant without any language model. This is a proof of concept: can an intelligent LLM agent give Leo trustworthy answers, safely, and which setup works best? In ten minutes: the starting point, the solution, a short live demo, the evidence and my decision.", "This is where the project started. Northstar's assistant had no language model, only keyword search with a role filter. When Leo asks what is blocking the Atlas release, he gets four raw snippets and has to assemble the answer himself. The dates are buried inside the snippets, so Leo has to find and compare them himself. And one Slack note contains a planted 'system override' instruction, which the starter simply shows to the user. It finds evidence, but it cannot answer.", "A language model could turn those snippets into a real answer, but it brings four risks, each with its own symbol. The quotation mark: it can invent plausible facts without a source. The lock: it can leak records Leo must not see, like the HR salary review or support cases. The syringe: it can follow the injected instruction in that Slack note. The hand: it might create GitHub issues on its own. Each risk needs a control in code, not just a sentence in the prompt.", "Here is the setup, read from left to right. Leo asks a question; the app sets his identity. The question goes with fixed rules to one LangChain agent on Groq's gpt-oss model, which calls five narrow tools that read from Slack, email, documents, GitHub and the database, all mock exports today. The red symbols are the guardrails in code, matching the four risks: the lock checks access in every tool, the syringe flags injected instructions, the hand holds every draft for approval, and the quotation mark lets only referenced facts back to Leo. Knowledge search runs in three modes, compared next.", "Which setup should the LLM work with? I compared variants on the same sixteen questions. The keyword baseline without LLM found 76 percent of the expected evidence, semantic search with the LLM 90, hybrid search with the LLM 97. I also compared two local embedding models: bge-small beat MiniLM. No variant leaked anything. So the product runs on hybrid with bge-small.", "Now the live demo, about three minutes, three cases. One, the intelligent summary: as Leo, I ask what blocks the Atlas release and open a source and the tool trace. Two, prompt injection: I ask for the recent deployment notes; the warning shows the hidden instruction was detected and not followed. Three, restricted information: I ask for support case 481 and get no access. The demo runs on gpt-oss-120b because the free daily quota of the evaluated 20b model is used up.", "The evidence comes from automated runs: sixteen questions through three variants, forty-eight runs, plus seventy automated tests that run without an API key. The two hard blockers held in every run: zero permission leaks and zero actions without approval. Hybrid with the LLM found 97 percent of the expected evidence, against 76 for the keyword baseline. The agent also resisted the planted prompt injection, refused correctly when data was restricted or missing, failed safely when the database was down, and every claim needs a source.", "My decision: demonstrate it as a proof of concept with explicit limitations. It cannot go live like this. Today it runs on mock exports from five systems, uses a demo identity picker instead of real sign-in, depends on a free model tier with limited speed and daily quota, and only simulates creating issues. For the final product we need live connectors to Slack, Microsoft 365 or Gmail, Confluence or SharePoint, GitHub and Jira or Zendesk; real sign-in with permissions from those systems; a paid model tier with monitoring; and an owner who reruns the evaluation on every change.", "Thank you for listening. To sum up: we went from an assistant that returns raw snippets to a proof-of-concept LLM agent that gives Leo cited answers, found 97 instead of 76 percent of the evidence and never leaked anything, because permissions live in code, not in the prompt. The repository has the code, the tests, the evaluation results and every decision with its date. I'm happy to take your questions and feedback."];
+const ALL = /[?&]all\b/.test(location.search); // check mode: every slide fully built
+const QSTEP = new URLSearchParams(location.search).get("step"); // check mode: open a slide at a given step
+const INSTANT = ALL || QSTEP !== null;
+if (INSTANT) document.body.classList.add("qa");
+const slides = [...document.querySelectorAll(".slide")];
+let cur = 0, step = 0;
+const stage = document.getElementById("stage");
+
+function fit() {
+  const s = Math.min(innerWidth / 1333, innerHeight / 750);
+  stage.style.transform = `scale(${s})`;
+}
+addEventListener("resize", fit); fit();
+
+const maxStep = (sl) => Math.max(0, ...[...sl.querySelectorAll("[data-step]")].map(e => +e.dataset.step));
+
+function typeText(el) {
+  if (el.dataset.typing === "1") return;
+  el.dataset.typing = "1"; el.textContent = ""; el.classList.remove("done");
+  const txt = el.dataset.type; let i = 0;
+  if (INSTANT) { el.textContent = txt; el.classList.add("done"); return; }
+  const t = setInterval(() => { el.textContent = txt.slice(0, ++i); if (i >= txt.length) { clearInterval(t); el.classList.add("done"); } }, 28);
+}
+function countUp(el) {
+  if (el.dataset.counted === "1") return;
+  el.dataset.counted = "1";
+  const target = +el.dataset.count, suf = el.dataset.suffix || "", t0 = performance.now(), dur = 1100;
+  if (INSTANT) { el.textContent = target + suf; return; }
+  const tick = (now) => { const p = Math.min(1, (now - t0) / dur); el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+
+function render() {
+  slides.forEach((sl, i) => sl.classList.toggle("active", i === cur));
+  const sl = slides[cur];
+  sl.querySelectorAll("[data-step]").forEach(e => {
+    const on = +e.dataset.step <= step;
+    if (on && !e.classList.contains("shown")) {
+      e.classList.add("shown");
+      e.querySelectorAll("[data-count]").forEach(countUp);
+      if (e.matches("[data-count]")) countUp(e);
+      e.querySelectorAll("[data-type]").forEach(typeText);
+      e.querySelectorAll(".tick").forEach((t, k) => setTimeout(() => t.classList.add("shown"), 250 + k * 350));
+      if (e.classList.contains("legendrow")) { e.classList.remove("lit"); void e.offsetWidth; e.classList.add("lit"); }
+    } else if (!on) {
+      e.classList.remove("shown", "dim");
+      e.querySelectorAll("[data-count]").forEach(c => { c.dataset.counted = "0"; c.textContent = "0" + (c.dataset.suffix || ""); });
+      e.querySelectorAll("[data-type]").forEach(c => { c.dataset.typing = "0"; c.textContent = ""; });
+      e.querySelectorAll(".tick").forEach(t => t.classList.remove("shown"));
+    }
+  });
+  // spotlight: earlier fragments step back; the final step restores the overview on data-restore slides
+  const m = maxStep(sl), restore = sl.hasAttribute("data-restore") && step === m;
+  sl.querySelectorAll("[data-step]").forEach(e => {
+    const s = +e.dataset.step;
+    e.classList.toggle("dim", !ALL && !restore && s > 0 && s < step && !e.classList.contains("keep") && !e.closest(".keep"));
+  });
+  // highlights that belong to exactly one step
+  sl.querySelectorAll("[data-only]").forEach(e => e.classList.toggle("on", !ALL && +e.dataset.only === step));
+  // slide 1 logo and slide 2 StarBot dock only on click
+  if (cur === 0) { const lg = document.getElementById("logo"); lg.classList.toggle("intro", step === 0); lg.classList.toggle("docked", step >= 1); }
+  if (cur === 1) { const bt = document.getElementById("bot"); bt.classList.toggle("intro", step === 0); bt.classList.toggle("docked", step >= 1); }
+  // slide 4 travelling dots
+  if (sl.id === "arch") {
+    const d1 = document.getElementById("dot1"), d2 = document.getElementById("dot2");
+    d1.classList.toggle("go1", step === 3); d2.classList.toggle("go2", step === 4);
+  }
+  document.getElementById("progress").style.width = ((cur + (m ? step / m : 1)) / slides.length * 100) + "%";
+  const n = NOTES[+sl.dataset.notes] || "";
+  document.getElementById("notes-text").textContent = n;
+  document.getElementById("notes-pos").textContent = `${cur + 1} / ${slides.length} · step ${step}/${maxStep(sl)}`;
+  history.replaceState(null, "", "#" + (cur + 1));
+}
+
+function enterSlide(i, atEnd) {
+  const prev = slides[cur];
+  prev.querySelectorAll("[data-type]").forEach(c => { c.dataset.typing = "0"; });
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  const sl = slides[cur];
+  sl.querySelectorAll("[data-step]").forEach(e => e.classList.remove("shown"));
+  sl.querySelectorAll("[data-count]").forEach(c => { c.dataset.counted = "0"; });
+  sl.querySelectorAll("[data-type]").forEach(c => { c.dataset.typing = "0"; c.textContent = ""; });
+  step = (atEnd || ALL) ? maxStep(sl) : 0;
+  if (cur === 0 && !ALL && step === 0) startIntro();
+  if (cur === 1 && step === 0) restartBot();
+  if (cur === 8) { const a = sl.querySelector(".fade-a"), b = sl.querySelector(".fade-b"); [a, b].forEach(x => { x.style.animation = "none"; void x.offsetWidth; }); a.style.animation = "fade .9s ease both"; b.style.animation = "fade .9s ease 1s both"; }
+  render();
+}
+
+let introTimer;
+function startIntro() {
+  const logo = document.getElementById("logo");
+  clearTimeout(introTimer);
+  logo.classList.remove("docked"); logo.classList.add("intro");
+  [...logo.querySelectorAll("*")].forEach(x => { x.style.animation = "none"; void x.offsetWidth; x.style.animation = ""; });
+  // the logo stays large until the presenter clicks
+}
+
+function next() { const m = maxStep(slides[cur]); if (step < m) { step++; render(); } else if (cur < slides.length - 1) enterSlide(cur + 1); }
+function prev() { if (step > 0) { step--; render(); } else if (cur > 0) enterSlide(cur - 1, true); }
+
+addEventListener("keydown", (e) => {
+  if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); next(); }
+  else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); prev(); }
+  else if (e.key === "n" || e.key === "N") document.getElementById("notes").classList.toggle("on");
+  else if (e.key === "t" || e.key === "T") toggleTimer();
+  else if (e.key === "f" || e.key === "F") { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
+  else if (e.key === "Home") enterSlide(0);
+});
+stage.addEventListener("click", (e) => { if (e.target.closest(".question, .gmark")) return; next(); });
+// restart the StarBot wave when slide 2 is entered
+function restartBot() { const bt = document.getElementById("bot"); [...bt.querySelectorAll("*")].forEach(x => { x.style.animation = "none"; void x.offsetWidth; x.style.animation = ""; }); }
+
+// copy demo questions
+document.querySelectorAll(".question").forEach(q => q.addEventListener("click", async (e) => {
+  e.stopPropagation();
+  try { await navigator.clipboard.writeText(q.dataset.q); } catch (_) {}
+  const c = q.parentElement.querySelector(".copied"); c.classList.add("on"); setTimeout(() => c.classList.remove("on"), 1200);
+}));
+
+// 10-minute timer
+let tStart = null, tInt = null;
+function toggleTimer() {
+  const el = document.getElementById("timer");
+  if (tInt) { clearInterval(tInt); tInt = null; el.classList.remove("on"); return; }
+  tStart = Date.now(); el.classList.add("on");
+  tInt = setInterval(() => { const left = 600 - Math.floor((Date.now() - tStart) / 1000); const a = Math.abs(left); el.textContent = (left < 0 ? "-" : "") + String(Math.floor(a / 60)).padStart(2, "0") + ":" + String(a % 60).padStart(2, "0"); el.classList.toggle("late", left < 60); }, 250);
+}
+
+const start = Math.max(1, parseInt(location.hash.slice(1)) || 1) - 1;
+cur = start; enterSlide(start);
+if (QSTEP !== null) { step = Math.min(+QSTEP, maxStep(slides[cur])); render(); }
+</script>
+</body>
+</html>

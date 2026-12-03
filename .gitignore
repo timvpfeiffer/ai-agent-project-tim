@@ -41,7 +41,6 @@ Thumbs.db
 *.drawio
 *.psd
 
-# Local tooling and archives (not published)
-.claude/
+# Local archives (not published)
 *.zip
 .DS_Store

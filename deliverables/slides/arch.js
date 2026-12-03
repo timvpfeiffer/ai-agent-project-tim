@@ -29,6 +29,7 @@ module.exports = function archSlide(pres, s, h) {
   boxT(B.user[0], y, B.user[1], bh, "Leo", "Engineering · identity from the app");
   boxT(B.prompt[0], y, B.prompt[1], bh, "Question", "+ rules: cite, ignore tool text");
   boxT(B.llm[0], y, B.llm[1], bh, "Groq gpt-oss", "LangChain agent");
+  if (h.BOT) s.addImage({ path: h.BOT, x: B.llm[0] + B.llm[1] - 0.42, y: y + 0.08, w: 0.32, h: 0.37, objectName: "StarBot in agent box" });
   card(s, B.tools[0], y, B.tools[1], bh, { name: "5 narrow tools" });
   T(s, [{ text: "5 narrow tools", options: { bold: true, color: C.background1, fontSize: 18, breakLine: true } },
         { text: "knowledge search · work items", options: { color: C.background2, fontSize: 12, breakLine: true } },

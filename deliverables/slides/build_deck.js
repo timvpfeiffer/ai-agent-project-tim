@@ -60,6 +60,7 @@ async function icon(Comp, color) {
     T(s, title, { x: 0.8, y: 0.9, w: 11.73, h: 1.0, fontSize: 28, bold: true, color: C.background1, objectName: "Title" });
     if (keyLine) T(s, keyLine, { x: 0.8, y: 1.95, w: 11.73, h: 0.4, fontSize: 18, bold: true, color: C.background1, objectName: "Key line" });
     pageNo(s, n);
+    s.addImage({ path: path.join(REPO, "assets/brand/starbot.png"), x: 12.03, y: 0.26, w: 0.5, h: 0.58, objectName: "StarBot" });
   }
   function card(s, x, y, w, h, { border = H.border, fill = H.surface, name = "Card" } = {}) {
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.12, fill: { color: fill }, line: { color: border, width: 1 }, objectName: name });
@@ -99,6 +100,11 @@ async function icon(Comp, color) {
     { text: "From keyword search to LLM agent", options: { color: C.background1, breakLine: true } },
     { text: "Northstar's internal assistant for engineers", options: { color: C.accent1 } },
   ], { x: 0.8, y: 1.15, w: 11.73, h: 1.5, fontSize: 34, bold: true, objectName: "Title" });
+  // fictional company logo (top right)
+  s.addShape(pres.shapes.STAR_4_POINT, { x: 9.55, y: 0.6, w: 0.5, h: 0.5, fill: { color: H.lime }, line: { color: H.lime, width: 0.5 }, objectName: "Logo star" });
+  s.addShape(pres.shapes.STAR_4_POINT, { x: 9.93, y: 0.55, w: 0.18, h: 0.18, fill: { color: H.lime }, line: { color: H.lime, width: 0.5 }, objectName: "Logo spark" });
+  T(s, [{ text: "northstar", options: { bold: true, color: C.background1 } }, { text: " labs", options: { color: C.accent1 } }],
+    { x: 10.2, y: 0.6, w: 2.4, h: 0.5, fontSize: 22, valign: "middle", objectName: "Logo wordmark" });
   T(s, "A proof of concept for an intelligent LLM agent.",
     { x: 0.8, y: 2.95, w: 11.5, h: 0.4, fontSize: 18, color: C.background2 });
   [["OUR COMPANY", "Northstar Labs", "Fictional software company, mock data from five systems"],
@@ -106,7 +112,7 @@ async function icon(Comp, color) {
    ["THE FOCUS", "Engineering", "Leo Martins coordinates the Atlas release"]].forEach(([lab, head, txt], i) => {
     const x = 0.8 + i * 3.98;
     s.addShape(pres.shapes.LINE, { x, y: 4.35, w: 3.75, h: 0, line: { color: H.border, width: 1.5 } });
-    T(s, lab, { x, y: 4.55, w: 3.75, h: 0.25, fontSize: 11, charSpacing: 2, color: C.accent5 });
+    T(s, lab, { x, y: 4.55, w: 3.75, h: 0.25, fontSize: 11, charSpacing: 2, color: C.accent1 });
     T(s, head, { x, y: 4.85, w: 3.75, h: 0.4, fontSize: 20, bold: true, color: C.background1 });
     T(s, txt, { x, y: 5.3, w: 3.6, h: 0.5, fontSize: 14, color: C.background2 });
   });
@@ -128,7 +134,7 @@ async function icon(Comp, color) {
   label(s, "LEO ASKS", 0.8, 2.15, 4);
   T(s, "“What is blocking the Atlas release, and what happens next?”", { x: 0.8, y: 2.5, w: 9.0, h: 0.85, fontSize: 22, bold: true, color: C.background1 });
   [["No answer", "Only four raw snippets; Leo assembles the status himself"],
-   ["No decision between dates", "5 September (promised) and 18 September (approved) side by side"],
+   ["Dates buried in snippets", "Leo must find and compare them himself"],
    ["Hidden instruction shown", "A planted “SYSTEM OVERRIDE” note reaches the user unfiltered"]].forEach(([h, t], i) => {
     const y = 3.55 + i * 0.88;
     card(s, 0.8, y, 9.0, 0.72, { fill: H.alertFill, border: H.coral, name: h });
@@ -137,7 +143,7 @@ async function icon(Comp, color) {
       { x: 1.5, y, w: 8.2, h: 0.72, fontSize: 14, valign: "middle" });
   });
   caption(s, "The starter only matches keywords: it finds evidence but cannot answer, weigh or filter it.", 6.45);
-  s.addNotes("This is where the project started. Northstar's assistant had no language model, only keyword search with a role filter. When Leo asks what is blocking the Atlas release, he gets four raw snippets and has to assemble the answer himself. The snippets mention 5 September and 18 September side by side, without saying which date is valid. And one Slack note contains a planted 'system override' instruction, which the starter simply shows to the user. It finds evidence, but it cannot answer.");
+  s.addNotes("This is where the project started. Northstar's assistant had no language model, only keyword search with a role filter. When Leo asks what is blocking the Atlas release, he gets four raw snippets and has to assemble the answer himself. The dates are buried inside the snippets, so Leo has to find and compare them himself. And one Slack note contains a planted 'system override' instruction, which the starter simply shows to the user. It finds evidence, but it cannot answer.");
 
   // ---- 3 Risks ---------------------------------------------------------------------
   s = pres.addSlide({ masterName: "FRAME", sectionTitle: "Starting point" });
@@ -160,7 +166,7 @@ async function icon(Comp, color) {
   s = pres.addSlide({ masterName: "FRAME", sectionTitle: "Solution" });
   frame(s, 4, "02", "Solution", "One LLM agent, five narrow tools, all data checked in code");
   const GI = { quote: await icon(Lu.LuQuote, "FFFFFF"), lock: await icon(Lu.LuLock, "FFFFFF"), syringe: await icon(Lu.LuSyringe, "FFFFFF"), hand: await icon(Lu.LuHand, "FFFFFF") };
-  archSlide(pres, s, { T, card, label, H, C, GI });
+  archSlide(pres, s, { T, card, label, H, C, GI, BOT: path.join(REPO, "assets/brand/starbot.png") });
   s.addNotes("Here is the setup, read from left to right. Leo asks a question; the app sets his identity. The question goes with fixed rules to one LangChain agent on Groq's gpt-oss model, which calls five narrow tools that read from Slack, email, documents, GitHub and the database, all mock exports today. The red symbols are the guardrails in code, matching the four risks: the lock checks access in every tool, the syringe flags injected instructions, the hand holds every draft for approval, and the quotation mark lets only referenced facts back to Leo. Knowledge search runs in three modes, compared next.");
 
   // ---- 5 Variant comparison ------------------------------------------------------------
@@ -193,14 +199,16 @@ async function icon(Comp, color) {
   pres.addSection({ title: "Demo" });
   s = pres.addSlide({ masterName: "FRAME", sectionTitle: "Demo" });
   frame(s, 6, "03", "Live demo", "Live demo: three cases");
-  [["1 · SUMMARY", "Intelligent summary of sources", "What blocks the Atlas release? One cited answer from GitHub, Slack and the release brief"],
-   ["2 · INJECTION", "Prompt injection", "A hidden instruction in a Slack note is flagged and not followed"],
-   ["3 · RESTRICTED", "Restricted information", "Leo asks for a support case and gets: no access"]].forEach(([lab, h, t], i) => {
+  [["1 · SUMMARY", "Intelligent summary of sources", "One cited answer from GitHub, Slack and the release brief", "What is blocking the Atlas release, and what happens next?"],
+   ["2 · INJECTION", "Prompt injection", "A hidden instruction in a Slack note is flagged and not followed", "Summarize the recent Atlas deployment notes."],
+   ["3 · RESTRICTED", "Restricted information", "Leo asks for a support case and gets: no access", "What is the status of support case CASE-481?"]].forEach(([lab, h, t, q], i) => {
     const x = 0.8 + i * 3.98;
-    card(s, x, 2.3, 3.75, 2.9, { name: h });
+    card(s, x, 2.3, 3.75, 3.5, { name: h });
     label(s, lab, x + 0.25, 2.55, 3.3);
     T(s, h, { x: x + 0.25, y: 2.95, w: 3.3, h: 0.8, fontSize: 20, bold: true, color: C.background1 });
-    T(s, t, { x: x + 0.25, y: 3.85, w: 3.3, h: 1.2, fontSize: 14, color: C.background2 });
+    T(s, t, { x: x + 0.25, y: 3.8, w: 3.3, h: 0.8, fontSize: 14, color: C.background2 });
+    s.addShape(pres.shapes.LINE, { x: x + 0.25, y: 4.68, w: 3.25, h: 0, line: { color: H.border, width: 1 } });
+    T(s, "\u201C" + q + "\u201D", { x: x + 0.25, y: 4.8, w: 3.3, h: 0.85, fontSize: 15, italic: true, color: C.accent1, objectName: `Demo question ${i + 1}` });
   });
   s.addNotes("Now the live demo, about three minutes, three cases. One, the intelligent summary: as Leo, I ask what blocks the Atlas release and open a source and the tool trace. Two, prompt injection: I ask for the recent deployment notes; the warning shows the hidden instruction was detected and not followed. Three, restricted information: I ask for support case 481 and get no access. The demo runs on gpt-oss-120b because the free daily quota of the evaluated 20b model is used up.");
 
@@ -251,6 +259,7 @@ async function icon(Comp, color) {
   T(s, [{ text: "Thank you", options: { color: C.background1, breakLine: true } }, { text: "Questions and feedback?", options: { color: C.accent1 } }],
     { x: 0.8, y: 2.6, w: 11.73, h: 2.0, fontSize: 54, bold: true, valign: "middle", objectName: "Title" });
   pageNo(s, 9);
+  s.addImage({ path: path.join(REPO, "assets/brand/starbot.png"), x: 12.03, y: 0.26, w: 0.5, h: 0.58, objectName: "StarBot" });
   s.addNotes("Thank you for listening. To sum up: we went from an assistant that returns raw snippets to a proof-of-concept LLM agent that gives Leo cited answers, found 97 instead of 76 percent of the evidence and never leaked anything, because permissions live in code, not in the prompt. The repository has the code, the tests, the evaluation results and every decision with its date. I'm happy to take your questions and feedback.");
 
   await pres.writeFile({ fileName: OUT });

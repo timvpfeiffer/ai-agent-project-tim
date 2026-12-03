@@ -1,0 +1,306 @@
+<!doctype html>
+<!--
+  Interactive HTML deck engine (external-case-deck skill).
+  Copy this file, keep <style> engine rules and the <script>, replace the example slides.
+  Building blocks are documented in references/interactive-html.md.
+  Keys: → / Space / click next · ← back · N notes · T timer · F fullscreen
+  Check modes: ?all#n (slide n fully built, no animation) · ?step=k#n (slide n at click k)
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deck Title</title>
+<style>
+  /* ---------- design tokens (Northwind dark editorial) ---------- */
+  :root {
+    --bg: #0D0E11; --text: #F3F3EF; --surface: #17191E; --muted: #9A9EA8; --lime: #C8F560;
+    --coral: #FF5C5C; --surface2: #1F2229; --border: #2C3038; --dim: #6B707B; --onlime: #11140A;
+    --alertfill: #3A1E21; --arrow: #A9C94F;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: Arial, Helvetica, sans-serif; color: var(--text); }
+  #viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  /* 1333 x 750 px stage = 13.33 x 7.5 in at 100 px/in; 1 pt ≈ 1.389 px */
+  #stage { position: relative; width: 1333px; height: 750px; background: var(--bg); transform-origin: center; overflow: hidden; }
+  .slide { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .45s ease; }
+  .slide.active { opacity: 1; pointer-events: auto; }
+  .abs { position: absolute; }
+  /* ---------- slide frame ---------- */
+  .section { left: 80px; top: 50px; font-size: 16.7px; font-weight: 700; letter-spacing: 2.8px; color: var(--lime); }
+  .section .dot { color: var(--dim); margin: 0 14px; font-weight: 400; }
+  .title { left: 80px; top: 88px; width: 1173px; font-size: 38.9px; font-weight: 700; line-height: 1.15; }
+  .keyline { left: 80px; top: 192px; width: 1173px; font-size: 25px; font-weight: 700; }
+  .caption { left: 80px; width: 1173px; font-size: 19.4px; color: var(--muted); }
+  .pageno { right: 80px; top: 685px; font-size: 16.7px; font-weight: 700; color: var(--muted); }
+  .label { font-size: 15.3px; font-weight: 700; letter-spacing: 2.8px; text-transform: uppercase; }
+  .card { position: absolute; background: var(--surface); border: 1.4px solid var(--border); border-radius: 12px; }
+  .card.lime { border-color: var(--lime); }
+  .card.alert { background: var(--alertfill); border-color: var(--coral); }
+  .center { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .ico { display: inline-block; width: 1em; height: 1em; vertical-align: -0.15em; }
+  .ico svg { width: 100%; height: 100%; display: block; }
+  .badge { position: absolute; background: var(--lime); color: var(--onlime); font-weight: 700; font-size: 15.3px; letter-spacing: 1.4px; border-radius: 5px; padding: 6px 12px; }
+  .big { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  /* ---------- engine: steps, spotlight, highlights ---------- */
+  [data-step] { opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .45s ease; }
+  [data-step].shown { opacity: 1; transform: none; }
+  [data-step].shown.dim { opacity: .32; }
+  [data-step].flip { transform: perspective(900px) rotateY(80deg); transform-origin: left center; }
+  [data-step].flip.shown { transform: perspective(900px) rotateY(0); transition: opacity .35s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+  [data-step].pop { transform: scale(.2); }
+  [data-step].pop.shown { transform: scale(1); transition: transform .45s cubic-bezier(.3,1.6,.5,1), opacity .3s; }
+  [data-step].slideR { transform: translateX(60px); }
+  [data-step].slideR.shown { transform: none; }
+  .hl { position: absolute; border: 2.5px solid var(--coral); border-radius: 8px; opacity: 0; transition: opacity .35s; pointer-events: none; z-index: 6; }
+  .hl.on { opacity: 1; animation: pulse 1.5s ease 2; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,92,92,.6); } 100% { box-shadow: 0 0 0 16px rgba(255,92,92,0); } }
+  .typed::after { content: "▍"; color: var(--lime); animation: blink 1s steps(1) infinite; }
+  .typed.done::after { content: ""; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .tick { opacity: 0; transform: scale(.4); transition: all .35s cubic-bezier(.3,1.6,.5,1); }
+  .tick.shown { opacity: 1; transform: none; }
+  .glow.shown { animation: glow 1.4s ease 1; }
+  @keyframes glow { 0% { box-shadow: 0 0 0 0 rgba(200,245,96,.8); } 100% { box-shadow: 0 0 0 22px rgba(200,245,96,0); } }
+  .marker { position: absolute; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; background: var(--coral); border: 2px solid var(--bg); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 19px; z-index: 3; cursor: help; }
+  .marker .tip { position: absolute; bottom: 48px; left: 50%; transform: translateX(-50%); width: 240px; background: var(--surface2); border: 1px solid var(--coral); border-radius: 8px; padding: 10px 12px; font-size: 15px; color: var(--text); opacity: 0; pointer-events: none; transition: opacity .2s; text-align: left; }
+  .marker:hover .tip { opacity: 1; }
+  .travel { position: absolute; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 14px 4px rgba(200,245,96,.7); opacity: 0; z-index: 4; }
+  .travel.go { animation: travel 1.8s ease-in-out both; }
+  @keyframes travel { 0% { offset-distance: 0%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+  .question { cursor: copy; }
+  .copied { position: absolute; right: 18px; bottom: 14px; font-size: 13px; color: var(--muted); opacity: 0; transition: opacity .2s; }
+  .copied.on { opacity: 1; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- intro: large in the centre, docks on click ---------- */
+  #intro { position: absolute; display: flex; align-items: center; gap: 22px; transform-origin: left top; z-index: 7; left: 950px; top: 52px; transition: transform 1s cubic-bezier(.6,0,.2,1); }
+  #intro svg { width: 50px; height: 50px; }
+  #intro .word { font-size: 30.6px; white-space: nowrap; }
+  #intro.intro { transform: translate(-560px, 240px) scale(2.6); }
+  #intro.intro svg { animation: ignite 1.1s ease both; }
+  #intro.intro .word { animation: fade 1s ease .6s both; }
+  @keyframes ignite { 0% { transform: scale(0) rotate(-45deg); } 60% { transform: scale(1.15); filter: drop-shadow(0 0 18px var(--lime)); } 100% { transform: scale(1); } }
+
+  /* ---------- presenter UI ---------- */
+  #progress { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--lime); width: 0; transition: width .4s ease; z-index: 8; }
+  #notes { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(23,25,30,.97); border-top: 1px solid var(--border); padding: 16px 28px 20px; font-size: 18px; line-height: 1.5; transform: translateY(100%); transition: transform .3s; z-index: 20; max-height: 40vh; overflow: auto; }
+  #notes.on { transform: none; }
+  #notes .head { color: var(--lime); font-size: 13px; font-weight: 700; letter-spacing: 2px; margin-bottom: 6px; display: flex; justify-content: space-between; }
+  #timer { position: fixed; top: 14px; right: 18px; font: 700 18px Arial; color: var(--lime); background: rgba(23,25,30,.9); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; display: none; z-index: 21; }
+  #timer.on { display: block; }
+  #timer.late { color: var(--coral); }
+  #help { position: fixed; left: 16px; bottom: 12px; font-size: 12px; color: #555; z-index: 19; }
+  .qa *, .qa *::after { transition: none !important; animation: none !important; }
+  @media print { #help, #notes, #timer { display: none; } }
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+<div id="progress"></div>
+
+<!-- ===== Example 1: title with logo intro (logo docks only on click) ===== -->
+<section class="slide" data-notes="Introduce yourself, the company and the focus of the talk." data-restore>
+  <div id="intro" class="intro">
+    <svg viewBox="0 0 100 100"><path d="M50 0 C55 38 62 45 100 50 C62 55 55 62 50 100 C45 62 38 55 0 50 C38 45 45 38 50 0Z" fill="#C8F560"/></svg>
+    <div class="word"><b>company</b> <span style="color:var(--lime)">name</span></div>
+  </div>
+  <div data-step="1" style="display:none"></div>
+  <div class="abs label keep" data-step="2" style="left:80px;top:72px;color:var(--lime)">Eyebrow</div>
+  <div class="abs keep" data-step="2" style="left:80px;top:110px;width:1173px;font-size:47px;font-weight:700;line-height:1.2"><div>Deck title, first line</div><div style="color:var(--lime)">Second line in lime</div></div>
+  <div class="abs" data-step="3" style="left:80px;top:430px;width:375px;border-top:2px solid var(--border);padding-top:18px"><div class="label" style="color:var(--lime)">Column 1</div><div style="font-size:27.8px;font-weight:700;margin-top:10px">Heading</div></div>
+  <div class="abs" data-step="4" style="left:478px;top:430px;width:375px;border-top:2px solid var(--border);padding-top:18px"><div class="label" style="color:var(--lime)">Column 2</div><div style="font-size:27.8px;font-weight:700;margin-top:10px">Heading</div></div>
+  <div class="abs pageno">1 / 6</div>
+</section>
+
+<!-- ===== Example 2: problem — typed question, picture, cards with highlights into the picture ===== -->
+<section class="slide" data-notes="Read the question, show the picture, then one problem per click." data-restore>
+  <div class="abs section">01<span class="dot">·</span>SECTION</div>
+  <div class="abs title">Takeaway title as a full sentence</div>
+  <div class="abs" data-step="1" style="left:80px;top:250px;width:900px;font-size:30.6px;font-weight:700"><span class="typed" data-type="“The user's question is typed in here?”"></span></div>
+  <div class="card center slideR keep" data-step="2" style="left:1047px;top:250px;width:206px;height:370px;color:var(--muted)">picture / screenshot</div>
+  <div class="hl" data-only="3" style="left:1041px;top:300px;width:218px;height:80px"></div>
+  <div class="hl" data-only="4" style="left:1041px;top:520px;width:218px;height:80px"></div>
+  <div class="card alert" data-step="3" style="left:80px;top:355px;width:900px;height:72px;display:flex;align-items:center;padding-left:22px;font-size:19.4px"><b style="color:var(--coral);margin-right:12px">Problem one</b> short explanation</div>
+  <div class="card alert" data-step="4" style="left:80px;top:443px;width:900px;height:72px;display:flex;align-items:center;padding-left:22px;font-size:19.4px"><b style="color:var(--coral);margin-right:12px">Problem two</b> short explanation</div>
+  <div class="abs caption" data-step="5" style="top:645px">One caption: what the audience should notice.</div>
+  <div class="abs pageno">2 / 6</div>
+</section>
+
+<!-- ===== Example 3: list of risks — cards flip in one by one ===== -->
+<section class="slide" data-notes="One risk per click." data-restore>
+  <div class="abs section">01<span class="dot">·</span>SECTION</div>
+  <div class="abs title">Four things could go wrong</div>
+  <div class="card alert flip" data-step="1" style="left:80px;top:270px;width:278px;height:220px;padding:25px"><div style="font-size:27.8px;font-weight:700;color:var(--coral)">Risk one</div><div style="font-size:19.4px;margin-top:14px">plain-language explanation</div></div>
+  <div class="card alert flip" data-step="2" style="left:378px;top:270px;width:278px;height:220px;padding:25px"><div style="font-size:27.8px;font-weight:700;color:var(--coral)">Risk two</div><div style="font-size:19.4px;margin-top:14px">plain-language explanation</div></div>
+  <div class="abs caption" data-step="3" style="top:575px">Closing sentence on its own click.</div>
+  <div class="abs pageno">3 / 6</div>
+</section>
+
+<!-- ===== Example 4: flow — build, dot travels, safeguard icon pops in where it acts ===== -->
+<section class="slide" id="flow" data-notes="Build the flow, let the dot travel, then show the safeguard where it acts." data-restore>
+  <div class="abs section">02<span class="dot">·</span>SOLUTION</div>
+  <div class="abs title">How a request moves through the product</div>
+  <svg class="abs" viewBox="0 0 1333 750" width="1333" height="750" style="left:0;top:0;pointer-events:none">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#A9C94F"/></marker></defs>
+    <g data-step="1" stroke="#A9C94F" stroke-width="2" fill="none"><line x1="300" y1="330" x2="448" y2="330" marker-end="url(#ah)"/></g>
+    <g data-step="2" stroke="#A9C94F" stroke-width="2" fill="none"><line x1="670" y1="330" x2="818" y2="330" marker-end="url(#ah)"/></g>
+  </svg>
+  <div class="card center" data-step="1" style="left:80px;top:265px;width:220px;height:130px;font-size:25px;font-weight:700">Step A</div>
+  <div class="card center" data-step="1" style="left:450px;top:265px;width:220px;height:130px;font-size:25px;font-weight:700;transition-delay:.15s">Step B</div>
+  <div class="card center" data-step="2" style="left:820px;top:265px;width:220px;height:130px;font-size:25px;font-weight:700">Step C</div>
+  <div class="travel" id="dot" style="offset-path:path('M300 330 L820 330')"></div>
+  <div data-step="3" style="display:none"></div>
+  <div class="marker pop" data-step="4" style="left:745px;top:292px">!<div class="tip"><b style="color:var(--coral)">Safeguard</b>: what it checks and which risk it answers.</div></div>
+  <div class="hl" data-only="4" style="left:814px;top:259px;width:232px;height:142px"></div>
+  <div class="abs" data-step="4" style="left:80px;top:560px;font-size:15.3px"><b style="color:var(--coral)">Safeguard</b> <span style="color:var(--muted)">legend line, lights up with its icon</span></div>
+  <div class="abs pageno">4 / 6</div>
+</section>
+
+<!-- ===== Example 5: comparison — numbers count up, CHOSEN lands, others dim ===== -->
+<section class="slide" data-notes="One option per click; the winner stays bright.">
+  <div class="abs section">02<span class="dot">·</span>SOLUTION</div>
+  <div class="abs title">Option C found the most</div>
+  <div class="card" data-step="1" style="left:80px;top:255px;width:375px;height:260px;padding:25px"><div style="font-size:27.8px;font-weight:700">Option A</div><div class="big" data-count="76" data-suffix=" %" style="font-size:69px;margin-top:14px">0 %</div></div>
+  <div class="card" data-step="2" style="left:478px;top:255px;width:375px;height:260px;padding:25px"><div style="font-size:27.8px;font-weight:700">Option B</div><div class="big" data-count="90" data-suffix=" %" style="font-size:69px;margin-top:14px">0 %</div></div>
+  <div class="card lime keep" data-step="3" style="left:876px;top:255px;width:375px;height:260px;padding:25px"><div style="font-size:27.8px;font-weight:700">Option C</div><div class="big" data-count="97" data-suffix=" %" style="font-size:69px;margin-top:14px;color:var(--lime)">0 %</div></div>
+  <div class="badge pop keep" data-step="3" style="left:1126px;top:278px;transition-delay:1.1s">CHOSEN</div>
+  <div class="abs caption" data-step="4" style="top:600px">Why the winner was chosen, in one plain sentence.</div>
+  <div class="abs pageno">5 / 6</div>
+</section>
+
+<!-- ===== Example 6: evidence — one number per click, then checks tick off; copyable question ===== -->
+<section class="slide" data-notes="One number per click, then the checks." data-restore>
+  <div class="abs section">03<span class="dot">·</span>EVIDENCE</div>
+  <div class="abs title">The key result in one sentence</div>
+  <div class="card lime keep" data-step="1" style="left:80px;top:250px;width:1173px;height:190px"></div>
+  <div class="abs" data-step="1" style="left:110px;top:265px"><div class="big" data-count="0" style="font-size:69px;color:var(--lime)">0</div><div style="font-size:25px;font-weight:700">first key number</div></div>
+  <div class="abs" data-step="2" style="left:495px;top:265px"><div class="big" data-count="48" style="font-size:69px;color:var(--lime)">0</div><div style="font-size:25px;font-weight:700">second key number</div></div>
+  <div class="abs" data-step="3" style="left:0;top:0;width:1333px;height:750px;pointer-events:none">
+    <div class="abs tick" style="left:80px;top:480px;font-size:20.8px;font-weight:700">✓ First check</div>
+    <div class="abs tick" style="left:380px;top:480px;font-size:20.8px;font-weight:700">✓ Second check</div>
+  </div>
+  <div class="card" data-step="3" style="left:80px;top:560px;width:600px;height:80px;padding:16px 22px;font-size:20.8px;font-style:italic;color:var(--lime)"><span class="question" data-q="Demo question to copy">“Demo question to copy”</span><div class="copied">copied ✓</div></div>
+  <div class="abs pageno">6 / 6</div>
+</section>
+
+</div></div>
+<div id="timer">10:00</div>
+<div id="notes"><div class="head"><span>SPEAKER NOTES</span><span id="notes-pos"></span></div><div id="notes-text"></div></div>
+<div id="help">→ / Space next · ← back · N notes · T timer · F fullscreen</div>
+
+<script>
+/* ===== engine (keep as is; add slide-specific actions in onStep) ===== */
+const TALK_SECONDS = 600; // set to the talk length incl. demo, e.g. 240 for 4 minutes
+const ALL = /[?&]all\b/.test(location.search);
+const QSTEP = new URLSearchParams(location.search).get("step");
+const INSTANT = ALL || QSTEP !== null;
+if (INSTANT) document.body.classList.add("qa");
+const slides = [...document.querySelectorAll(".slide")];
+const stage = document.getElementById("stage");
+let cur = 0, step = 0;
+
+function fit() { stage.style.transform = `scale(${Math.min(innerWidth / 1333, innerHeight / 750)})`; }
+addEventListener("resize", fit); fit();
+const maxStep = (sl) => Math.max(0, ...[...sl.querySelectorAll("[data-step]")].map(e => +e.dataset.step));
+
+function typeText(el) {
+  if (el.dataset.typing === "1") return;
+  el.dataset.typing = "1"; el.classList.add("typed"); el.classList.remove("done");
+  const txt = el.dataset.type; let i = 0;
+  if (INSTANT) { el.textContent = txt; el.classList.add("done"); return; }
+  el.textContent = "";
+  const t = setInterval(() => { el.textContent = txt.slice(0, ++i); if (i >= txt.length) { clearInterval(t); el.classList.add("done"); } }, 28);
+}
+function countUp(el) {
+  if (el.dataset.counted === "1") return;
+  el.dataset.counted = "1";
+  const target = +el.dataset.count, suf = el.dataset.suffix || "", t0 = performance.now(), dur = 1100;
+  if (INSTANT) { el.textContent = target + suf; return; }
+  const tick = (now) => { const p = Math.min(1, (now - t0) / dur); el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+
+/* Slide-specific actions: called after every render. */
+function onStep(sl, step) {
+  const intro = sl.querySelector("#intro");
+  if (intro) { intro.classList.toggle("intro", step === 0); }
+  if (sl.id === "flow") document.getElementById("dot").classList.toggle("go", step === 3 && !INSTANT);
+}
+
+function render() {
+  slides.forEach((s, i) => s.classList.toggle("active", i === cur));
+  const sl = slides[cur], m = maxStep(sl);
+  sl.querySelectorAll("[data-step]").forEach(e => {
+    const on = +e.dataset.step <= step;
+    if (on && !e.classList.contains("shown")) {
+      e.classList.add("shown");
+      if (e.matches("[data-count]")) countUp(e);
+      e.querySelectorAll("[data-count]").forEach(countUp);
+      e.querySelectorAll("[data-type]").forEach(typeText);
+      e.querySelectorAll(".tick").forEach((t, k) => setTimeout(() => t.classList.add("shown"), INSTANT ? 0 : 250 + k * 350));
+    } else if (!on) {
+      e.classList.remove("shown", "dim");
+      e.querySelectorAll("[data-count]").forEach(c => { c.dataset.counted = "0"; c.textContent = "0" + (c.dataset.suffix || ""); });
+      e.querySelectorAll("[data-type]").forEach(c => { c.dataset.typing = "0"; c.textContent = ""; });
+      e.querySelectorAll(".tick").forEach(t => t.classList.remove("shown"));
+    }
+  });
+  const restore = sl.hasAttribute("data-restore") && step === m;
+  sl.querySelectorAll("[data-step]").forEach(e => {
+    const s = +e.dataset.step;
+    e.classList.toggle("dim", !ALL && !restore && s > 0 && s < step && !e.closest(".keep"));
+  });
+  sl.querySelectorAll("[data-only]").forEach(e => e.classList.toggle("on", !ALL && +e.dataset.only === step));
+  onStep(sl, step);
+  document.getElementById("progress").style.width = ((cur + (m ? step / m : 1)) / slides.length * 100) + "%";
+  document.getElementById("notes-text").textContent = sl.dataset.notes || "";
+  document.getElementById("notes-pos").textContent = `${cur + 1} / ${slides.length} · step ${step}/${m}`;
+  history.replaceState(null, "", location.search + "#" + (cur + 1));
+}
+
+function enterSlide(i, atEnd) {
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  const sl = slides[cur];
+  sl.querySelectorAll("[data-step]").forEach(e => e.classList.remove("shown", "dim"));
+  sl.querySelectorAll("[data-count]").forEach(c => { c.dataset.counted = "0"; });
+  sl.querySelectorAll("[data-type]").forEach(c => { c.dataset.typing = "0"; c.textContent = ""; });
+  sl.querySelectorAll(".tick").forEach(t => t.classList.remove("shown"));
+  step = (atEnd || ALL) ? maxStep(sl) : 0;
+  const intro = sl.querySelector("#intro");
+  if (intro && step === 0) [intro, ...intro.querySelectorAll("*")].forEach(x => { x.style.animation = "none"; void x.offsetWidth; x.style.animation = ""; });
+  render();
+}
+function next() { if (step < maxStep(slides[cur])) { step++; render(); } else if (cur < slides.length - 1) enterSlide(cur + 1); }
+function prev() { if (step > 0) { step--; render(); } else if (cur > 0) enterSlide(cur - 1, true); }
+
+addEventListener("keydown", (e) => {
+  if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); next(); }
+  else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); prev(); }
+  else if (e.key === "n" || e.key === "N") document.getElementById("notes").classList.toggle("on");
+  else if (e.key === "t" || e.key === "T") toggleTimer();
+  else if (e.key === "f" || e.key === "F") { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
+  else if (e.key === "Home") enterSlide(0);
+});
+stage.addEventListener("click", (e) => { if (e.target.closest(".question, .marker")) return; next(); });
+document.querySelectorAll(".question").forEach(q => q.addEventListener("click", async (e) => {
+  e.stopPropagation();
+  try { await navigator.clipboard.writeText(q.dataset.q); } catch (_) {}
+  const c = q.parentElement.querySelector(".copied"); if (c) { c.classList.add("on"); setTimeout(() => c.classList.remove("on"), 1200); }
+}));
+
+let tStart = null, tInt = null;
+function toggleTimer() {
+  const el = document.getElementById("timer");
+  if (tInt) { clearInterval(tInt); tInt = null; el.classList.remove("on"); return; }
+  tStart = Date.now(); el.classList.add("on");
+  tInt = setInterval(() => { const left = TALK_SECONDS - Math.floor((Date.now() - tStart) / 1000), a = Math.abs(left); el.textContent = (left < 0 ? "-" : "") + String(Math.floor(a / 60)).padStart(2, "0") + ":" + String(a % 60).padStart(2, "0"); el.classList.toggle("late", left < 60); }, 250);
+}
+
+const start = Math.max(1, parseInt(location.hash.slice(1)) || 1) - 1;
+enterSlide(start);
+if (QSTEP !== null) { step = Math.min(+QSTEP, maxStep(slides[cur])); render(); }
+</script>
+</body>
+</html>

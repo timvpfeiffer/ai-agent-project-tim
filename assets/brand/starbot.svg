@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280">
+  <!-- antenna with northstar -->
+  <line x1="120" y1="58" x2="120" y2="26" stroke="#9A9EA8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M120 0 C122 15 125 18 140 20 C125 22 122 25 120 40 C118 25 115 22 100 20 C115 18 118 15 120 0Z" fill="#C8F560"/>
+  <!-- head: rounded TV screen -->
+  <rect x="40" y="56" width="160" height="118" rx="34" fill="#2C3038" stroke="#C8F560" stroke-width="4"/>
+  <rect x="58" y="74" width="124" height="82" rx="22" fill="#0D0E11"/>
+  <!-- eyes: LED rings, one winking -->
+  <circle cx="94" cy="108" r="14" fill="#C8F560"/>
+  <circle cx="98" cy="104" r="4" fill="#0D0E11"/>
+  <path d="M136 108 q10 -10 22 0" stroke="#C8F560" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <!-- grin -->
+  <path d="M96 134 q24 16 48 0" stroke="#C8F560" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- ear bolts -->
+  <circle cx="36" cy="115" r="9" fill="#6B707B"/><circle cx="204" cy="115" r="9" fill="#6B707B"/>
+  <!-- body -->
+  <rect x="74" y="178" width="92" height="70" rx="16" fill="#2C3038" stroke="#6B707B" stroke-width="3"/>
+  <circle cx="120" cy="206" r="11" fill="#C8F560"/>
+  <path d="M114 206 l4 4 l8 -9" stroke="#0D0E11" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- arms: left down, right waving -->
+  <path d="M74 196 q-26 10 -30 34" stroke="#9A9EA8" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M166 196 q28 -6 34 -34" stroke="#9A9EA8" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <circle cx="200" cy="158" r="10" fill="#9A9EA8"/>
+  <!-- feet -->
+  <rect x="84" y="250" width="26" height="14" rx="6" fill="#6B707B"/><rect x="130" y="250" width="26" height="14" rx="6" fill="#6B707B"/>
+</svg>
