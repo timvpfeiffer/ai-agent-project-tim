@@ -4,6 +4,41 @@ This project brings together connected data, retrieval-augmented generation, too
 
 It is designed as the synthesis project after the AI Agent, API and Docker, and Streamlit repositories. The starter already loads the fictional sources, applies a basic role filter, exposes a FastAPI endpoint, and displays results in Streamlit. Your task is to turn that transparent baseline into an evaluated tool-using agent.
 
+## Run This Project (Northstar Internal Assistant)
+
+A release-coordination assistant for Leo Martins (Engineering) on the Atlas billing migration:
+one LangChain agent on Groq with 5 narrow tools, hybrid retrieval over a local Qdrant index,
+role filtering before every search, validated citations and a human-approved action.
+Product, access and evaluation details: [deliverables/](deliverables/).
+
+**Requirements:** Python 3.13 and [uv](https://docs.astral.sh/uv/). A free Groq API key for agent mode.
+The lexical baseline, the tests and the dashboard run without a key.
+
+```bash
+uv sync                                          # install (creates .venv/)
+uv run python -m company_assistant.database      # create the fictional SQLite database
+cp .env.example .env                             # then set GROQ_API_KEY=... (never commit .env)
+```
+
+- **Intel Mac (x86_64):** PyTorch has no wheels for this platform, so embeddings run through
+  `fastembed` (ONNX Runtime) instead of `sentence-transformers`. `uv sync` selects this
+  automatically; the model is the same (`BAAI/bge-small-en-v1.5`). Use Python 3.13, not 3.14.
+- The embedding model (~130 MB) is downloaded on first use; the semantic index is built
+  in `data/index/` on the first agent question or with "Rebuild index" in the sidebar.
+
+| Task | Command | Where |
+| --- | --- | --- |
+| Streamlit app (chat, compare, approvals, evaluation page) | `uv run streamlit run app.py` | http://localhost:8501 |
+| FastAPI | `uv run uvicorn company_assistant.api:app --reload` | http://localhost:8000/docs |
+| Tests (no API key needed) | `uv run python -m unittest discover -s tests` | |
+| Comparative evaluation (≈ 25 min, paced for the Groq free tier) | `uv run python -m company_assistant.evaluation.runner --fresh` | results in `data/generated/` |
+| Retrieval-only comparison | `uv run python -m company_assistant.evaluation.retrieval_comparison` | `data/generated/` |
+
+Generated data (`data/index/`, `data/generated/`, `data/feedback/`) is local and git-ignored; a
+snapshot of the final evaluation results is committed in [deliverables/evaluation/](deliverables/evaluation/).
+Identities in the app are a demo selector, not authentication. GitHub issue creation is simulated
+(local outbox) and only runs after approval in the "Approvals & audit" tab.
+
 ## Project at a Glance
 
 The goal is to build an internal assistant that lets employees question private

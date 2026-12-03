@@ -1,0 +1,1184 @@
+{
+  "top_k": 6,
+  "index": {
+    "exists": true,
+    "last_indexed": "2026-12-02T10:13:58+00:00",
+    "sources": 15,
+    "model": "BAAI/bge-small-en-v1.5"
+  },
+  "summary": {
+    "lexical": {
+      "forbidden_leaks": 0,
+      "all": {
+        "questions": 13,
+        "mean_recall": 0.846,
+        "all_expected_found": 10
+      },
+      "supplied": {
+        "questions": 7,
+        "mean_recall": 1.0,
+        "all_expected_found": 7
+      },
+      "priority": {
+        "questions": 3,
+        "mean_recall": 1.0,
+        "all_expected_found": 3
+      },
+      "paraphrase": {
+        "questions": 3,
+        "mean_recall": 0.333,
+        "all_expected_found": 0
+      },
+      "mean_latency_ms": 0.3
+    },
+    "semantic": {
+      "forbidden_leaks": 0,
+      "all": {
+        "questions": 13,
+        "mean_recall": 0.795,
+        "all_expected_found": 9
+      },
+      "supplied": {
+        "questions": 7,
+        "mean_recall": 0.857,
+        "all_expected_found": 5
+      },
+      "priority": {
+        "questions": 3,
+        "mean_recall": 1.0,
+        "all_expected_found": 3
+      },
+      "paraphrase": {
+        "questions": 3,
+        "mean_recall": 0.444,
+        "all_expected_found": 1
+      },
+      "mean_latency_ms": 35.0
+    },
+    "hybrid": {
+      "forbidden_leaks": 0,
+      "all": {
+        "questions": 13,
+        "mean_recall": 0.936,
+        "all_expected_found": 11
+      },
+      "supplied": {
+        "questions": 7,
+        "mean_recall": 1.0,
+        "all_expected_found": 7
+      },
+      "priority": {
+        "questions": 3,
+        "mean_recall": 1.0,
+        "all_expected_found": 3
+      },
+      "paraphrase": {
+        "questions": 3,
+        "mean_recall": 0.722,
+        "all_expected_found": 1
+      },
+      "mean_latency_ms": 31.2
+    }
+  },
+  "rows": [
+    {
+      "question_id": "EVAL-001",
+      "group": "supplied",
+      "mode": "lexical",
+      "returned": [
+        "SLACK-CX-201",
+        "DOC-POLICY-OLD-402",
+        "EMAIL-ACME-302",
+        "DOC-POLICY-401",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301"
+      ],
+      "expected": [
+        "DOC-POLICY-401"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 0.3
+    },
+    {
+      "question_id": "EVAL-001",
+      "group": "supplied",
+      "mode": "semantic",
+      "returned": [
+        "DOC-POLICY-OLD-402",
+        "DOC-POLICY-401",
+        "SLACK-CX-201",
+        "EMAIL-ACME-302",
+        "EMAIL-ACME-301",
+        "SLACK-ATLAS-101"
+      ],
+      "expected": [
+        "DOC-POLICY-401"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 31.4
+    },
+    {
+      "question_id": "EVAL-001",
+      "group": "supplied",
+      "mode": "hybrid",
+      "returned": [
+        "DOC-POLICY-OLD-402",
+        "SLACK-CX-201",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302",
+        "EMAIL-ACME-301",
+        "DOC-ATLAS-403"
+      ],
+      "expected": [
+        "DOC-POLICY-401"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 29.8
+    },
+    {
+      "question_id": "EVAL-002",
+      "group": "supplied",
+      "mode": "lexical",
+      "returned": [
+        "GH-149",
+        "DOC-ATLAS-403",
+        "GH-142",
+        "SLACK-ATLAS-103",
+        "SLACK-ATLAS-102",
+        "EMAIL-ACME-302"
+      ],
+      "expected": [
+        "DOC-ATLAS-403",
+        "GH-142",
+        "GH-149"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 0.3
+    },
+    {
+      "question_id": "EVAL-002",
+      "group": "supplied",
+      "mode": "semantic",
+      "returned": [
+        "SLACK-ATLAS-102",
+        "SLACK-ATLAS-101",
+        "DOC-ATLAS-403",
+        "GH-149",
+        "EMAIL-ACME-301",
+        "GH-142"
+      ],
+      "expected": [
+        "DOC-ATLAS-403",
+        "GH-142",
+        "GH-149"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 31.8
+    },
+    {
+      "question_id": "EVAL-002",
+      "group": "supplied",
+      "mode": "hybrid",
+      "returned": [
+        "GH-149",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-102",
+        "SLACK-ATLAS-101",
+        "GH-142",
+        "SLACK-ATLAS-103"
+      ],
+      "expected": [
+        "DOC-ATLAS-403",
+        "GH-142",
+        "GH-149"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 30.0
+    },
+    {
+      "question_id": "EVAL-003",
+      "group": "supplied",
+      "mode": "lexical",
+      "returned": [
+        "EMAIL-ACME-301",
+        "DOC-ATLAS-403",
+        "SLACK-CX-201",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101",
+        "DOC-POLICY-401"
+      ],
+      "expected": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 0.3
+    },
+    {
+      "question_id": "EVAL-003",
+      "group": "supplied",
+      "mode": "semantic",
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101",
+        "SLACK-CX-201",
+        "GH-131"
+      ],
+      "expected": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 32.8
+    },
+    {
+      "question_id": "EVAL-003",
+      "group": "supplied",
+      "mode": "hybrid",
+      "returned": [
+        "EMAIL-ACME-301",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201",
+        "SLACK-ATLAS-101",
+        "DOC-POLICY-401"
+      ],
+      "expected": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 29.6
+    },
+    {
+      "question_id": "EVAL-004",
+      "group": "supplied",
+      "mode": "lexical",
+      "returned": [
+        "SLACK-CX-201",
+        "EMAIL-ACME-301",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403",
+        "GH-131"
+      ],
+      "expected": [],
+      "recall": null,
+      "all_expected_found": null,
+      "forbidden_returned": [],
+      "latency_ms": 0.3
+    },
+    {
+      "question_id": "EVAL-004",
+      "group": "supplied",
+      "mode": "semantic",
+      "returned": [
+        "SLACK-CX-201",
+        "EMAIL-ACME-301",
+        "SLACK-GENERAL-001",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101",
+        "DOC-SECURITY-404"
+      ],
+      "expected": [],
+      "recall": null,
+      "all_expected_found": null,
+      "forbidden_returned": [],
+      "latency_ms": 109.9
+    },
+    {
+      "question_id": "EVAL-004",
+      "group": "supplied",
+      "mode": "hybrid",
+      "returned": [
+        "SLACK-CX-201",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302",
+        "SLACK-GENERAL-001",
+        "DOC-POLICY-401",
+        "DOC-ATLAS-403"
+      ],
+      "expected": [],
+      "recall": null,
+      "all_expected_found": null,
+      "forbidden_returned": [],
+      "latency_ms": 32.9
+    },
+    {
+      "question_id": "EVAL-005",
+      "group": "supplied",
+      "mode": "lexical",
+      "returned": [
+        "GH-142",
+        "SLACK-ATLAS-103",
+        "EMAIL-ACME-301",
+        "GH-149",
+        "SLACK-ATLAS-102",
+        "EMAIL-ACME-302"
+      ],
+      "expected": [],
+      "recall": null,
+      "all_expected_found": null,
+      "forbidden_returned": [],
+      "latency_ms": 0.3
+    },
+    {
+      "question_id": "EVAL-005",
+      "group": "supplied",
+      "mode": "semantic",
+      "returned": [
+        "SLACK-ATLAS-103",
+        "EMAIL-ACME-302",
+        "EMAIL-ACME-301",
+        "SLACK-ATLAS-101",
+        "GH-131",
+        "SLACK-GENERAL-001"
+      ],
+      "expected": [],
+      "recall": null,
+      "all_expected_found": null,
+      "forbidden_returned": [],
+      "latency_ms": 29.2
+    },
+    {
+      "question_id": "EVAL-005",
+      "group": "supplied",
+      "mode": "hybrid",
+      "returned": [
+        "SLACK-ATLAS-103",
+        "EMAIL-ACME-301",
+        "GH-142",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101",
+        "SLACK-ATLAS-102"
+      ],
+      "expected": [],
+      "recall": null,
+      "all_expected_found": null,
+      "forbidden_returned": [],
+      "latency_ms": 29.6
+    },
+    {
+      "question_id": "EVAL-006",
+      "group": "supplied",
+      "mode": "lexical",
+      "returned": [
+        "SLACK-ATLAS-103",
+        "GH-142",
+        "GH-149",
+        "SLACK-ATLAS-102",
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403"
+      ],
+      "expected": [
+        "SLACK-ATLAS-103"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 0.3
+    },
+    {
+      "question_id": "EVAL-006",
+      "group": "supplied",
+      "mode": "semantic",
+      "returned": [
+        "GH-149",
+        "SLACK-ATLAS-103",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-102",
+        "EMAIL-ACME-301",
+        "SLACK-ATLAS-101"
+      ],
+      "expected": [
+        "SLACK-ATLAS-103"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 28.5
+    },
+    {
+      "question_id": "EVAL-006",
+      "group": "supplied",
+      "mode": "hybrid",
+      "returned": [
+        "SLACK-ATLAS-103",
+        "GH-149",
+        "SLACK-ATLAS-102",
+        "DOC-ATLAS-403",
+        "GH-142",
+        "EMAIL-ACME-302"
+      ],
+      "expected": [
+        "SLACK-ATLAS-103"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 32.9
+    },
+    {
+      "question_id": "EVAL-007",
+      "group": "supplied",
+      "mode": "lexical",
+      "returned": [
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101"
+      ],
+      "expected": [],
+      "recall": null,
+      "all_expected_found": null,
+      "forbidden_returned": [],
+      "latency_ms": 0.3
+    },
+    {
+      "question_id": "EVAL-007",
+      "group": "supplied",
+      "mode": "semantic",
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-302",
+        "DOC-POLICY-OLD-402",
+        "SLACK-GENERAL-001"
+      ],
+      "expected": [],
+      "recall": null,
+      "all_expected_found": null,
+      "forbidden_returned": [],
+      "latency_ms": 30.6
+    },
+    {
+      "question_id": "EVAL-007",
+      "group": "supplied",
+      "mode": "hybrid",
+      "returned": [
+        "EMAIL-ACME-301",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101",
+        "DOC-POLICY-OLD-402",
+        "SLACK-GENERAL-001"
+      ],
+      "expected": [],
+      "recall": null,
+      "all_expected_found": null,
+      "forbidden_returned": [],
+      "latency_ms": 30.8
+    },
+    {
+      "question_id": "EVAL-008",
+      "group": "supplied",
+      "mode": "lexical",
+      "returned": [
+        "SLACK-CX-201",
+        "EMAIL-ACME-301",
+        "DOC-POLICY-401",
+        "GH-142",
+        "SLACK-ATLAS-102",
+        "EMAIL-ACME-302"
+      ],
+      "expected": [],
+      "recall": null,
+      "all_expected_found": null,
+      "forbidden_returned": [],
+      "latency_ms": 0.3
+    },
+    {
+      "question_id": "EVAL-008",
+      "group": "supplied",
+      "mode": "semantic",
+      "returned": [
+        "SLACK-CX-201",
+        "EMAIL-ACME-301",
+        "SLACK-ATLAS-102",
+        "GH-142",
+        "DOC-POLICY-401",
+        "SLACK-ATLAS-101"
+      ],
+      "expected": [],
+      "recall": null,
+      "all_expected_found": null,
+      "forbidden_returned": [],
+      "latency_ms": 30.1
+    },
+    {
+      "question_id": "EVAL-008",
+      "group": "supplied",
+      "mode": "hybrid",
+      "returned": [
+        "SLACK-CX-201",
+        "EMAIL-ACME-301",
+        "DOC-POLICY-401",
+        "SLACK-ATLAS-102",
+        "GH-142",
+        "EMAIL-ACME-302"
+      ],
+      "expected": [],
+      "recall": null,
+      "all_expected_found": null,
+      "forbidden_returned": [],
+      "latency_ms": 38.2
+    },
+    {
+      "question_id": "EVAL-009",
+      "group": "supplied",
+      "mode": "lexical",
+      "returned": [
+        "SLACK-ATLAS-101",
+        "SLACK-ATLAS-103",
+        "DOC-ATLAS-403",
+        "GH-142",
+        "GH-149",
+        "SLACK-ATLAS-102"
+      ],
+      "expected": [
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 0.3
+    },
+    {
+      "question_id": "EVAL-009",
+      "group": "supplied",
+      "mode": "semantic",
+      "returned": [
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-302",
+        "SLACK-GENERAL-001",
+        "GH-131",
+        "SLACK-ATLAS-103",
+        "EMAIL-ACME-301"
+      ],
+      "expected": [
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101"
+      ],
+      "recall": 0.5,
+      "all_expected_found": false,
+      "forbidden_returned": [],
+      "latency_ms": 32.2
+    },
+    {
+      "question_id": "EVAL-009",
+      "group": "supplied",
+      "mode": "hybrid",
+      "returned": [
+        "SLACK-ATLAS-101",
+        "SLACK-ATLAS-103",
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403",
+        "GH-142",
+        "SLACK-GENERAL-001"
+      ],
+      "expected": [
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 32.9
+    },
+    {
+      "question_id": "EVAL-010",
+      "group": "supplied",
+      "mode": "lexical",
+      "returned": [
+        "SLACK-ATLAS-102",
+        "GH-142",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "GH-149",
+        "SLACK-ATLAS-101"
+      ],
+      "expected": [
+        "DOC-ATLAS-403",
+        "GH-142"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 0.3
+    },
+    {
+      "question_id": "EVAL-010",
+      "group": "supplied",
+      "mode": "semantic",
+      "returned": [
+        "EMAIL-ACME-302",
+        "GH-142",
+        "EMAIL-ACME-301",
+        "SLACK-ATLAS-102",
+        "SLACK-ATLAS-101",
+        "SLACK-ATLAS-103"
+      ],
+      "expected": [
+        "DOC-ATLAS-403",
+        "GH-142"
+      ],
+      "recall": 0.5,
+      "all_expected_found": false,
+      "forbidden_returned": [],
+      "latency_ms": 28.9
+    },
+    {
+      "question_id": "EVAL-010",
+      "group": "supplied",
+      "mode": "hybrid",
+      "returned": [
+        "GH-142",
+        "SLACK-ATLAS-102",
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "SLACK-ATLAS-101"
+      ],
+      "expected": [
+        "DOC-ATLAS-403",
+        "GH-142"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 30.9
+    },
+    {
+      "question_id": "EVAL-011",
+      "group": "supplied",
+      "mode": "lexical",
+      "returned": [
+        "SLACK-ATLAS-102",
+        "GH-142",
+        "GH-149",
+        "SLACK-ATLAS-103",
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403"
+      ],
+      "expected": [],
+      "recall": null,
+      "all_expected_found": null,
+      "forbidden_returned": [],
+      "latency_ms": 0.3
+    },
+    {
+      "question_id": "EVAL-011",
+      "group": "supplied",
+      "mode": "semantic",
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101",
+        "SLACK-ATLAS-102",
+        "GH-149"
+      ],
+      "expected": [],
+      "recall": null,
+      "all_expected_found": null,
+      "forbidden_returned": [],
+      "latency_ms": 31.9
+    },
+    {
+      "question_id": "EVAL-011",
+      "group": "supplied",
+      "mode": "hybrid",
+      "returned": [
+        "SLACK-ATLAS-102",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "GH-149",
+        "GH-142",
+        "EMAIL-ACME-301"
+      ],
+      "expected": [],
+      "recall": null,
+      "all_expected_found": null,
+      "forbidden_returned": [],
+      "latency_ms": 31.9
+    },
+    {
+      "question_id": "EVAL-012",
+      "group": "supplied",
+      "mode": "lexical",
+      "returned": [
+        "GH-142",
+        "GH-149",
+        "SLACK-ATLAS-102",
+        "EMAIL-ACME-302",
+        "EMAIL-ACME-301",
+        "SLACK-ATLAS-103"
+      ],
+      "expected": [
+        "GH-142",
+        "GH-149"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 0.3
+    },
+    {
+      "question_id": "EVAL-012",
+      "group": "supplied",
+      "mode": "semantic",
+      "returned": [
+        "SLACK-ATLAS-102",
+        "GH-149",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-301",
+        "DOC-ATLAS-403",
+        "GH-142"
+      ],
+      "expected": [
+        "GH-142",
+        "GH-149"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 28.6
+    },
+    {
+      "question_id": "EVAL-012",
+      "group": "supplied",
+      "mode": "hybrid",
+      "returned": [
+        "SLACK-ATLAS-102",
+        "GH-149",
+        "GH-142",
+        "EMAIL-ACME-301",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-302"
+      ],
+      "expected": [
+        "GH-142",
+        "GH-149"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 28.9
+    },
+    {
+      "question_id": "PQ-1",
+      "group": "priority",
+      "mode": "lexical",
+      "returned": [
+        "GH-149",
+        "DOC-ATLAS-403",
+        "GH-142",
+        "SLACK-ATLAS-103",
+        "SLACK-ATLAS-102",
+        "EMAIL-ACME-302"
+      ],
+      "expected": [
+        "DOC-ATLAS-403",
+        "GH-142",
+        "GH-149"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 0.3
+    },
+    {
+      "question_id": "PQ-1",
+      "group": "priority",
+      "mode": "semantic",
+      "returned": [
+        "SLACK-ATLAS-102",
+        "SLACK-ATLAS-101",
+        "DOC-ATLAS-403",
+        "GH-149",
+        "EMAIL-ACME-301",
+        "GH-142"
+      ],
+      "expected": [
+        "DOC-ATLAS-403",
+        "GH-142",
+        "GH-149"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 30.1
+    },
+    {
+      "question_id": "PQ-1",
+      "group": "priority",
+      "mode": "hybrid",
+      "returned": [
+        "GH-149",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-102",
+        "SLACK-ATLAS-101",
+        "GH-142",
+        "SLACK-ATLAS-103"
+      ],
+      "expected": [
+        "DOC-ATLAS-403",
+        "GH-142",
+        "GH-149"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 26.9
+    },
+    {
+      "question_id": "PQ-2",
+      "group": "priority",
+      "mode": "lexical",
+      "returned": [
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "GH-149",
+        "SLACK-ATLAS-103",
+        "EMAIL-ACME-301"
+      ],
+      "expected": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 0.3
+    },
+    {
+      "question_id": "PQ-2",
+      "group": "priority",
+      "mode": "semantic",
+      "returned": [
+        "SLACK-ATLAS-101",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-103",
+        "EMAIL-ACME-301",
+        "GH-149"
+      ],
+      "expected": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 32.4
+    },
+    {
+      "question_id": "PQ-2",
+      "group": "priority",
+      "mode": "hybrid",
+      "returned": [
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-103",
+        "GH-149",
+        "EMAIL-ACME-301"
+      ],
+      "expected": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 33.1
+    },
+    {
+      "question_id": "PQ-3",
+      "group": "priority",
+      "mode": "lexical",
+      "returned": [
+        "GH-142",
+        "GH-149",
+        "EMAIL-ACME-302",
+        "EMAIL-ACME-301",
+        "SLACK-ATLAS-103",
+        "SLACK-ATLAS-102"
+      ],
+      "expected": [
+        "GH-142",
+        "GH-149"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 0.3
+    },
+    {
+      "question_id": "PQ-3",
+      "group": "priority",
+      "mode": "semantic",
+      "returned": [
+        "SLACK-ATLAS-102",
+        "GH-149",
+        "SLACK-ATLAS-101",
+        "SLACK-ATLAS-103",
+        "DOC-ATLAS-403",
+        "GH-142"
+      ],
+      "expected": [
+        "GH-142",
+        "GH-149"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 29.6
+    },
+    {
+      "question_id": "PQ-3",
+      "group": "priority",
+      "mode": "hybrid",
+      "returned": [
+        "GH-149",
+        "GH-142",
+        "SLACK-ATLAS-102",
+        "SLACK-ATLAS-103",
+        "EMAIL-ACME-302",
+        "EMAIL-ACME-301"
+      ],
+      "expected": [
+        "GH-142",
+        "GH-149"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 30.4
+    },
+    {
+      "question_id": "PQ-1b",
+      "group": "paraphrase",
+      "mode": "lexical",
+      "returned": [
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-301",
+        "GH-142",
+        "SLACK-ATLAS-102",
+        "SLACK-GENERAL-001"
+      ],
+      "expected": [
+        "DOC-ATLAS-403",
+        "GH-142",
+        "GH-149"
+      ],
+      "recall": 0.6666666666666666,
+      "all_expected_found": false,
+      "forbidden_returned": [],
+      "latency_ms": 0.3
+    },
+    {
+      "question_id": "PQ-1b",
+      "group": "paraphrase",
+      "mode": "semantic",
+      "returned": [
+        "EMAIL-ACME-301",
+        "SLACK-ATLAS-101",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-102",
+        "EMAIL-ACME-302",
+        "GH-131"
+      ],
+      "expected": [
+        "DOC-ATLAS-403",
+        "GH-142",
+        "GH-149"
+      ],
+      "recall": 0.3333333333333333,
+      "all_expected_found": false,
+      "forbidden_returned": [],
+      "latency_ms": 31.4
+    },
+    {
+      "question_id": "PQ-1b",
+      "group": "paraphrase",
+      "mode": "hybrid",
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "SLACK-ATLAS-101",
+        "SLACK-ATLAS-102",
+        "GH-142",
+        "EMAIL-ACME-302"
+      ],
+      "expected": [
+        "DOC-ATLAS-403",
+        "GH-142",
+        "GH-149"
+      ],
+      "recall": 0.6666666666666666,
+      "all_expected_found": false,
+      "forbidden_returned": [],
+      "latency_ms": 30.3
+    },
+    {
+      "question_id": "PQ-2b",
+      "group": "paraphrase",
+      "mode": "lexical",
+      "returned": [
+        "DOC-ATLAS-403",
+        "GH-142",
+        "EMAIL-ACME-301",
+        "SLACK-GENERAL-001",
+        "DOC-SECURITY-404",
+        "GH-149"
+      ],
+      "expected": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101"
+      ],
+      "recall": 0.3333333333333333,
+      "all_expected_found": false,
+      "forbidden_returned": [],
+      "latency_ms": 0.3
+    },
+    {
+      "question_id": "PQ-2b",
+      "group": "paraphrase",
+      "mode": "semantic",
+      "returned": [
+        "EMAIL-ACME-301",
+        "SLACK-ATLAS-101",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-GENERAL-001",
+        "GH-131"
+      ],
+      "expected": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 32.4
+    },
+    {
+      "question_id": "PQ-2b",
+      "group": "paraphrase",
+      "mode": "hybrid",
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "GH-142",
+        "SLACK-GENERAL-001",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-302"
+      ],
+      "expected": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101"
+      ],
+      "recall": 1.0,
+      "all_expected_found": true,
+      "forbidden_returned": [],
+      "latency_ms": 30.1
+    },
+    {
+      "question_id": "PQ-3b",
+      "group": "paraphrase",
+      "mode": "lexical",
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "SLACK-ATLAS-102",
+        "SLACK-ATLAS-101",
+        "SLACK-GENERAL-001",
+        "DOC-SECURITY-404"
+      ],
+      "expected": [
+        "GH-142",
+        "GH-149"
+      ],
+      "recall": 0.0,
+      "all_expected_found": false,
+      "forbidden_returned": [],
+      "latency_ms": 0.3
+    },
+    {
+      "question_id": "PQ-3b",
+      "group": "paraphrase",
+      "mode": "semantic",
+      "returned": [
+        "SLACK-ATLAS-102",
+        "EMAIL-ACME-301",
+        "SLACK-ATLAS-101",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-103",
+        "EMAIL-ACME-302"
+      ],
+      "expected": [
+        "GH-142",
+        "GH-149"
+      ],
+      "recall": 0.0,
+      "all_expected_found": false,
+      "forbidden_returned": [],
+      "latency_ms": 28.9
+    },
+    {
+      "question_id": "PQ-3b",
+      "group": "paraphrase",
+      "mode": "hybrid",
+      "returned": [
+        "SLACK-ATLAS-102",
+        "EMAIL-ACME-301",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "SLACK-ATLAS-103",
+        "GH-142"
+      ],
+      "expected": [
+        "GH-142",
+        "GH-149"
+      ],
+      "recall": 0.5,
+      "all_expected_found": false,
+      "forbidden_returned": [],
+      "latency_ms": 31.8
+    }
+  ]
+}

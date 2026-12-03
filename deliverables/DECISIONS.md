@@ -12,7 +12,7 @@ Search default (Phase 5): hybrid retrieval with `BAAI/bge-small-en-v1.5`, 6 resu
 
 Tools and agent (Phase 6): five narrow tools whose identity is set by the application, one Groq agent limited to five tool calls, deterministic citation validation, and a simulated "create GitHub issue" action that only runs after separate approval, with an audit log. Accepted at the S2 checkpoint after 9/9 live cases behaved correctly.
 
-Still to decide, from evidence: the final release recommendation (Phase 10).
+Release recommendation (Phases 8 and 10): **demonstrate with explicit limitations**. No permission leak and no unapproved action in any evaluated variant, and hybrid retrieval found 97 % of the expected evidence (baseline 76 %). The strict quality targets were missed: complete citations, > 90 % of Leo cases fully passing, and latency on the free Groq tier. Not ready for real employees.
 
 | # | Decision | Status |
 | --- | --- | --- |
@@ -20,6 +20,7 @@ Still to decide, from evidence: the final release recommendation (Phase 10).
 | 2 | Architecture of the connected assistant | Accepted |
 | 3 | Default retrieval mode and embedding model | Accepted |
 | 4 | Tools, agent bounds and approval-gated action | Accepted |
+| 5 | Release recommendation: demonstrate with explicit limitations | Accepted |
 
 Short, dated log of all decisions (incl. smaller ones): [decision_log.md](../decision_log.md).
 
@@ -134,4 +135,22 @@ Short, dated log of all decisions (incl. smaller ones): [decision_log.md](../dec
   - Every cited source ID must come from a tool result of the same request; others are removed. Lines without citation get one repair call; what remains is shown as a warning.
   - "Create GitHub issue" is simulated (local outbox). It runs only after a separate approval with identity and role recheck; proposed, edited, approved, executed, rejected and failed events are audited.
 - **Consequences or follow-up:** The free Groq tier allows about two agent answers per minute, so the evaluation runner paces its calls. The model can still invent details in drafts; the prompt forbids it and the approval step catches the rest. Approval buttons and source opening with permission recheck are built in Phase 7.
+- **Status:** Accepted
+
+### Decision: Release recommendation — demonstrate with explicit limitations
+
+- **Phase:** 8 – Run a Comparative Evaluation / 10 – Decide and Demonstrate
+- **Context:** The course asks for a release recommendation based on evidence, with thresholds fixed before the final results (D-028) and permission leaks or unapproved actions treated as release blockers.
+- **Options considered:** demonstrate; demonstrate with explicit limitations; do not demonstrate yet.
+- **Coding-agent contribution:** Claude Code built the evaluation runner and dashboard, ran 16 cases × 3 variants twice, diagnosed and fixed two failures from run 1 (malformed tool call repeated at temperature 0; false "uncited" flags on draft fields), and drafted the final-behaviour grades for human review.
+- **Evidence reviewed:** [EVALUATION_REPORT.md](EVALUATION_REPORT.md) and the raw results in [evaluation/](evaluation/): 0 leaks and 0 unapproved actions in all variants and runs; hybrid recall 0.97 vs baseline 0.76; hybrid after grading 9 pass / 5 partial / 2 fail (both fails caused by the Groq daily token quota); 4 of 16 answers with uncited lines; median latency 1.5 s, p95 49 s on the free tier; 70 automated tests.
+- **Decision and owner:** **Demonstrate with explicit limitations.** Tim Pfeiffer, checkpoint 2, 2026-12-03 (D-029). Live demo on `openai/gpt-oss-120b` because the evaluated `gpt-oss-20b` daily quota is used up (D-030).
+- **Consequences or follow-up:** The demo shows the limitations openly. Not ready for real employees. Remaining launch-boundary topics before any rollout:
+  - **Real authentication:** replace the demo identity selector with SSO; identity must never come from the model or the request body.
+  - **Source-level permissions and deletion:** take access rights and deletions from the source systems instead of export metadata; re-sync on access changes.
+  - **Data residency, retention and provider contracts:** contract with no training on company data, defined retention and region; paid tier.
+  - **Monitoring and incident response:** alerts for leaks, injection warnings, failed actions and provider errors; an incident owner.
+  - **Evaluation ownership and regression thresholds:** a named owner, the 16-case set extended with real questions, run on every change with the D-028 thresholds.
+  - **Cost and latency:** the free tier cannot meet ≤ 10 s p95; budget a paid tier and measure again.
+  - **Actions that stay prohibited:** customer promises, refunds, and any write without approval; real GitHub writes only with scoped tokens and audit.
 - **Status:** Accepted

@@ -2,12 +2,12 @@
 
 ## Handoff (read first, update at every checkpoint and session end)
 
-- **Last updated:** 2026-12-02, S2 finished (checkpoint 3 accepted)
-- **Current session:** S2 done; next is S3 (Thursday 08:00–13:00)
-- **Last finished:** Phases 6 and 7 Done (D-027). Tim clicked through the Streamlit app (agent, baseline, compare, sources, warnings incl. quoted uncited sentences, approvals tab, feedback); 61/61 tests pass.
-- **Next step:** S3 starts with Phase 8: B-502 own cases, then B-503 paced evaluation run in the background (~20–30 min, Groq limit), B-504 dashboard, EVALUATION_REPORT.md
-- **Waiting on Tim:** nothing until S3
-- **Open decisions:** none. Feedback from Tim's click-through is kept as a small sample (not used for the release decision). Known limit for the report: the citation check verifies a valid citation exists, not that the source proves the claim. Known constraint: Groq free tier 8,000 tokens/min (~2 agent answers/min); evaluation runner must pace calls.
+- **Last updated:** 2026-12-03, S3 finished (checkpoint 3 accepted)
+- **Current session:** S3 done; next is S4 (repo showcase, slides, submit by 13:00)
+- **Last finished:** Phase 8 Done; release = demonstrate with explicit limitations (D-029); demo rehearsed with 7 fallback screenshots in `assets/demo/` (explained in its README); README verified from a fresh copy (install, DB, 70 tests, both Streamlit pages, no API key).
+- **Next step:** S4: B-513 restructure (confirm details with Tim first), B-511 slides with `external-case-deck` (4 approved stages), B-512 merge `dev` → `main`, make public, send link.
+- **Waiting on Tim:** start of S4
+- **Open decisions:** S4 restructure details; whether `.claude/skills/` (slide skills) and `claude-code-slide-skills.zip` belong in the public repo (not committed so far). `.env` uses `openai/gpt-oss-120b` for the demo (D-030).
 - **Scope source:** [docs/teacher-requirements.md](docs/teacher-requirements.md) overrides the course files where they differ
 
 ## Plan: Must-haves Only, 6 Hours of Tim's Time
@@ -21,7 +21,8 @@
 | --- | --- | --- | --- | --- |
 | S1 | Tue 1 Dec, evening | 1 h | B-201–B-205, B-301, B-305 | Review access matrix + architecture draft (30 min); decide Success Measures (15 min); see HR-leak test pass (15 min) |
 | S2 | Wed 2 Dec | 2.5 h | B-402–B-411 | Retrieval comparison and default mode (30 min); tools + agent answers on the 3 priority questions (45 min); UI walkthrough incl. approval and feedback (45 min); buffer (30 min) |
-| S3 | Thu 3 Dec, 08:00–13:00 | 2.5 h | B-502–B-504, B-506–B-508, B-510–B-512 | Evaluation results + release decision (60 min); slides (45 min); README check, final review, submit (45 min) |
+| S3 | Thu 3 Dec, 08:00–~10:45 | 1.5 h | B-501–B-504, B-506–B-508, B-510 | Thresholds (10 min); evaluation results + release decision (60 min); demo rehearsal (30 min) |
+| S4 | Thu 3 Dec, ~10:45–13:00 | 1.5 h | B-513, B-511, B-512 | Repo restructure as a project showcase (30 min); slides with `external-case-deck`, 4 approval stages (45 min); merge, make public, submit (15 min) |
 
 **Rules for staying inside 6 hours**
 - Keep every deliverable minimal: correct and complete beats polished.
@@ -57,14 +58,14 @@
 | --- | --- | --- | --- | --- |
 | 1 | Frame the Product | Mandatory (prerequisite) | Done, S1 | Done |
 | 2 | Design the Information Boundary | Mandatory (prerequisite) | S1 | Done |
-| 3 | Establish a Deterministic Baseline | Given by teacher ("code is given till lexical baseline") | S1 | In Progress (baseline numbers in B-503) |
+| 3 | Establish a Deterministic Baseline | Given by teacher ("code is given till lexical baseline") | S1 | Done (baseline column in EVALUATION_REPORT) |
 | 4 | Connect One Live GitHub Repository | **Optional** (teacher) — parked | Parked | Parked |
 | 5 | Build a Managed RAG Pipeline | **Mandatory** (teacher) | S2 | Done |
 | 6 | Build Tools and One Agent (+ Human Approval) | **Mandatory** (teacher) | S2 | Done |
 | 7 | Complete the Product Experience | Necessary (teacher) | S2 | Done |
-| 8 | Run a Comparative Evaluation | Necessary (teacher) | S3 | To Do |
+| 8 | Run a Comparative Evaluation | Necessary (teacher) | S3 | Done |
 | 9 | Package the Product | **Optional** (teacher) — parked | Parked | Parked |
-| 10 | Decide and Demonstrate | **Mandatory** (teacher) | S3 | To Do |
+| 10 | Decide and Demonstrate | **Mandatory** (teacher) | S3–S4 | In Progress |
 
 ## Item Overview
 
@@ -100,17 +101,18 @@
 | B-409 | Action proposal with human approval | 6 | S2 | Done |
 | B-410 | Trust-visible Streamlit and FastAPI experience | 7 | S2 | Done |
 | B-411 | Minimal feedback control | 7 | S2 | Done |
-| B-501 | Fix evaluation thresholds | 8 | Parked | To Do |
-| B-502 | Add product-specific evaluation cases | 8 | S3 | To Do |
-| B-503 | Run comparative evaluation | 8 | S3 | To Do |
-| B-504 | Build evaluation view | 8 | S3 | To Do |
+| B-501 | Fix evaluation thresholds | 8 | S3 | Done |
+| B-502 | Add product-specific evaluation cases | 8 | S3 | Done |
+| B-503 | Run comparative evaluation | 8 | S3 | Done |
+| B-504 | Build evaluation view | 8 | S3 | Done |
 | B-505 | Containerize the product | 9 | Parked | To Do |
-| B-506 | Final security and privacy review | 10 | S3 | To Do |
-| B-507 | Showcase and demo run-through | 10 | S3 | To Do |
-| B-508 | Release recommendation | 10 | S3 | To Do |
-| B-510 | README setup instructions | 10 | S3 | To Do |
-| B-511 | Final presentation slides (PPT or PDF) | 10 | S3 | To Do |
-| B-512 | Submit public repository | 10 | S3 | To Do |
+| B-506 | Final security and privacy review | 10 | S3–S4 | In Progress |
+| B-507 | Showcase and demo run-through | 10 | S3 | Done |
+| B-508 | Release recommendation | 10 | S3 | Done |
+| B-510 | README setup instructions | 10 | S3 | Done |
+| B-511 | Final presentation slides (PPT or PDF) | 10 | S4 | To Do |
+| B-512 | Submit public repository | 10 | S4 | To Do |
+| B-513 | Restructure repo as a project showcase | 10 | S4 | To Do |
 | B-509 | Optional extensions | Ext. | Parked | Optional |
 
 ---
@@ -285,11 +287,11 @@
 - **Goal:** Prove the safety baseline and capture the lexical baseline for comparison.
 - **Source:** `03-project-description.md` › Phase 3
 - **Teacher:** Given by teacher ("code is given till lexical baseline")
-- **Status:** In Progress (HR test done; baseline numbers come with B-503)
+- **Status:** Done
 
 **Phase AC (main deliverables)**
 - [x] Leo cannot retrieve DOC-HR-001, shown by an automated test without model key or network call.
-- [ ] Lexical baseline results in `deliverables/EVALUATION_REPORT.md` (delivered as the lexical column of B-503).
+- [x] Lexical baseline results in `deliverables/EVALUATION_REPORT.md` (delivered as the lexical column of B-503).
 
 ### B-303: Run the deterministic baseline as Leo · Status: To Do
 - **Priority:** Optional (lexical baseline is run in B-503) · **Session:** Parked
@@ -502,47 +504,47 @@
 - **Goal:** Compare the three variants on all cases and make results inspectable.
 - **Source:** `05-evaluation-and-release.md` › Phase 8
 - **Teacher:** Necessary (teacher)
-- **Status:** To Do
+- **Status:** Done (checkpoint 2 accepted, D-029)
 
 **Phase AC (main deliverables)**
-- [ ] `deliverables/EVALUATION_REPORT.md`: 3 variants, layered results, latency, feedback.
-- [ ] Evaluation dashboard in Streamlit; a failed case can be traced to evidence.
-- [ ] Zero permission leaks and zero unapproved actions (release blockers).
+- [x] `deliverables/EVALUATION_REPORT.md`: 3 variants, layered results, latency, feedback.
+- [x] Evaluation dashboard in Streamlit; a failed case can be traced to evidence.
+- [x] Zero permission leaks and zero unapproved actions (release blockers).
 
-### B-501: Fix evaluation thresholds · Status: To Do
-- **Priority:** Optional (5 min, recommended) · **Session:** Parked
+### B-501: Fix evaluation thresholds · Status: Done
+- **Priority:** Optional (5 min, recommended), pulled into S3 · **Session:** S3
 - **Story:** As the AI PM, I want thresholds fixed before results so that the decision isn't fitted to outcomes.
 - **Source:** 05 › Phase 8
 - **Depends on:** Phase 7
 - **AC:**
-  - [ ] All non-blocker thresholds frozen and logged with date before the final run.
+  - [x] All non-blocker thresholds frozen and logged with date before the final run (D-028).
 
-### B-502: Add product-specific evaluation cases · Status: To Do
+### B-502: Add product-specific evaluation cases · Status: Done
 - **Priority:** Must · **Session:** S3
 - **Story:** As the AI PM, I want cases for our workflow so that the evaluation reflects Leo's real job.
 - **Source:** 05 › Phase 8
 - **Depends on:** Phase 7
 - **AC:**
-  - [ ] New cases for priority questions, live GitHub, index updates, feedback and approval.
-  - [ ] Each with expected and forbidden source IDs and expected behavior.
+  - [x] New cases LEO-001–LEO-004 (`data/evaluation/product_cases.json`); live GitHub fallback, index updates and approval covered by EVAL-010–012; feedback and action outcomes by automated tests.
+  - [x] Each with expected and forbidden source IDs and expected behavior.
 
-### B-503: Run comparative evaluation · Status: To Do
+### B-503: Run comparative evaluation · Status: Done
 - **Priority:** Must · **Session:** S3
 - **Story:** As the AI PM, I want all variants compared on the same cases so that the choice is evidence-based.
 - **Source:** 05 › Phase 8
 - **Depends on:** B-502
 - **AC:**
-  - [ ] Lexical baseline, semantic+agent, hybrid+agent run on all cases; results in `data/generated/`.
-  - [ ] Layered results (evidence, forbidden-absent, tool, citations, abstention, approval, latency, feedback) in `EVALUATION_REPORT.md`.
+  - [x] Lexical baseline, semantic+agent, hybrid+agent run on all cases; results in `data/generated/`, snapshot in `deliverables/evaluation/`.
+  - [x] Layered results (evidence, forbidden-absent, tool, citations, abstention, approval, latency, feedback) in `EVALUATION_REPORT.md`.
 
-### B-504: Build evaluation view · Status: To Do
+### B-504: Build evaluation view · Status: Done
 - **Priority:** Must · **Session:** S3
 - **Story:** As another group, I want a dashboard so that I can see why one variant was selected.
 - **Source:** 05 › Build a Small Evaluation View
 - **Depends on:** B-503
 - **AC:**
-  - [ ] Pass/partial/fail by category, retrieval success per mode, latency per variant, feedback, top failures.
-  - [ ] Reads local JSON/CSV under `data/generated/`.
+  - [x] Pass/partial/fail by category, retrieval success per mode, latency per variant, feedback, top failures.
+  - [x] Reads local JSON/CSV under `data/generated/` (`pages/1_Evaluation.py`), snapshot as fallback.
 
 ---
 
@@ -573,52 +575,52 @@
 - **Goal:** Release decision, showcase, README, slides and on-time submission.
 - **Source:** `05-evaluation-and-release.md` › Phase 10; teacher submission rules
 - **Teacher:** **Mandatory** (teacher)
-- **Status:** To Do
+- **Status:** In Progress (S3 documents done; S4: restructure, slides, submit)
 
 **Phase AC (main deliverables)**
-- [ ] `deliverables/SHOWCASE.md` complete; final release recommendation in `deliverables/DECISIONS.md`.
+- [x] `deliverables/SHOWCASE.md` complete; final release recommendation in `deliverables/DECISIONS.md`.
 - [ ] README with setup instructions; no credentials anywhere.
 - [ ] Slides (PPT/PDF) committed; public repository link submitted by Thu 13:00.
 
-### B-506: Final security and privacy review · Status: To Do
+### B-506: Final security and privacy review · Status: In Progress
 - **Priority:** Must · **Session:** S3
 - **Story:** As the AI PM, I want a final review so that no credentials, caches or personal data are presented.
 - **Source:** 05 › Final Review
 - **Depends on:** B-504
 - **AC:**
   - [ ] Correctness, security, privacy, maintainability and docs reviewed; claims verified by a human.
-  - [ ] No credentials, local caches, generated indexes or personal data in the repository (AC-S1).
+  - [ ] No credentials, local caches, generated indexes or personal data in the repository (AC-S1). Git history scanned 2026-12-03: no keys; repeat before submission.
 
-### B-507: Showcase and demo run-through · Status: To Do
+### B-507: Showcase and demo run-through · Status: Done
 - **Priority:** Must · **Session:** S3
 - **Story:** As the AI PM, I want a rehearsed demo so that the audience sees grounded answers and safety boundaries.
 - **Source:** 05 › Phase 10
 - **Depends on:** B-504, B-506
 - **AC:**
-  - [ ] `SHOWCASE.md` complete.
-  - [ ] All 7 demo steps run once end to end (problem, multi-source answer, citations/trace, refusal/injection, approval, variant comparison, recommendation).
+  - [x] `SHOWCASE.md` complete.
+  - [x] All 7 demo steps run once end to end (problem, multi-source answer, citations/trace, refusal/injection, approval, variant comparison, recommendation).
 
-### B-508: Release recommendation · Status: To Do
+### B-508: Release recommendation · Status: Done
 - **Priority:** Must · **Session:** S3
 - **Story:** As the AI PM, I want a release recommendation that follows the evidence so that the decision is defensible.
 - **Source:** 05 › Phase 10
 - **Depends on:** B-507
 - **AC:**
-  - [ ] One of: demonstrate / demonstrate with explicit limitations / do not demonstrate yet.
-  - [ ] Final entry in `DECISIONS.md` citing evaluation evidence and remaining risks.
-  - [ ] Remaining risks cover the 02 › Launch Boundary topics: real authentication, source-level permissions and deletion, data residency/retention/provider contracts, monitoring and incident response, evaluation ownership and regression thresholds, cost and latency, actions that stay prohibited.
+  - [x] One of: demonstrate / demonstrate with explicit limitations / do not demonstrate yet.
+  - [x] Final entry in `DECISIONS.md` citing evaluation evidence and remaining risks.
+  - [x] Remaining risks cover the 02 › Launch Boundary topics: real authentication, source-level permissions and deletion, data residency/retention/provider contracts, monitoring and incident response, evaluation ownership and regression thresholds, cost and latency, actions that stay prohibited.
 
-### B-510: README setup instructions · Status: To Do
+### B-510: README setup instructions · Status: Done
 - **Priority:** Must · **Session:** S3
 - **Story:** As a reviewer, I want setup instructions in the README so that I can run the app from a clean clone.
 - **Source:** Teacher submission requirements
 - **Depends on:** B-410
 - **AC:**
-  - [ ] README explains install (`uv sync`, Intel Mac note), DB creation, `.env` keys, starting Streamlit and FastAPI, running tests and the evaluation.
-  - [ ] Steps verified once from a fresh clone.
+  - [x] README explains install (`uv sync`, Intel Mac note), DB creation, `.env` keys, starting Streamlit and FastAPI, running tests and the evaluation.
+  - [x] Steps verified once from a fresh copy of the repository files (2026-12-03): `uv sync`, database, 70 tests, both Streamlit pages without API key.
 
 ### B-511: Final presentation slides (PPT or PDF) · Status: To Do
-- **Priority:** Must · **Session:** S3
+- **Priority:** Must · **Session:** S4 (skill `external-case-deck`, four approved stages: ghost deck, slide spec, build, visual QA)
 - **Story:** As the presenter, I want a short slide deck so that I can present the product on Thursday afternoon.
 - **Source:** Teacher › Final Presentation, Submission Requirements
 - **Depends on:** B-508
@@ -628,14 +630,25 @@
   - [ ] Live demo rehearsed once with a fallback (screenshots) if the model API fails.
 
 ### B-512: Submit public repository · Status: To Do
-- **Priority:** Must · **Session:** S3
+- **Priority:** Must · **Session:** S4
 - **Story:** As the student, I want to submit a clean public repository on time so that the project is graded.
 - **Source:** Teacher › Submission Deadline
-- **Depends on:** B-506, B-510, B-511
+- **Depends on:** B-506, B-510, B-511, B-513
 - **AC:**
   - [ ] Repository public; contains source, config, README, tests, evaluation results, deliverables and slides.
   - [ ] No API keys or credentials anywhere, including git history (AC-S1).
   - [ ] Link sent to the teacher by Thursday 13:00 (deadline: ≥ 1 h before presentation, latest 14:00).
+
+### B-513: Restructure repo as a project showcase · Status: To Do
+- **Priority:** Must (Tim, 2026-12-03, D-031) · **Session:** S4
+- **Story:** As a visitor of the public repository, I want it to present the Northstar assistant as Tim's product, not as a course template, so that I understand the project in a few minutes.
+- **Source:** Tim (S3 plan review)
+- **Depends on:** B-508, B-510
+- **AC:**
+  - [ ] README rewritten as a project showcase (problem, user, screenshot, architecture, key results, release decision, then setup).
+  - [ ] Course material moved out of the root into `docs/course/`; project-management files into `docs/project-management/`; references in `AGENTS.md` and `CLAUDE.md` updated.
+  - [ ] `deliverables/` file names unchanged; clutter removed (`Neuer Ordner/`, `claude-code-slide-skills.zip`, `.DS_Store`).
+  - [ ] All links checked; tests green.
 
 ---
 

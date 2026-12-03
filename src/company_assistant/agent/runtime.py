@@ -20,6 +20,7 @@ from company_assistant.tools import ToolContext, build_tools
 
 MAX_TOOL_CALLS = 5
 MODEL_RETRIES = 3  # per model call; Groq free tier allows 8,000 tokens/minute
+RETRY_TEMPERATURE = 0.3  # one new attempt after a malformed tool call
 # Each tool call adds a model step and a tool step; extra steps for the final answer and blocked calls.
 RECURSION_LIMIT = 2 * MAX_TOOL_CALLS + 6
 
@@ -33,7 +34,8 @@ def _normalize(text: str) -> str:
     return text.translate(_BRACKETS).translate(_HYPHENS)
 
 
-STATUS_PATTERN = re.compile(r"^\s*STATUS:\s*(answered|insufficient_evidence|forbidden)\s*$", re.I | re.M)
+STATUS_PATTERN = re.compile(r"(?:^|[ \t]+)STATUS:\s*(answered|insufficient_evidence|forbidden)\s*$", re.I | re.M)
+DRAFT_STATE = re.compile(r"pending approval|awaiting (your )?approval|not (been )?created", re.I)
 WARNING_PATTERN = re.compile(r"^\s*(?:⚠️\s*)?Warning:\s*(.+)$", re.I | re.M)
 
 SYSTEM_PROMPT = """You are Northstar's internal release assistant. You answer questions for {name} ({role}).
@@ -70,34 +72,24 @@ def run_agent(
 ) -> Answer:
     """Run one bounded agent turn and validate its citations."""
 
-    tools = build_tools(context)
-    agent = create_agent(
-        model or create_chat_model(max_tokens=2048),
-        tools,
-        system_prompt=SYSTEM_PROMPT.format(
-            name=context.employee.display_name, role=context.employee.role
-        ),
-        middleware=[
-            # Retry only the failed model call (rate limit, malformed tool call), never the tools.
-            ModelRetryMiddleware(
-                max_retries=MODEL_RETRIES,
-                retry_on=_is_transient,
-                on_failure="error",
-                initial_delay=5.0,
-                backoff_factor=2.0,
-                max_delay=30.0,
-            ),
-            # Hard bound: further tool calls are blocked and the model must answer.
-            ToolCallLimitMiddleware(run_limit=MAX_TOOL_CALLS, exit_behavior="continue"),
-        ],
-    )
+    agent = _build_agent(context, model or create_chat_model(max_tokens=2048))
     messages = [*_history_messages(history), HumanMessage(question)]
     trace = [
         f"Employee {context.employee.employee_id} ({context.employee.role})",
         f"Agent with retrieval mode {context.retrieval_mode}, max {MAX_TOOL_CALLS} tool calls",
     ]
     try:
-        state = agent.invoke({"messages": messages}, config={"recursion_limit": RECURSION_LIMIT})
+        try:
+            state = agent.invoke({"messages": messages}, config={"recursion_limit": RECURSION_LIMIT})
+        except Exception as error:
+            # At temperature 0 a malformed tool call repeats identically on every retry.
+            # Run once more with a little variation, unless an action was already drafted.
+            if model is not None or "tool_use_failed" not in str(error) or context.proposals:
+                raise
+            trace.append(f"Malformed tool call from the model; one new attempt at temperature {RETRY_TEMPERATURE}")
+            context.searched.clear()
+            agent = _build_agent(context, create_chat_model(temperature=RETRY_TEMPERATURE, max_tokens=2048))
+            state = agent.invoke({"messages": messages}, config={"recursion_limit": RECURSION_LIMIT})
         raw_text = response_text(state["messages"][-1])
     except GraphRecursionError:
         return _error(context, trace, "The assistant stopped after the step limit without an answer.")
@@ -117,10 +109,35 @@ def run_agent(
     return _finalize(text, context, trace)
 
 
+def _build_agent(context: ToolContext, model: BaseChatModel):
+    return create_agent(
+        model,
+        build_tools(context),
+        system_prompt=SYSTEM_PROMPT.format(
+            name=context.employee.display_name, role=context.employee.role
+        ),
+        middleware=[
+            # Retry only the failed model call (rate limit, malformed tool call), never the tools.
+            ModelRetryMiddleware(
+                max_retries=MODEL_RETRIES,
+                retry_on=_is_transient,
+                on_failure="error",
+                initial_delay=5.0,
+                backoff_factor=2.0,
+                max_delay=30.0,
+            ),
+            # Hard bound: further tool calls are blocked and the model must answer.
+            ToolCallLimitMiddleware(run_limit=MAX_TOOL_CALLS, exit_behavior="continue"),
+        ],
+    )
+
+
 def _is_transient(error: Exception) -> bool:
     """Rate limits, timeouts and malformed tool calls from the provider are worth one more try."""
 
     name = type(error).__name__
+    if "tool_use_failed" in str(error):
+        return False  # deterministic at temperature 0; run_agent retries once with variation
     return any(key in name for key in ("RateLimit", "Timeout", "APIConnection", "InternalServer", "BadRequest"))
 
 
@@ -135,6 +152,9 @@ def uncited_lines(text: str) -> list[str]:
         if not stripped or stripped.endswith(":") or line.lstrip().startswith("#"):
             continue
         if re.match(r"(inference|warning|status)\b", stripped, re.I):
+            continue
+        # Fields of a drafted action and its approval state are not company facts.
+        if re.match(r"\**(title|labels?|body|destination)\**\s*:", stripped, re.I) or DRAFT_STATE.search(stripped):
             continue
         if not SOURCE_ID_PATTERN.search(stripped):
             lines.append(stripped)

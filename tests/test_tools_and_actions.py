@@ -178,6 +178,15 @@ class CitationValidation(ToolTestBase):
         text = "**Blockers**\n- Duplicate events [GH-142]\n- Finance validation next\nInference: likely late."
         self.assertEqual(uncited_lines(text), ["Finance validation next"])
 
+    def test_inline_status_line_is_removed_and_parsed(self) -> None:
+        answer = _finalize("You do not have access to view that support case. STATUS: forbidden", self.context(), [])
+        self.assertEqual(answer.status, "forbidden")
+        self.assertNotIn("STATUS", answer.text)
+
+    def test_draft_fields_are_not_counted_as_uncited_facts(self) -> None:
+        text = "Title: Validate fix\n**Labels:** atlas\nThe draft is pending approval.\nRelease is blocked."
+        self.assertEqual(uncited_lines(text), ["Release is blocked."])
+
 
 class ActionApproval(unittest.TestCase):
     def setUp(self) -> None:
