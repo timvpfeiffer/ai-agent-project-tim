@@ -2,13 +2,13 @@
 
 ## Handoff (read first, update at every checkpoint and session end)
 
-- **Last updated:** 2026-12-03, S3 finished (checkpoint 3 accepted)
-- **Current session:** S3 done; next is S4 (repo showcase, slides, submit by 13:00)
-- **Last finished:** Phase 8 Done; release = demonstrate with explicit limitations (D-029); demo rehearsed with 7 fallback screenshots in `assets/demo/` (explained in its README); README verified from a fresh copy (install, DB, 70 tests, both Streamlit pages, no API key).
-- **Next step:** S4: B-513 restructure (confirm details with Tim first), B-511 slides with `external-case-deck` (4 approved stages), B-512 merge `dev` → `main`, make public, send link.
-- **Waiting on Tim:** start of S4
-- **Open decisions:** S4 restructure details; whether `.claude/skills/` (slide skills) and `claude-code-slide-skills.zip` belong in the public repo (not committed so far). `.env` uses `openai/gpt-oss-120b` for the demo (D-030).
-- **Scope source:** [docs/teacher-requirements.md](docs/teacher-requirements.md) overrides the course files where they differ
+- **Last updated:** 2026-12-03, S4: restructure and final slides done, pushed to `dev`
+- **Current session:** S4, last step B-512 (submit)
+- **Last finished:** B-513 repo restructure (D-032); B-511 final deck rebuilt with the new storyline (D-033): 9 slides, starting point without LLM → risks → architecture with guardrails → variant comparison → demo → evidence → proof-of-concept decision → thank you; PDF + PPTX + build scripts in `deliverables/slides/`; 70 tests pass, 0 broken links, no secrets.
+- **Next step:** B-512: merge `dev` into `main`, Tim makes the repository public and sends the link.
+- **Waiting on Tim:** OK to merge into `main`; making the repo public; sending the link
+- **Open decisions:** none. `.env` uses `openai/gpt-oss-120b` for the demo (D-030).
+- **Scope source:** [docs/course/teacher-requirements.md](docs/course/teacher-requirements.md) overrides the course files where they differ
 
 ## Plan: Must-haves Only, 6 Hours of Tim's Time
 
@@ -31,7 +31,7 @@
 
 ## How to Use This Backlog
 
-- **Structure:** the backlog follows the course's **Phases 1–10** (defined in files `03`–`05`; Phase 1 also includes the file `01` work). Presentation and submission items sit in Phase 10. Item IDs (B-xxx) are stable and are referenced in `decision_log.md`.
+- **Structure:** the backlog follows the course's **Phases 1–10** (defined in files `03`–`05`; Phase 1 also includes the file `01` work). The course files (`01`–`05`) and the teacher requirements live in `docs/course/` since S4. Presentation and submission items sit in Phase 10. Item IDs (B-xxx) are stable and are referenced in `decision_log.md`.
 - **Order:** work top to bottom within the current session. An item can start when its dependencies are `Done`.
 - **Status values:** `To Do` · `In Progress` · `Blocked` · `Done`
 - **Item Done** = every AC box ticked (AC marked *(optional)* may stay open). Tim accepts items together at the session checkpoint.
@@ -110,9 +110,9 @@
 | B-507 | Showcase and demo run-through | 10 | S3 | Done |
 | B-508 | Release recommendation | 10 | S3 | Done |
 | B-510 | README setup instructions | 10 | S3 | Done |
-| B-511 | Final presentation slides (PPT or PDF) | 10 | S4 | To Do |
+| B-511 | Final presentation slides (PPT or PDF) | 10 | S4 | Done |
 | B-512 | Submit public repository | 10 | S4 | To Do |
-| B-513 | Restructure repo as a project showcase | 10 | S4 | To Do |
+| B-513 | Restructure repo as a project showcase | 10 | S4 | Done |
 | B-509 | Optional extensions | Ext. | Parked | Optional |
 
 ---
@@ -619,15 +619,15 @@
   - [x] README explains install (`uv sync`, Intel Mac note), DB creation, `.env` keys, starting Streamlit and FastAPI, running tests and the evaluation.
   - [x] Steps verified once from a fresh copy of the repository files (2026-12-03): `uv sync`, database, 70 tests, both Streamlit pages without API key.
 
-### B-511: Final presentation slides (PPT or PDF) · Status: To Do
+### B-511: Final presentation slides (PPT or PDF) · Status: Done
 - **Priority:** Must · **Session:** S4 (skill `external-case-deck`, four approved stages: ghost deck, slide spec, build, visual QA)
 - **Story:** As the presenter, I want a short slide deck so that I can present the product on Thursday afternoon.
 - **Source:** Teacher › Final Presentation, Submission Requirements
 - **Depends on:** B-508
 - **AC:**
-  - [ ] Covers: project overview and architecture; live demo plan; security, access control and approval workflow; test results and evaluation dashboard; limitations and release decision.
-  - [ ] Exported as `.pptx` or `.pdf` and committed to the repository.
-  - [ ] Live demo rehearsed once with a fallback (screenshots) if the model API fails.
+  - [x] Covers: project overview and architecture; live demo plan; security, access control and approval workflow; test results and evaluation dashboard; limitations and release decision.
+  - [x] Exported as `.pptx` and `.pdf` (`deliverables/slides/`, 9 slides, 10 min incl. live demo, built with `external-case-deck`; PDF exported automatically via DeckCraft).
+  - [x] Live demo rehearsed once with a fallback (screenshots in `assets/demo/`) if the model API fails.
 
 ### B-512: Submit public repository · Status: To Do
 - **Priority:** Must · **Session:** S4
@@ -639,16 +639,16 @@
   - [ ] No API keys or credentials anywhere, including git history (AC-S1).
   - [ ] Link sent to the teacher by Thursday 13:00 (deadline: ≥ 1 h before presentation, latest 14:00).
 
-### B-513: Restructure repo as a project showcase · Status: To Do
+### B-513: Restructure repo as a project showcase · Status: Done
 - **Priority:** Must (Tim, 2026-12-03, D-031) · **Session:** S4
 - **Story:** As a visitor of the public repository, I want it to present the Northstar assistant as Tim's product, not as a course template, so that I understand the project in a few minutes.
 - **Source:** Tim (S3 plan review)
 - **Depends on:** B-508, B-510
 - **AC:**
-  - [ ] README rewritten as a project showcase (problem, user, screenshot, architecture, key results, release decision, then setup).
-  - [ ] Course material moved out of the root into `docs/course/`; project-management files into `docs/project-management/`; references in `AGENTS.md` and `CLAUDE.md` updated.
-  - [ ] `deliverables/` file names unchanged; clutter removed (`Neuer Ordner/`, `claude-code-slide-skills.zip`, `.DS_Store`).
-  - [ ] All links checked; tests green.
+  - [x] README rewritten as a project showcase (problem, user, screenshot, architecture, key results, release decision, then setup).
+  - [x] Course material (files `01`–`05`, teacher requirements, course images) moved into `docs/course/`; `backlog.md`, `decision_log.md`, `AGENTS.md`, `CLAUDE.md` stay in the root (D-032); references updated.
+  - [x] `deliverables/` file names unchanged; empty `Neuer Ordner/` removed; `.claude/` (slide skills), `*.zip` and `.DS_Store` git-ignored, kept locally only (D-032).
+  - [x] All links checked; tests green.
 
 ---
 

@@ -2,7 +2,7 @@
 
 Source: course announcements, received 2026-11-30 and 2026-12-01. Copied word for word, except that names of students, @-mentions and the unrelated survey notice were removed because this repository will be public.
 
-These instructions **override** the numbered course files where they differ. In particular, Phase 4 (live GitHub) and Phase 9 (Docker) are optional. The resulting scope decision is D-013 in [decision_log.md](../decision_log.md).
+These instructions **override** the numbered course files where they differ. In particular, Phase 4 (live GitHub) and Phase 9 (Docker) are optional. The resulting scope decision is D-013 in [decision_log.md](../../decision_log.md).
 
 ## Project Announcement (2026-11-30)
 

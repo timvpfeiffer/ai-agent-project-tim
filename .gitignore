@@ -40,3 +40,8 @@ Thumbs.db
 # Heavy design sources
 *.drawio
 *.psd
+
+# Local tooling and archives (not published)
+.claude/
+*.zip
+.DS_Store

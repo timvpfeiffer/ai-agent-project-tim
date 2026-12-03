@@ -43,7 +43,7 @@ This repository is an educational prototype of a private-company assistant. Foll
 - **Time-boxed approvals:** Present one short plan per session, then work through its items without asking per item. Stop for Tim only at the checkpoints listed in the session table, or for a decision only the human can make (scope, access policy, thresholds, release).
 - **Status:** Set the item to `In Progress` when work starts and to `Done` when every AC box is ticked. Tim accepts the evidence at the session checkpoint; do not start the next session's items before that acceptance.
 - **Handoff:** Update the `Handoff` block at the top of `backlog.md` at every checkpoint and at the end of every session (current session, last finished, next step, waiting on Tim, open decisions).
-- **Teacher requirements:** [docs/teacher-requirements.md](docs/teacher-requirements.md) overrides the numbered course files where they differ (e.g. live GitHub and Docker are optional).
+- **Teacher requirements:** [docs/course/teacher-requirements.md](docs/course/teacher-requirements.md) overrides the numbered course files where they differ (e.g. live GitHub and Docker are optional).
 - **No unplanned work:** If new work appears, propose a new backlog item instead of doing it silently.
 - **Decision log:** After every decision the human makes, append a dated one-line entry to [decision_log.md](decision_log.md) (ID, date, phase, decision, rationale/alternatives, decided by). Major product or architecture decisions also get a full entry in `deliverables/DECISIONS.md`.
 
